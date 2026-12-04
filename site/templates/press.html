@@ -17,7 +17,7 @@
         <tr><th scope="row">Platforms</th><td>iPhone (iOS 17 or later) and Apple Watch (watchOS 10 or later)</td></tr>
         <tr><th scope="row">Release</th><td>{{ cfg.launch_text }}</td></tr>
         <tr><th scope="row">Price</th><td>Free to download, with {{ cfg.free_levels }} free. Pro: {{ cfg.price_year }} a year with a free week, or {{ cfg.price_once }} once.</td></tr>
-        <tr><th scope="row">Word lists</th><td>HSK 2026, HSK 3.0 (2021) and HSK 2.0: 11,470 words in all</td></tr>
+        <tr><th scope="row">Word lists</th><td>HSK 2026, HSK 3.0 (2021) and HSK 2.0: {{ facts.words }} words in all</td></tr>
         <tr><th scope="row">Privacy</th><td>No account, no ads, no analytics, no tracking. Works offline.</td></tr>
         <tr><th scope="row">Maker</th><td>{{ cfg.maker }}, an independent developer</td></tr>
         <tr><th scope="row">Contact</th><td>{% if cfg.support_email %}<a href="mailto:{{ cfg.support_email }}">{{ cfg.support_email }}</a>{% else %}<a href="{{ cfg.repo_url }}/issues/new/choose">GitHub</a>{% endif %}</td></tr>

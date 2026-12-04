@@ -51,10 +51,10 @@
 <section class="facts" aria-label="In numbers">
   <div class="wrap">
     <ul>
-      <li><b>11,470</b><span>HSK words from three official lists</span></li>
-      <li><b>15,193</b><span>real example sentences</span></li>
-      <li><b>3,034</b><span>characters with stroke order</span></li>
-      <li><b>{{ cfg.dictionary_words }}</b><span>words in the offline dictionary</span></li>
+      <li><b>{{ facts.words }}</b><span>HSK words from three official lists</span></li>
+      <li><b>{{ facts.sentences }}</b><span>real example sentences</span></li>
+      <li><b>{{ facts.characters }}</b><span>characters with stroke order</span></li>
+      <li><b>{{ facts.dictionary }}</b><span>words in the offline dictionary</span></li>
     </ul>
   </div>
 </section>
@@ -113,7 +113,7 @@
     <div class="section-head reveal">
       <p class="eyebrow">Characters</p>
       <h2 class="h2" id="chars-title">Write it until your hand&nbsp;remembers.</h2>
-      <p>Watch each of 3,034 characters drawn stroke by stroke, trace it, then write it from memory. See its parts, its radical in red and where it came&nbsp;from.</p>
+      <p>Watch each of {{ facts.characters }} characters drawn stroke by stroke, trace it, then write it from memory. See its parts, its radical in red and where it came&nbsp;from.</p>
     </div>
     <div class="char-stage reveal">
       <div class="grid-card">

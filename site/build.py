@@ -158,6 +158,19 @@ def demo_characters() -> list[dict]:
     return out
 
 
+def facts(cfg: dict) -> dict:
+    """The numbers on the home page, counted from the data so they never drift."""
+    raw = (DATA / "strokes.pack").read_bytes()
+    n = struct.unpack("<I", raw[:4])[0]
+    strokes = sum(1 for k in json.loads(raw[4:4 + n]) if k != "notice")
+    dict_tsv = DATA / "dict.tsv"
+    dictionary = (sum(1 for line in dict_tsv.open(encoding="utf8") if line.strip() and not line.startswith("#"))
+                  if dict_tsv.exists() else int(cfg["dictionary_words"].replace(",", "")))
+    return {"words": f"{len(json.loads((DATA / 'words.json').read_text(encoding='utf8'))['words']):,}",
+            "sentences": f"{len(json.loads((DATA / 'sentences.json').read_text(encoding='utf8'))):,}",
+            "characters": f"{strokes:,}", "dictionary": f"{dictionary:,}"}
+
+
 def quiz_words(words: dict) -> list[dict]:
     """Each word with three wrong tone patterns, chosen so they differ from the right one."""
     out = []
@@ -304,7 +317,7 @@ def main(check: bool = False) -> None:
     privacy_body, privacy_toc = render_markdown(privacy_md)
     support_body, support_toc = render_markdown(support_md, faq=True)
 
-    common = {"cfg": cfg, "csp": CSP, "images": images, "year": cfg["year"],
+    common = {"cfg": cfg, "csp": CSP, "images": images, "year": cfg["year"], "facts": facts(cfg),
               "today": datetime.date.today().isoformat()}
     pages = {
         "index.html": ("home.html", {"root": "", "path": "", "words": [words[w] for w in HERO_WORDS],

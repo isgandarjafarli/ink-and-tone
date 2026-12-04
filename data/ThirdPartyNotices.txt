@@ -55,6 +55,10 @@ removed. Because they hold these definitions, words.json and widget_words.tsv ar
 as a whole, under the same CC BY-SA 4.0 licence; the MIT notice above stays with the word lists
 inside them. There is no warranty.
 
+The full dictionary for words outside the HSK lists, dict.tsv, is also from CC-CEDICT and is
+released under CC BY-SA 4.0. Changes: entries that only point to another entry, swear words and
+entries the HSK list already has were left out, and pinyin numbers became tone marks.
+
 ========================================================================
 EXAMPLE SENTENCES
 ========================================================================

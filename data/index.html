@@ -62,9 +62,13 @@
     <h2 id="files">Files</h2>
     <ul class="files" role="list">
       <li class="file">
-        <a href="words.json" download>words.json</a><span class="size">2.0 MB</span>
+        <a href="words.json" download>words.json</a><span class="size">1.9 MB</span>
         <span class="what">Words, levels, frequency, parts of speech, topics and definitions</span>
 <span class="lic">CC BY-SA 4.0 as a whole (it holds CC-CEDICT definitions); the word lists inside keep their MIT notice</span>      </li>
+      <li class="file">
+        <a href="dict.tsv" download>dict.tsv</a><span class="size">7.7 MB</span>
+        <span class="what">The offline dictionary: every CC-CEDICT entry, ranked by how common it is</span>
+<span class="lic">CC BY-SA 4.0</span>      </li>
       <li class="file">
         <a href="sentences.json" download>sentences.json</a><span class="size">5.2 MB</span>
         <span class="what">Example sentences, with both Tatoeba ids and both authors</span>
@@ -112,7 +116,7 @@
     <p><a href="parts.json">parts.json</a> comes from the dictionary of <a href="https://github.com/skishore/makemeahanzi" rel="noopener noreferrer">Make Me a Hanzi</a> by Shaunak Kishore (<a href="https://github.com/skishore/makemeahanzi/blob/master/dictionary.txt" rel="noopener noreferrer">the original dictionary.txt</a>), itself derived from Unihan and CJKlib, and stays under the <a href="LGPL-3.0.txt">GNU LGPL, version 3</a> or any later version (which builds on the <a href="GPL-3.0.txt">GNU GPL, version 3</a>). The file names its source, licence and changes at the top, and <a href="scripts/build_parts.py">build_parts.py</a> shows how it was made.</p>
     <p>You may change it and use your version in the app: Settings › About and data sources › Character parts file. That screen also shares the exact file the app is using. Nothing in the app’s terms limits these rights, including changing the file and reverse engineering the app to debug your changes.</p>
     <h2 id="scripts">How the files were built</h2>
-    <ul class="script-list"><li><a href="scripts/build_chars.py">build_chars.py</a></li><li><a href="scripts/build_parts.py">build_parts.py</a></li><li><a href="scripts/build_strokes.py">build_strokes.py</a></li><li><a href="scripts/build_widget_words.py">build_widget_words.py</a></li><li><a href="scripts/build_words.py">build_words.py</a></li><li><a href="scripts/clean_meanings.py">clean_meanings.py</a></li><li><a href="scripts/credit_sentences.py">credit_sentences.py</a></li><li><a href="scripts/drop_sentences.py">drop_sentences.py</a></li><li><a href="scripts/rename_font.py">rename_font.py</a></li></ul>
+    <ul class="script-list"><li><a href="scripts/build_chars.py">build_chars.py</a></li><li><a href="scripts/build_dict.py">build_dict.py</a></li><li><a href="scripts/build_parts.py">build_parts.py</a></li><li><a href="scripts/build_strokes.py">build_strokes.py</a></li><li><a href="scripts/build_widget_words.py">build_widget_words.py</a></li><li><a href="scripts/build_words.py">build_words.py</a></li><li><a href="scripts/clean_meanings.py">clean_meanings.py</a></li><li><a href="scripts/credit_sentences.py">credit_sentences.py</a></li><li><a href="scripts/curate_words.py">curate_words.py</a></li><li><a href="scripts/drop_sentences.py">drop_sentences.py</a></li><li><a href="scripts/hand_meanings.json">hand_meanings.json</a></li><li><a href="scripts/hand_pos.json">hand_pos.json</a></li><li><a href="scripts/rename_font.py">rename_font.py</a></li></ul>
     <p class="small">The app’s own code is not open source; these licences cover the data and the font only. Found a wrong meaning, pinyin or stroke? <a href="https://github.com/isgandarjafarli/ink-and-tone/issues/new/choose">Report a data error</a>.</p>
   </div>
 </div>

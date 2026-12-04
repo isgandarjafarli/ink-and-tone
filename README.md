@@ -25,7 +25,7 @@
 
 It is a native app for iPhone and Apple Watch. It works offline, needs no account, shows no ads and collects no data.
 
-| **11,470** | **15,193** | **3,034** | **106,478** |
+| **11,470** | **15,175** | **3,034** | **106,478** |
 | :---: | :---: | :---: | :---: |
 | HSK words from three official lists | real example sentences | characters with stroke order | words in the offline dictionary |
 

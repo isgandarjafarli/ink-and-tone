@@ -21,7 +21,10 @@ def joined(py):
     return out
 for w in d['words']:
     m = w['m'][0] if w['m'] else ''
-    if len(m) > 42: m = m[:40].rsplit(' ', 1)[0] + '…'
+    if len(m) > 42:
+        # Prefer the first whole clause ("to like; to be fond of" -> "to like"), then a word break.
+        head = m.split('; ')[0].split(', ')[0]
+        m = head if len(head) <= 42 else m[:40].rsplit(' ', 1)[0] + '…'
     lv = ','.join('%s:%d' % kv for kv in sorted(w['lv'].items()))
     ex = S[w['ex'][0]] if w.get('ex') else None
     exzh = ex['zh'] if ex else ''

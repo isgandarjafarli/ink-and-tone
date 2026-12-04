@@ -4,7 +4,8 @@ The words, definitions, sentences, stroke data and font in Ink & Tone come from 
 
 | File | What it holds | Licence | Size |
 | --- | --- | --- | --- |
-| [`words.json`](words.json) | Words, levels, frequency, parts of speech, topics and definitions | CC BY-SA 4.0 as a whole (it holds CC-CEDICT definitions); the word lists inside keep their MIT notice | 2.0 MB |
+| [`words.json`](words.json) | Words, levels, frequency, parts of speech, topics and definitions | CC BY-SA 4.0 as a whole (it holds CC-CEDICT definitions); the word lists inside keep their MIT notice | 1.9 MB |
+| [`dict.tsv`](dict.tsv) | The offline dictionary: every CC-CEDICT entry, ranked by how common it is | CC BY-SA 4.0 | 7.7 MB |
 | [`sentences.json`](sentences.json) | Example sentences, with both Tatoeba ids and both authors | CC BY 2.0 FR | 5.2 MB |
 | [`chars.json`](chars.json) | Character readings, meanings and radicals | Unicode License v3 | 265 KB |
 | [`parts.json`](parts.json) | Character parts, origins and the radical's strokes, from Make Me a Hanzi's dictionary | GNU LGPL v3 or later | 251 KB |
@@ -16,7 +17,7 @@ The words, definitions, sentences, stroke data and font in Ink & Tone come from 
 | [`GPL-3.0.txt`](GPL-3.0.txt) | The GNU General Public License, version 3, which the LGPL builds on | Licence text | 35 KB |
 | [`ARPHICPL.TXT`](ARPHICPL.TXT) | The Arphic Public License, unaltered, for strokes.pack | Licence text | 7 KB |
 
-[`ThirdPartyNotices.txt`](ThirdPartyNotices.txt) names every source, says what was changed and when, and holds the full licence texts. The scripts that built the files: [`build_chars.py`](scripts/build_chars.py), [`build_parts.py`](scripts/build_parts.py), [`build_strokes.py`](scripts/build_strokes.py), [`build_widget_words.py`](scripts/build_widget_words.py), [`build_words.py`](scripts/build_words.py), [`clean_meanings.py`](scripts/clean_meanings.py), [`credit_sentences.py`](scripts/credit_sentences.py), [`drop_sentences.py`](scripts/drop_sentences.py), [`rename_font.py`](scripts/rename_font.py).
+[`ThirdPartyNotices.txt`](ThirdPartyNotices.txt) names every source, says what was changed and when, and holds the full licence texts. The scripts that built the files: [`build_chars.py`](scripts/build_chars.py), [`build_dict.py`](scripts/build_dict.py), [`build_parts.py`](scripts/build_parts.py), [`build_strokes.py`](scripts/build_strokes.py), [`build_widget_words.py`](scripts/build_widget_words.py), [`build_words.py`](scripts/build_words.py), [`clean_meanings.py`](scripts/clean_meanings.py), [`credit_sentences.py`](scripts/credit_sentences.py), [`curate_words.py`](scripts/curate_words.py), [`drop_sentences.py`](scripts/drop_sentences.py), [`hand_meanings.json`](scripts/hand_meanings.json), [`hand_pos.json`](scripts/hand_pos.json), [`rename_font.py`](scripts/rename_font.py).
 
 Found a wrong meaning, pinyin, tone or stroke? [Report it](https://github.com/isgandarjafarli/ink-and-tone/issues/new/choose) and it will be fixed in the next update.
 
