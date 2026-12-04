@@ -1,0 +1,101 @@
+---
+title: Support
+description: Answers about widgets, Apple Watch, study, the dictionary, purchases and backups, and how to reach the maker.
+lead: Quick answers first. If yours isn't here, the maker reads every message.
+---
+
+## Widgets
+
+### How do I put a word on my lock screen?
+
+Press and hold the lock screen, tap **Customize › Lock Screen**, tap the box under the clock and choose **Ink & Tone**. The Word widget is free; the Sentence widget, with an example sentence, is part of Pro.
+
+### How do I add home screen widgets?
+
+Press and hold an empty area, tap **Edit › Add Widget** and search for **Ink & Tone**. The small Word widget is free. The medium and large widgets, with buttons to mark a word known, are part of Pro.
+
+### How often does the word change?
+
+Press and hold the widget, tap **Edit Widget** and choose how often it changes, from every 15 minutes to once a day. You can also choose which words it shows. iOS decides the exact moment, so a change can come a little late.
+
+### The lock screen widget isn't in colour
+
+iOS draws lock screen widgets in a single colour. The tone colours show everywhere else: in the app, on the home screen widgets and on the watch.
+
+## Apple Watch
+
+### How do I put a word on my watch face?
+
+Touch and hold the watch face, tap **Edit**, swipe to the complications, tap a spot and choose **Ink & Tone**.
+
+### The watch only shows HSK 1 words
+
+Open Ink & Tone on your iPhone once, so it sends your words to the watch.
+
+### I bought Pro but the watch is still locked
+
+Open the app on your iPhone once, so it tells the watch.
+
+## Study
+
+### How do I change my word list or level?
+
+Open **Settings** and choose **Word list** or **My level**. Your progress is kept when you switch.
+
+### Which word lists are there?
+
+The HSK 2026 list used by the current exam, HSK 3.0 from the 2021 standard and the classic HSK 2.0 list. A word you have learned counts on every list that has it.
+
+### The voice sounds robotic
+
+Download an enhanced Chinese voice in the iPhone **Settings** app: **Accessibility › Spoken Content › Voices › Chinese**.
+
+### Does the app need the internet?
+
+No. Everything works offline. Only buying or restoring Pro needs a connection.
+
+## Dictionary and reader
+
+### What can I look up?
+
+More than 100,000 words from CC-CEDICT, offline. Search with characters, pinyin (with or without tone numbers) or English.
+
+### How long a text can I read?
+
+Up to 200 characters at a time for free, and up to 3,000 with Pro. Pinyin appears over every word, and words you haven't learned yet are underlined.
+
+### Camera lookup doesn't find any text
+
+Hold the iPhone steady with the text flat and well lit. Camera lookup is part of Pro and reads printed simplified and traditional Chinese.
+
+## Purchases
+
+### What does Pro add?
+
+Every HSK level above 2, the Sentence lock screen widget, the medium and large home screen widgets, the Apple Watch app and its reviews complication, camera lookup, longer texts in the reader and saving dictionary words to study.
+
+### How does the free week work?
+
+Choose the yearly plan in **Settings › Pro**. Apple charges the yearly price at the end of the week unless you cancel at least 24 hours before.
+
+### How do I cancel the yearly plan?
+
+In the app, open **Settings › Manage subscription**. Or open the iPhone **Settings** app, tap your name, then **Subscriptions**. Cancel at least 24 hours before it renews.
+
+### How do I get Pro back on a new iPhone?
+
+Sign in with the same Apple ID, open **Settings › Pro** in the app and tap **Restore purchases**.
+
+### Can I get a refund?
+
+Apple handles payments, so refunds go through Apple: visit [reportaproblem.apple.com](https://reportaproblem.apple.com).
+
+## Data and backup
+
+### Can I move my progress to a new phone?
+
+Yes. In **Settings**, tap **Export progress** and save the file. On the new phone, tap **Import progress**. Your progress is also in your normal iPhone backups.
+
+### I found a wrong meaning, pinyin or stroke
+
+Thank you. Report it with the **Data error** form on GitHub and it will be fixed in the next update.

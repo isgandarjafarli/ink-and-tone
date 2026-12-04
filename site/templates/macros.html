@@ -1,0 +1,33 @@
+{% macro icon(name) -%}
+{% if name == "calendar" %}<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+{% elif name == "check" %}<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>
+{% elif name == "replay" %}<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10a6.5 6.5 0 1 0 2-4.7"/><path d="M3.5 3.5v3.8h3.8"/></svg>
+{% elif name == "pause" %}<svg viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><rect x="5" y="4" width="3.2" height="12" rx="1"/><rect x="11.8" y="4" width="3.2" height="12" rx="1"/></svg>
+{% elif name == "play" %}<svg viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path d="M6 4.2v11.6a.8.8 0 0 0 1.2.7l9.3-5.8a.8.8 0 0 0 0-1.4L7.2 3.5A.8.8 0 0 0 6 4.2Z"/></svg>
+{% elif name == "speaker" %}<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8v4h3l4 3.5v-11L6.5 8z"/><path d="M13.5 7.2a4 4 0 0 1 0 5.6M15.8 5a7 7 0 0 1 0 10"/></svg>
+{% elif name == "arrow" %}<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h11.5M11 5.5l4.5 4.5-4.5 4.5"/></svg>
+{% elif name == "github" %}<svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 .2a8 8 0 0 0-2.5 15.6c.4 0 .5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.3.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.6 7.6 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.7-3.6 3.9.3.3.5.8.5 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 8 .2Z"/></svg>
+{% endif %}
+{%- endmacro %}
+
+{# A screenshot: AVIF and WebP, with a dark-mode version where the app's CI captured one. #}
+{% macro shot(images, root, key, alt, sizes, cls="", eager=False) -%}
+{% set e = images[key] %}
+{% set light = e.light if e.light is defined else e.dark %}
+{% set w0 = light.w[0] %}
+<picture{% if cls %} class="{{ cls }}"{% endif %}>
+{% if e.dark is defined and e.light is defined %}
+<source media="(prefers-color-scheme: dark)" type="image/avif" srcset="{% for w in e.dark.w %}{{ root }}assets/img/{{ key }}-dark-{{ w }}.avif {{ w }}w{{ ", " if not loop.last }}{% endfor %}" sizes="{{ sizes }}">
+<source media="(prefers-color-scheme: dark)" type="image/webp" srcset="{% for w in e.dark.w %}{{ root }}assets/img/{{ key }}-dark-{{ w }}.webp {{ w }}w{{ ", " if not loop.last }}{% endfor %}" sizes="{{ sizes }}">
+{% endif %}
+{% set scheme = "light" if e.light is defined else "dark" %}
+<source type="image/avif" srcset="{% for w in light.w %}{{ root }}assets/img/{{ key }}-{{ scheme }}-{{ w }}.avif {{ w }}w{{ ", " if not loop.last }}{% endfor %}" sizes="{{ sizes }}">
+<img src="{{ root }}assets/img/{{ key }}-{{ scheme }}-{{ light.w[-1] }}.webp" srcset="{% for w in light.w %}{{ root }}assets/img/{{ key }}-{{ scheme }}-{{ w }}.webp {{ w }}w{{ ", " if not loop.last }}{% endfor %}" sizes="{{ sizes }}" width="{{ w0 }}" height="{{ (w0 * light.ratio) | round | int }}" alt="{{ alt }}" decoding="async"{% if eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
+</picture>
+{%- endmacro %}
+
+{% macro pinyin(p, cls="py") -%}
+<span class="{{ cls }}" lang="zh-Latn-pinyin">{% for s in p | syllables %}<span class="t{{ s.tone }}">{{ s.text }}</span>{% endfor %}</span>
+{%- endmacro %}
+
+{% macro seal(cls="seal") -%}<span class="{{ cls }}" aria-hidden="true" lang="zh-Hans">砚</span>{%- endmacro %}

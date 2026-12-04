@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Help and common questions
+    url: https://isgandarjafarli.github.io/ink-and-tone/support/
+    about: Widgets, the watch, moving to a new phone, Pro and subscriptions.
+  - name: Payments, refunds and subscriptions
+    url: https://reportaproblem.apple.com/
+    about: Apple handles every purchase. We can't see or refund payments.
+  - name: Security problem
+    url: https://github.com/isgandarjafarli/ink-and-tone/security/advisories/new
+    about: Report it privately. Please don't open a public issue.

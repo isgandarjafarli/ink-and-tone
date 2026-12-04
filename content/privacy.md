@@ -1,0 +1,74 @@
+---
+title: Privacy policy
+description: Ink & Tone collects no data. What stays on your devices, what the app never does, and your rights.
+updated: 4 December 2026
+---
+
+Ink & Tone is an app for learning Chinese words on iPhone and Apple Watch. This policy covers the app, its widgets, its Apple Watch app and this website.
+
+<div class="summary-card" markdown="1">
+
+## The short version
+
+**Ink & Tone does not collect any data.** Nothing you do in the app leaves your devices, except through Apple features that you choose to use, such as iCloud backup. This website sets no cookies and has no analytics either.
+
+</div>
+
+## What stays on your devices
+
+| What | Where it is kept | Who can see it |
+| --- | --- | --- |
+| Your study progress: words learned, review history, streak | On your iPhone, shared with the app's own widgets | Only you |
+| Your settings: word list, level, tone colours, reminder time | On your iPhone | Only you |
+| Words you save from the dictionary or the reader | On your iPhone | Only you |
+| Today's words and review answers on the watch | On your Apple Watch, sent to and from your own iPhone over Apple's WatchConnectivity | Only you |
+| A progress file you export | Wherever you choose to save or send it | Whoever you share it with |
+
+## What the app does not do
+
+- It has no accounts and no sign-in.
+- It makes no network requests of its own. Words, sentences, the dictionary, stroke data and the font are built into the app. The only connection is to Apple's App Store, when you look at or buy Pro.
+- It has no ads, analytics, crash reporting or tracking, and no third-party code that does.
+- It does not use your location, contacts, photos or microphone.
+- It uses the camera only while camera lookup is open, and only after you allow it. The text in view is read on your iPhone by Apple's own text recognition. No picture is saved or sent anywhere.
+
+## Features that use Apple services
+
+| Feature | What happens |
+| --- | --- |
+| **Pronunciation** | The app uses the Chinese voice built into iOS and watchOS. Speech is made on your device. |
+| **Daily reminder** | If you turn it on, the app schedules a local notification on your iPhone. Nothing is sent to a server. |
+| **Backups** | Your iPhone may include the app's data in your iCloud or computer backups, as with any app. Apple's privacy policy covers those. |
+| **Buying Pro** | Apple handles the payment and the subscription. The app only learns whether Pro is unlocked and, for the yearly plan, when it renews. We never see your name, Apple ID or payment details. |
+
+## This website
+
+This website is a set of static pages hosted by GitHub Pages. It sets no cookies, runs no analytics and loads nothing from any other site: its fonts and images are served from here. Like any web host, GitHub may record technical data such as your IP address to keep the service secure, under [GitHub's privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement). We cannot see those records.
+
+## If you contact us
+
+Ink & Tone is made by Isgandar Jafarli, an independent developer, who is responsible for this policy.
+
+The only personal data we may handle is what you choose to send us when you ask for help. Support requests go through GitHub issues, which are public: anyone can read what you post there, and GitHub keeps it under its own privacy statement. Don't post anything private there.
+
+We use what you send only to answer you and to fix the problem you report. The legal basis is our legitimate interest in supporting the app (GDPR Article 6(1)(f)). We don't sell it, share it or use it for marketing. It stays on GitHub until you or we delete it; ask and we will delete or hide your issue.
+
+## Your rights
+
+If you live in the European Union, the EEA or the United Kingdom, you can ask to see, correct or delete personal data we hold about you, and you can object to how we use it. You can also complain to your local data protection authority. Because the app itself collects nothing, these rights cover only messages you have sent us.
+
+## Children
+
+The app collects no data from anyone, including children.
+
+## Deleting your data
+
+Delete the app to remove all of its data from your iPhone and Apple Watch. You can also use **Settings › Reset all progress** in the app.
+
+## Changes
+
+If this policy changes, the new version will be posted on this page with a new date. Every earlier version is kept in [this page's history on GitHub](https://github.com/isgandarjafarli/ink-and-tone/commits/main/content/privacy.md).
+
+## Contact
+
+Questions about privacy: [open an issue on GitHub](https://github.com/isgandarjafarli/ink-and-tone/issues/new/choose).

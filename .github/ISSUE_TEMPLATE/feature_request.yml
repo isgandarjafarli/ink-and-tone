@@ -1,0 +1,21 @@
+name: Suggest an idea
+description: Something you'd like Ink & Tone to do.
+labels: [feature request]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What would it help you do?
+      description: The situation you're in when you miss it helps more than the solution.
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where
+      multiple: true
+      options: [iPhone app, Widgets, Apple Watch, Dictionary and reader, Website]

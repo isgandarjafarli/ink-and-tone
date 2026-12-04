@@ -1,0 +1,15 @@
+# What's new
+
+The release notes for each App Store version of Ink & Tone.
+
+## 1.0 · 6 February 2027
+
+The first version.
+
+- HSK 1 to 7–9 from the HSK 2026, HSK 3.0 and HSK 2.0 lists: 11,470 words with 15,193 real example sentences.
+- Five-minute sessions with questions on meaning, listening, tones and handwriting, scheduled by FSRS.
+- Stroke order for 3,034 characters, with their parts, origins and radicals.
+- Tone colours on pinyin and characters.
+- Lock screen and home screen widgets, with buttons to mark a word known.
+- Ink & Tone for Apple Watch: today's words on the watch face, quick reviews and handwriting.
+- An offline dictionary of more than 100,000 words, a reader and camera lookup.

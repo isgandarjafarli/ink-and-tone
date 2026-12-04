@@ -1,0 +1,38 @@
+name: Report a wrong word, meaning or stroke
+description: A meaning, pinyin, tone, example sentence, stroke order or character part that is wrong or misleading.
+labels: [data]
+body:
+  - type: markdown
+    attributes:
+      value: Thank you. Every report is checked and fixed in the next update, and the fix appears in the open data too.
+  - type: input
+    id: word
+    attributes:
+      label: Word or character
+      placeholder: 告诉
+    validations:
+      required: true
+  - type: dropdown
+    id: what
+    attributes:
+      label: What is wrong?
+      options: [Meaning, Pinyin or tone, Example sentence, Stroke order, Character parts or origin, HSK level, Something else]
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: What should it be?
+      description: The correction, and where you saw the mistake (the word page, a question, a widget, the dictionary).
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source (optional)
+      description: A dictionary or textbook that agrees with you, if you have one to hand.
+  - type: dropdown
+    id: list
+    attributes:
+      label: Word list
+      options: [HSK 2026, HSK 3.0, HSK 2.0, Dictionary, Don't know]

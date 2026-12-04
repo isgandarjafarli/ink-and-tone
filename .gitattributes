@@ -1,0 +1,15 @@
+# Built output: collapsed in diffs and left out of the language statistics.
+index.html linguist-generated
+404.html linguist-generated
+privacy/index.html linguist-generated
+support/index.html linguist-generated
+press/index.html linguist-generated
+data/index.html linguist-generated
+assets/** linguist-generated
+sitemap.xml linguist-generated
+launch.ics linguist-generated
+data/*.json linguist-generated
+data/*.tsv linguist-generated
+data/*.pack binary
+*.woff2 binary
+*.ttf binary

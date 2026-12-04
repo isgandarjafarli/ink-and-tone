@@ -1,0 +1,110 @@
+{% from "macros.html" import icon, seal %}
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="{{ csp }}">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>{% block title %}{% endblock %}</title>
+<meta name="description" content="{% block description %}{% endblock %}">
+<link rel="canonical" href="{{ cfg.site_url }}{{ path if path != '404.html' else '' }}">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F6F2EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ink &amp; Tone">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="{% block og_title %}{{ self.title() }}{% endblock %}">
+<meta property="og:description" content="{{ self.description() }}">
+<meta property="og:url" content="{{ cfg.site_url }}{{ path if path != '404.html' else '' }}">
+<meta property="og:image" content="{{ cfg.site_url }}og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Ink &amp; Tone seal beside an iPhone lock screen showing the word 朋友, péngyou, friend">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{ root }}favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ root }}apple-touch-icon.png">
+{% if fonts is defined %}
+<link rel="preload" href="{{ root }}assets/fonts/{{ fonts.inter }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ root }}assets/fonts/{{ fonts.serif }}" as="font" type="font/woff2" crossorigin>
+{% endif %}
+<link rel="stylesheet" href="{{ root }}assets/{{ css }}">
+<script type="module" src="{{ root }}assets/{{ js }}"></script>
+{% if cfg.app_id is defined and cfg.app_id %}<meta name="apple-itunes-app" content="app-id={{ cfg.app_id }}">{% endif %}
+{% block head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="{{ root or './' }}">{{ seal() }}<span>Ink <em>&amp;</em> Tone</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="{{ root }}#widgets">Features</a>
+      <a href="{{ root }}#watch">Apple Watch</a>
+      <a href="{{ root }}#pricing">Pricing</a>
+      <a href="{{ root }}support/">Support</a>
+    </nav>
+    {% if cfg.app_store_url %}
+    <a class="button small" href="{{ cfg.app_store_url }}">Get the app</a>
+    {% else %}
+    <a class="button small" href="{{ root }}launch.ics" download>{{ icon("calendar") }}<span>{{ cfg.launch_short }}</span></a>
+    {% endif %}
+    <details class="menu">
+      <summary aria-label="Menu">Menu</summary>
+      <div class="menu-panel">
+        <a href="{{ root }}#widgets">Features</a>
+        <a href="{{ root }}#watch">Apple Watch</a>
+        <a href="{{ root }}#pricing">Pricing</a>
+        <a href="{{ root }}#faq">Questions</a>
+        <a href="{{ root }}support/">Support</a>
+      </div>
+    </details>
+  </div>
+</header>
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="about">
+        <a class="brand" href="{{ root or './' }}">{{ seal() }}<span>Ink <em>&amp;</em> Tone</span></a>
+        <p>Learn Chinese one word at a time, on your lock screen, home screen and Apple Watch.</p>
+      </div>
+      <nav aria-label="Product">
+        <h2>Product</h2>
+        <ul>
+          <li><a href="{{ root }}#widgets">Features</a></li>
+          <li><a href="{{ root }}#watch">Apple Watch</a></li>
+          <li><a href="{{ root }}#pricing">Pricing</a></li>
+          <li><a href="{{ root }}#faq">Questions</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Help">
+        <h2>Help</h2>
+        <ul>
+          <li><a href="{{ root }}support/">Support</a></li>
+          <li><a href="{{ root }}privacy/">Privacy policy</a></li>
+          <li><a href="{{ root }}data/">Open data</a></li>
+          <li><a href="{{ root }}press/">Press kit</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="About">
+        <h2>About</h2>
+        <ul>
+          <li>Made by {{ cfg.maker }}</li>
+          <li><a href="{{ cfg.repo_url }}">GitHub</a></li>
+          <li><a href="{{ cfg.repo_url }}/issues/new/choose">Report a problem</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="legal">
+      <p>This website sets no cookies and loads nothing from other sites.</p>
+      <p>© {{ year }} {{ cfg.maker }}. HSK is a trademark of the Center for Language Education and Cooperation; Ink &amp; Tone is not affiliated with or endorsed by it.</p>
+      <p>Apple, the Apple logo, iPhone and Apple Watch are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

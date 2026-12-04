@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% from "macros.html" import shot %}
+{% block title %}Press kit · Ink & Tone{% endblock %}
+{% block description %}Facts, screenshots and the icon for writing about Ink & Tone, an iPhone and Apple Watch app for learning Chinese words.{% endblock %}
+{% block body_class %}longform press{% endblock %}
+{% block main %}
+<div class="page">
+  <div class="narrow prose">
+    <h1 class="page-title">Press kit</h1>
+    <p class="page-lead">Everything you need to write about Ink &amp; Tone. Use the screenshots and the icon freely in articles and reviews.</p>
+    <h2 id="facts">Fact sheet</h2>
+    <div class="table-scroll" role="region" tabindex="0" aria-label="Fact sheet">
+    <table>
+      <tbody>
+        <tr><th scope="row">Name</th><td>Ink &amp; Tone</td></tr>
+        <tr><th scope="row">What it is</th><td>An app for learning Chinese words from the lock screen, home screen and Apple Watch, with tone colours, stroke-order handwriting and spaced repetition{% if cfg.show_v11 %}, plus an offline dictionary, a reader and camera lookup{% endif %}.</td></tr>
+        <tr><th scope="row">Platforms</th><td>iPhone (iOS 17 or later) and Apple Watch (watchOS 10 or later)</td></tr>
+        <tr><th scope="row">Release</th><td>{{ cfg.launch_text }}</td></tr>
+        <tr><th scope="row">Price</th><td>Free to download, with {{ cfg.free_levels }} free. Pro: {{ cfg.price_year }} a year with a free week, or {{ cfg.price_once }} once.</td></tr>
+        <tr><th scope="row">Word lists</th><td>HSK 2026, HSK 3.0 (2021) and HSK 2.0: 11,470 words in all</td></tr>
+        <tr><th scope="row">Privacy</th><td>No account, no ads, no analytics, no tracking. Works offline.</td></tr>
+        <tr><th scope="row">Maker</th><td>{{ cfg.maker }}, an independent developer</td></tr>
+        <tr><th scope="row">Contact</th><td>{% if cfg.support_email %}<a href="mailto:{{ cfg.support_email }}">{{ cfg.support_email }}</a>{% else %}<a href="{{ cfg.repo_url }}/issues/new/choose">GitHub</a>{% endif %}</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <h2 id="icon">Icon</h2>
+    <p><a href="../apple-touch-icon.png" download>App icon, 180 × 180 PNG</a>{% if cfg.press_zip is defined and cfg.press_zip %} · <a href="{{ cfg.press_zip }}">Full-size screenshots and icon (zip)</a>{% endif %}</p>
+    <h2 id="screens">Screenshots</h2>
+    <div class="press-shots">
+      {{ shot(images, root, "hero-lock", "The lock screen with the Word and Sentence widgets.", "(max-width: 700px) 44vw, 220px", "device phone") }}
+      {{ shot(images, root, "session", "A study session meeting a new word.", "(max-width: 700px) 44vw, 220px", "device phone") }}
+      {{ shot(images, root, "char", "A character page with stroke order.", "(max-width: 700px) 44vw, 220px", "device phone") }}
+      {% if cfg.show_v11 %}{{ shot(images, root, "dict", "The dictionary.", "(max-width: 700px) 44vw, 220px", "device phone") }}{% endif %}
+    </div>
+    <p class="small">Images show the app in Apple’s official device frames. Apple, iPhone and Apple Watch are trademarks of Apple Inc.</p>
+  </div>
+</div>
+{% endblock %}

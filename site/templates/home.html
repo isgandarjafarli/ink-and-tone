@@ -1,0 +1,314 @@
+{% extends "base.html" %}
+{% from "macros.html" import icon, shot, pinyin, seal %}
+{% block title %}Ink & Tone: learn Chinese on your lock screen and Apple Watch{% endblock %}
+{% block og_title %}Learn Chinese every time you check the time{% endblock %}
+{% block description %}Learn HSK Chinese words from your lock screen, home screen and Apple Watch. Tone colours, stroke-order handwriting and an offline dictionary. No account, no tracking. Free to start.{% endblock %}
+{% block head %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MobileApplication","name":"Ink & Tone","operatingSystem":"iOS 17.0 or later; watchOS 10.0 or later","applicationCategory":"EducationalApplication","inLanguage":"en","url":"{{ cfg.site_url }}","image":"{{ cfg.site_url }}og.png","author":{"@type":"Person","name":"{{ cfg.maker }}"},"offers":[{"@type":"Offer","price":"0","priceCurrency":"EUR","name":"Free"},{"@type":"Offer","price":"{{ cfg.price_year | replace('€', '') }}","priceCurrency":"EUR","name":"Pro, yearly"},{"@type":"Offer","price":"{{ cfg.price_once | replace('€', '') }}","priceCurrency":"EUR","name":"Pro, once"}]{% if cfg.app_store_url %},"downloadUrl":"{{ cfg.app_store_url }}"{% endif %}}
+</script>
+<script type="application/json" id="hero-words">{{ words | tojson }}</script>
+<script type="application/json" id="quiz-words">{{ quiz | tojson }}</script>
+{% endblock %}
+{% block body_class %}home{% endblock %}
+{% block main %}
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-copy">
+    <p class="eyebrow">For iPhone and Apple Watch · {{ "Available now" if cfg.app_store_url else "Out " ~ cfg.launch_text }}</p>
+    <h1 class="display" id="hero-title">Learn Chinese every time you check the&nbsp;time.</h1>
+    <p class="lead">Ink &amp; Tone puts the word you’re learning on your lock screen, home screen and watch face. Five-minute sessions with tone colours and handwriting turn those glances into words you&nbsp;know.</p>
+    <div class="cta-row">
+      {% if cfg.app_store_url %}
+      <a class="button" href="{{ cfg.app_store_url }}">View on the App Store</a>
+      {% else %}
+      <a class="button" href="launch.ics" download>{{ icon("calendar") }}<span>Add {{ cfg.launch_text | replace(" 2027", "") }} to my calendar</span></a>
+      {% endif %}
+      <a class="textlink" href="#pricing">What’s free</a>
+    </div>
+    <p class="small">Free to download. HSK 1 and 2 free for good. No account, no ads, no tracking.</p>
+  </div>
+  <div class="wrap stage">
+    <div class="bg-char" aria-hidden="true" lang="zh-Hans">砚</div>
+    <figure class="word-card" id="word-card" aria-label="Lock screen widget, shown larger">
+      <figcaption class="wc-label"><span>Lock screen widget</span>
+        <button class="wc-pause" type="button" hidden aria-pressed="false"><span class="visually-hidden">Pause the changing words</span>{{ icon("pause") }}</button>
+      </figcaption>
+      {% set w = words[0] %}
+      <div class="wc-body">
+        <p class="wc-word" lang="zh-Hans">{{ w.s }}</p>
+        <p class="wc-meta">{{ pinyin(w.p) }} <span class="wc-mean">{{ w.m.split(";")[0] }}</span></p>
+        <p class="wc-zh" lang="zh-Hans">{{ w.zh }}</p>
+        <p class="wc-en">{{ w.en }}</p>
+      </div>
+      <div class="wc-dots" aria-hidden="true">{% for x in words %}<i{% if loop.first %} class="on"{% endif %}></i>{% endfor %}</div>
+    </figure>
+    {{ shot(images, "", "hero-lock", "An iPhone lock screen. Under the clock, the Word widget shows 朋友, péngyou, friend, and the Sentence widget shows 一个朋友明天要过来, A friend’s coming over tomorrow.", "(max-width: 700px) 62vw, 320px", "device phone", eager=True) }}
+    {{ shot(images, "", "hero-watch", "An Apple Watch showing today’s word, 朋友, péngyou, friend.", "(max-width: 700px) 30vw, 168px", "device watch", eager=True) }}
+  </div>
+</section>
+
+<section class="facts" aria-label="In numbers">
+  <div class="wrap">
+    <ul>
+      <li><b>11,470</b><span>HSK words from three official lists</span></li>
+      <li><b>15,193</b><span>real example sentences</span></li>
+      <li><b>3,034</b><span>characters with stroke order</span></li>
+      <li><b>{{ cfg.dictionary_words }}</b><span>words in the offline dictionary</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="widgets" aria-labelledby="widgets-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Widgets</p>
+      <h2 class="h2" id="widgets-title">A word in the corner of your&nbsp;eye.</h2>
+      <p>You pick up your phone dozens of times a day. Each time, today’s word is there, with its pinyin and a real sentence that uses it. Mark it known, or move on, without opening the&nbsp;app.</p>
+    </div>
+    <div class="crops reveal">
+      <figure class="screen">
+        {{ shot(images, "", "lock-top", "The lock screen: the Word widget with 朋友, péngyou, friend, and the Sentence widget with a sentence that uses it.", "(max-width: 899px) 92vw, 440px") }}
+        <figcaption><b>Under the clock</b>A word and a sentence that uses it.</figcaption>
+      </figure>
+      <figure class="screen">
+        {{ shot(images, "", "widget-large", "The large home screen widget with a word, its pinyin in tone colours, a sentence and buttons to mark it known.", "(max-width: 899px) 92vw, 380px") }}
+        <figcaption><b>On the home screen</b>Mark it known without opening the app.</figcaption>
+      </figure>
+      <figure class="screen">
+        {{ shot(images, "", "widget-home", "Small and medium home screen widgets with today’s words.", "(max-width: 899px) 92vw, 380px") }}
+        <figcaption><b>As often as you like</b>A new word every 15 minutes, or once a day.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section study" aria-labelledby="study-title">
+  <div class="wrap split">
+    <div class="reveal">
+      <p class="eyebrow">Daily sessions</p>
+      <h2 class="h2" id="study-title">Five minutes a day that actually&nbsp;stick.</h2>
+      <p class="section-text">Each session mixes meeting a word, hearing it, picking its tones and writing it from memory. A spaced-repetition scheduler brings every word back just before you’d forget it, and words you miss come back in the same&nbsp;session.</p>
+      <ul class="points">
+        <li><span><b>1 to 30 new words a day.</b> Reviews fit around them.</span></li>
+        <li><span><b>Choose what to practise:</b> listening, handwriting, tones.</span></li>
+        <li><span><b>Streaks, recall and a practice calendar</b> that show the habit growing.</span></li>
+      </ul>
+    </div>
+    <div class="study-art reveal">
+      {{ shot(images, "", "session", "A study session: meeting a new word, with its pinyin, meaning, an example sentence and a button to hear it.", "(max-width: 899px) 70vw, 300px", "device phone") }}
+      <div class="quiz" id="quiz" hidden>
+        <p class="quiz-label">Try one: which tones?</p>
+        <p class="quiz-word" lang="zh-Hans">{{ quiz[0].s }}</p>
+        <p class="quiz-mean">{{ quiz[0].m }}</p>
+        <div class="quiz-options" role="group" aria-label="Choose the pinyin"></div>
+        <p class="quiz-status" role="status"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="characters" aria-labelledby="chars-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Characters</p>
+      <h2 class="h2" id="chars-title">Write it until your hand&nbsp;remembers.</h2>
+      <p>Watch each of 3,034 characters drawn stroke by stroke, trace it, then write it from memory. See its parts, its radical in red and where it came&nbsp;from.</p>
+    </div>
+    <div class="char-stage reveal">
+      <div class="grid-card">
+        <svg class="grid" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width=".35" stroke-dasharray="1.6 1.6"><path d="M50 0v100M0 50h100M0 0l100 100M100 0 0 100"/></svg>
+        {% for c in chars %}
+        <svg class="strokes{% if not loop.first %} is-hidden{% endif %}" viewBox="0 0 1024 1024" role="img" aria-label="{{ c.ch }}, written stroke by stroke" data-char="{{ c.ch }}">
+          <defs>{% for s in c.strokes %}<clipPath id="c{{ loop.index0 }}-{{ c.ch }}"><path d="{{ s.outline }}"/></clipPath>{% endfor %}</defs>
+          <g transform="scale(1,-1) translate(0,-900)">
+            {% for s in c.strokes %}<path class="ghost" d="{{ s.outline }}"/>{% endfor %}
+            {% for s in c.strokes %}<path class="m{% if s.radical %} radical{% endif %}" clip-path="url(#c{{ loop.index0 }}-{{ c.ch }})" d="{{ s.median }}" pathLength="1"/>{% endfor %}
+          </g>
+        </svg>
+        {% endfor %}
+        <button class="replay" type="button" hidden>{{ icon("replay") }}<span>Replay</span></button>
+      </div>
+      <div class="char-facts">
+        <div class="char-picker" role="group" aria-label="Choose a character" hidden>
+          {% for c in chars %}<button type="button" lang="zh-Hans" aria-pressed="{{ 'true' if loop.first else 'false' }}" data-char="{{ c.ch }}">{{ c.ch }}</button>{% endfor %}
+        </div>
+        {% for c in chars %}
+        <div class="char-info{% if not loop.first %} is-hidden{% endif %}" data-char="{{ c.ch }}">
+          <p class="big"><span lang="zh-Hans">{{ c.ch }}</span> {{ pinyin(c.pinyin) }}</p>
+          <p class="char-mean">{{ c.meaning }} · {{ c.count }} strokes</p>
+          <p class="parts">{% for p in c.parts %}<span class="p{% if p == c.radical %} radical{% endif %}" lang="zh-Hans">{{ p }}</span>{% if not loop.last %}<span aria-hidden="true">+</span>{% endif %}{% endfor %}</p>
+          {% if c.hint %}<p class="hint">{{ c.hint }}.</p>{% endif %}
+        </div>
+        {% endfor %}
+        <p class="footnote">Stroke data from Make Me a Hanzi, after Arphic’s fonts. Character origins are a memory aid, not etymology.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="tones" aria-labelledby="tones-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Tone colours</p>
+      <h2 class="h2" id="tones-title">See the tones before you can hear&nbsp;them.</h2>
+      <p>Every tone has its own colour, on the pinyin and on the characters, in the app, the widgets and on your watch. Soon a word looks wrong before it sounds&nbsp;wrong.</p>
+    </div>
+    <ul class="tones reveal">
+      {% set tones = [("妈", "mā", "mother", "1st tone", "M8 10 L92 10"), ("麻", "má", "hemp", "2nd tone", "M8 34 L92 6"), ("马", "mǎ", "horse", "3rd tone", "M8 22 Q40 46 58 42 T92 10"), ("骂", "mà", "to scold", "4th tone", "M8 6 L92 40"), ("吗", "ma", "question word", "neutral tone", "")] %}
+      {% for ch, py, en, label, curve in tones %}
+      <li class="tone">
+        <button type="button" class="say" data-say="{{ ch }}" hidden><span class="visually-hidden">Hear {{ py }}</span>{{ icon("speaker") }}</button>
+        <p class="ch t{{ loop.index }}" lang="zh-Hans">{{ ch }}</p>
+        <p class="py t{{ loop.index }}" lang="zh-Latn-pinyin">{{ py }}</p>
+        <p class="en">{{ en }}</p>
+        <svg viewBox="0 0 100 46" aria-hidden="true" class="t{{ loop.index }}"><path class="axis" d="M4 23h92"/>{% if curve %}<path class="curve" d="{{ curve }}" pathLength="1"/>{% else %}<circle class="dot" cx="50" cy="30" r="5"/>{% endif %}</svg>
+        <p class="label">{{ label }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="footnote">iOS draws lock screen widgets in a single colour. Everywhere else, the tones are in colour.</p>
+  </div>
+</section>
+
+{% if cfg.show_v11 %}
+<section class="section alt" id="dictionary" aria-labelledby="dict-title">
+  <div class="wrap split flip">
+    <div class="reveal">
+      <p class="eyebrow">Dictionary and reader</p>
+      <h2 class="h2" id="dict-title">Look anything up. Read real&nbsp;Chinese.</h2>
+      <p class="section-text">An offline dictionary of more than 100,000 words: search with characters, pinyin or English. Paste a message into the reader and pinyin appears over every word, with the ones you haven’t learned underlined.</p>
+      <ul class="points">
+        <li><span><b>Save any word to study</b> <span class="tag">Pro</span><br>straight from the dictionary or a text.</span></li>
+        <li><span><b>Point the camera at a menu</b> <span class="tag">Pro</span><br>or a sign, and tap the words.</span></li>
+        <li><span><b>Up to {{ cfg.reader_pro }} characters</b> in the reader with Pro, {{ cfg.reader_free }} for free.</span></li>
+      </ul>
+    </div>
+    <div class="devices-2 reveal">
+      {{ shot(images, "", "dict", "The dictionary entry for a word, with its pinyin in tone colours, meanings and example sentences.", "(max-width: 899px) 44vw, 280px", "device phone") }}
+      {{ shot(images, "", "reader", "The reader: a Chinese text with pinyin above every word and unlearned words underlined.", "(max-width: 899px) 44vw, 280px", "device phone") }}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section band" id="watch" aria-labelledby="watch-title">
+  <div class="wrap">
+    <div class="section-head centered reveal">
+      <p class="eyebrow">Apple Watch</p>
+      <h2 class="h2" id="watch-title">On your wrist, between everything&nbsp;else.</h2>
+      <p>Today’s word on your watch face, changing through the day. Quick reviews with a tap. The whole screen as a page to write&nbsp;on.</p>
+    </div>
+    <div class="watches reveal">
+      <figure>{{ shot(images, "", "watch-face", "A watch face with an Ink & Tone complication showing today’s word.", "(max-width: 700px) 30vw, 200px") }}<figcaption><b>On the watch face</b>A complication with today’s word.</figcaption></figure>
+      <figure>{{ shot(images, "", "watch-review", "A review on the watch: a word and buttons for Again and Good.", "(max-width: 700px) 30vw, 200px") }}<figcaption><b>Reviews in seconds</b>Tap Again or Good.</figcaption></figure>
+      <figure>{{ shot(images, "", "watch-write", "Writing a character on the watch screen with a finger.", "(max-width: 700px) 30vw, 200px") }}<figcaption><b>Write on your wrist</b>The whole screen is the page.</figcaption></figure>
+    </div>
+    <p class="footnote">Ink &amp; Tone for Apple Watch is part of Pro. It needs watchOS 10 or later.</p>
+  </div>
+</section>
+
+<section class="section" id="privacy" aria-labelledby="privacy-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Privacy</p>
+      <h2 class="h2" id="privacy-title">Nothing to sign up for. Nothing leaves your&nbsp;phone.</h2>
+    </div>
+    <div class="three reveal">
+      <div><h3 class="h3">No account</h3><p>Open it and start. There is nothing to sign in to.</p></div>
+      <div><h3 class="h3">Works offline</h3><p>Words, sentences, strokes, the dictionary and the voice are all on the device.</p></div>
+      <div><h3 class="h3">No tracking</h3><p>No ads, analytics or crash reporting: not in the app, and not on this website.</p></div>
+    </div>
+    <p class="links"><a class="textlink" href="privacy/">Read the privacy policy (it’s short)</a> <a class="textlink" href="data/">Where the words come from</a></p>
+  </div>
+</section>
+
+<section class="section alt" id="pricing" aria-labelledby="pricing-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Pricing</p>
+      <h2 class="h2" id="pricing-title">Start free. Stay as long as you&nbsp;like.</h2>
+      <p>{{ cfg.free_levels }} are free for good, with every kind of question, stroke order, the dictionary and the word on your lock screen. Pro opens everything&nbsp;else.</p>
+    </div>
+    <div class="plans reveal">
+      <article class="plan" aria-labelledby="plan-free">
+        <h3 class="plan-name" id="plan-free">Free</h3>
+        <p class="price">€0</p>
+        <p class="price-note">No account. No ads. No time limit.</p>
+        <ul>
+          <li>{{ icon("check") }}<span>{{ cfg.free_levels }}, in all three word lists</span></li>
+          <li>{{ icon("check") }}<span>Every kind of question, stroke order and handwriting</span></li>
+          {% if cfg.show_v11 %}<li>{{ icon("check") }}<span>The full offline dictionary, and the reader for short texts</span></li>{% endif %}
+          <li>{{ icon("check") }}<span>The Word widget on your lock screen and home screen</span></li>
+          <li>{{ icon("check") }}<span>Progress, streaks, reminders and backup</span></li>
+        </ul>
+      </article>
+      <article class="plan pro" aria-labelledby="plan-pro">
+        <h3 class="plan-name" id="plan-pro">Pro {{ seal("seal small") }}</h3>
+        <fieldset class="switch">
+          <legend>Choose how to pay</legend>
+          <input type="radio" name="plan" id="plan-year" checked><label for="plan-year">Yearly</label>
+          <input type="radio" name="plan" id="plan-once"><label for="plan-once">Once</label>
+        </fieldset>
+        <div class="yearly">
+          <p class="price">{{ cfg.price_year }}<small>a year</small></p>
+          <p class="price-note">First week free, then {{ cfg.price_year }} a year. Cancel any time in Settings.</p>
+        </div>
+        <div class="once">
+          <p class="price">{{ cfg.price_once }}<small>once</small></p>
+          <p class="price-note">Pay once and Pro is yours for good.</p>
+        </div>
+        <ul>
+          <li>{{ icon("check") }}<span>Every HSK level, from 3 to 7–9</span></li>
+          <li>{{ icon("check") }}<span>The Sentence lock screen widget, and the medium and large home screen widgets</span></li>
+          <li>{{ icon("check") }}<span>Ink &amp; Tone for Apple Watch and its reviews complication</span></li>
+          {% if cfg.show_v11 %}
+          <li>{{ icon("check") }}<span>Camera lookup, and the reader for long texts</span></li>
+          <li>{{ icon("check") }}<span>Save any dictionary word to study</span></li>
+          {% endif %}
+        </ul>
+      </article>
+    </div>
+    <p class="price-terms">Prices in euros, including VAT. The App Store shows the price for your country. Apple handles payment, the free week and cancellation.</p>
+  </div>
+</section>
+
+<section class="section" id="faq" aria-labelledby="faq-title">
+  <div class="narrow">
+    <h2 class="h2 reveal" id="faq-title">Questions</h2>
+    <div class="faq reveal">
+      {% set faqs = [
+        ("When can I get it?", "On the App Store on " ~ cfg.launch_text ~ ". Add the day to your calendar with the button at the top of this page."),
+        ("What’s free, and what does Pro add?", cfg.free_levels ~ " are free for good, with every kind of question, the dictionary and the Word widget. Pro adds every other level, the sentence and home screen widgets, the Apple Watch app" ~ (", camera lookup and long texts in the reader." if cfg.show_v11 else ".")),
+        ("How does the free week work?", "Start it from Settings › Pro. Apple charges " ~ cfg.price_year ~ " at the end of the week unless you cancel at least 24 hours before, in the iPhone Settings app under your name › Subscriptions."),
+        ("Which HSK lists does it use?", "The HSK 2026 list used by the current exam, HSK 3.0 from the 2021 standard and the classic HSK 2.0 list. Switch any time; a word you’ve learned counts on every list."),
+        ("Do I need an account or an internet connection?", "No. Only buying or restoring Pro needs a connection."),
+        ("Do I need an Apple Watch?", "No. The watch app is optional, and part of Pro."),
+        ("Which devices does it work on?", "iPhone with iOS 17 or later, and Apple Watch with watchOS 10 or later."),
+        ("Where do the words and sentences come from?", "From open projects: CC-CEDICT, Tatoeba, Make Me a Hanzi, Unicode and LXGW WenKai. The open data page lists every file and licence."),
+        ("Can I move my progress to a new phone?", "Yes, with Export progress and Import progress in Settings. Your progress is also in your normal iPhone backups."),
+      ] %}
+      {% for q, a in faqs %}
+      <details name="faq"><summary><h3>{{ q }}</h3></summary><div class="answer"><p>{{ a }}</p></div></details>
+      {% endfor %}
+    </div>
+    <p class="links"><a class="textlink" href="support/">More answers on the support page</a></p>
+  </div>
+</section>
+
+<section class="section alt closing" aria-labelledby="closing-title">
+  <div class="bg-char" aria-hidden="true" lang="zh-Hans">字</div>
+  <div class="wrap">
+    {{ seal() }}
+    <h2 class="h2" id="closing-title">Your first word is&nbsp;waiting.</h2>
+    <p class="lead">{{ "On the App Store now" if cfg.app_store_url else "Out " ~ cfg.launch_text }}, for iPhone and Apple Watch.</p>
+    <div class="cta-row">
+      {% if cfg.app_store_url %}
+      <a class="button" href="{{ cfg.app_store_url }}">View on the App Store</a>
+      {% else %}
+      <a class="button" href="launch.ics" download>{{ icon("calendar") }}<span>Remind me on the day</span></a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

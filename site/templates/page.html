@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}{{ meta.title }} · Ink & Tone{% endblock %}
+{% block description %}{{ meta.description }}{% endblock %}
+{% block body_class %}longform {{ kind }}{% endblock %}
+{% block main %}
+<div class="page">
+  <div class="page-grid wrap">
+    <aside class="toc" aria-label="On this page">
+      <p>On this page</p>
+      <ol>{% for id, name in toc %}<li><a href="#{{ id }}">{{ name }}</a></li>{% endfor %}</ol>
+    </aside>
+    <article class="prose">
+      <h1 class="page-title">{{ meta.title }}</h1>
+      {% if meta.updated is defined %}<p class="updated">Last updated {{ meta.updated }}</p>{% endif %}
+      {% if meta.lead is defined %}<p class="page-lead">{{ meta.lead }}</p>{% endif %}
+      {{ body | safe }}
+      {% if kind == "support" %}
+      <section class="contact-card" aria-labelledby="contact">
+        <h2 id="contact">Still stuck?</h2>
+        {% if cfg.support_email %}
+        <p>Email <a href="mailto:{{ cfg.support_email }}">{{ cfg.support_email }}</a>. You’ll get an answer from the person who makes the app, usually within two working days.</p>
+        <p>Or <a href="{{ cfg.repo_url }}/issues/new/choose">open an issue on GitHub</a>, where anyone can read it.</p>
+        {% else %}
+        <p><a href="{{ cfg.repo_url }}/issues/new/choose">Open an issue on GitHub</a> and describe what happened. The person who makes the app reads every one. Issues are public, so please leave out anything private.</p>
+        {% endif %}
+        <p class="small">It helps to include your iPhone model, iOS version and the app’s version, shown in Settings › About and data sources.</p>
+      </section>
+      {% endif %}
+    </article>
+  </div>
+</div>
+{% endblock %}
