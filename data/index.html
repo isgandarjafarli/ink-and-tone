@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Open data · Ink &amp; Tone</title>
 <meta name="description" content="Learn Chinese one word at a time, on your lock screen, home screen and Apple Watch.">
 <link rel="icon" href="../icon.png">
@@ -91,13 +93,23 @@ figcaption b { display:block; color:var(--ink); }
 from open projects. Here they are exactly as the app ships them, free to download, with their licences.</p>
 <table>
 <tr><th>File</th><th>What it holds</th><th>Licence</th><th>Size</th></tr>
-<tr><td><a href="words.json">words.json</a></td><td>Words, levels, frequency, parts of speech, topics and definitions</td><td>MIT (word lists); CC BY-SA 4.0 (definitions)</td><td class="size">2.0 MB</td></tr><tr><td><a href="sentences.json">sentences.json</a></td><td>Example sentences, with both Tatoeba ids and both authors</td><td>CC BY 2.0 FR</td><td class="size">5.2 MB</td></tr><tr><td><a href="chars.json">chars.json</a></td><td>Character readings, meanings and radicals</td><td>Unicode License v3</td><td class="size">265 KB</td></tr><tr><td><a href="widget_words.tsv">widget_words.tsv</a></td><td>The compact word list the widgets and the watch read</td><td>MIT; CC BY-SA 4.0; CC BY 2.0 FR</td><td class="size">1.7 MB</td></tr><tr><td><a href="strokes.pack">strokes.pack</a></td><td>Stroke outlines and medians, with a change notice inside</td><td>Arphic Public License</td><td class="size">8.1 MB</td></tr><tr><td><a href="SealKai-Subset.ttf">SealKai-Subset.ttf</a></td><td>The Chinese font, a renamed subset of LXGW WenKai</td><td>SIL Open Font License 1.1</td><td class="size">2.3 MB</td></tr><tr><td><a href="ThirdPartyNotices.txt">ThirdPartyNotices.txt</a></td><td>Every licence text and change note</td><td></td><td class="size">21 KB</td></tr>
+<tr><td><a href="words.json">words.json</a></td><td>Words, levels, frequency, parts of speech, topics and definitions</td><td>CC BY-SA 4.0 as a whole (it holds CC-CEDICT definitions); the word lists inside keep their MIT notice</td><td class="size">2.0 MB</td></tr><tr><td><a href="sentences.json">sentences.json</a></td><td>Example sentences, with both Tatoeba ids and both authors</td><td>CC BY 2.0 FR</td><td class="size">5.2 MB</td></tr><tr><td><a href="chars.json">chars.json</a></td><td>Character readings, meanings and radicals</td><td>Unicode License v3</td><td class="size">265 KB</td></tr><tr><td><a href="parts.json">parts.json</a></td><td>Character parts, origins and the radical&#x27;s strokes, from Make Me a Hanzi&#x27;s dictionary</td><td>GNU LGPL v3 or later</td><td class="size">251 KB</td></tr><tr><td><a href="LGPL-3.0.txt">LGPL-3.0.txt</a></td><td>The GNU Lesser General Public License, version 3, for parts.json</td><td></td><td class="size">8 KB</td></tr><tr><td><a href="GPL-3.0.txt">GPL-3.0.txt</a></td><td>The GNU General Public License, version 3, which the LGPL builds on</td><td></td><td class="size">35 KB</td></tr><tr><td><a href="widget_words.tsv">widget_words.tsv</a></td><td>The compact word list the widgets and the watch read</td><td>CC BY-SA 4.0 as a whole; MIT notice kept; its sentences CC BY 2.0 FR</td><td class="size">1.7 MB</td></tr><tr><td><a href="strokes.pack">strokes.pack</a></td><td>Stroke outlines and medians, with a change notice inside</td><td>Arphic Public License</td><td class="size">8.1 MB</td></tr><tr><td><a href="ARPHICPL.TXT">ARPHICPL.TXT</a></td><td>The Arphic Public License, unaltered, for strokes.pack</td><td></td><td class="size">7 KB</td></tr><tr><td><a href="SealKai-Subset.ttf">SealKai-Subset.ttf</a></td><td>The Chinese font, a renamed subset of LXGW WenKai</td><td>SIL Open Font License 1.1</td><td class="size">2.3 MB</td></tr><tr><td><a href="ThirdPartyNotices.txt">ThirdPartyNotices.txt</a></td><td>Every licence text and change note</td><td></td><td class="size">68 KB</td></tr>
 </table>
 <h2>Sources and changes</h2>
 <p><a href="ThirdPartyNotices.txt">ThirdPartyNotices.txt</a> names every source, says what was changed and
 when, and holds the full licence texts. The adapted CC-CEDICT definitions are released under CC BY-SA 4.0.</p>
+<h2>Character parts (GNU LGPL)</h2>
+<p><a href="parts.json">parts.json</a> comes from the dictionary of
+<a href="https://github.com/skishore/makemeahanzi">Make Me a Hanzi</a> by Shaunak Kishore
+(<a href="https://github.com/skishore/makemeahanzi/blob/master/dictionary.txt">the original dictionary.txt</a>), itself derived from Unihan and
+CJKlib, and stays under the <a href="LGPL-3.0.txt">GNU LGPL, version 3</a> or any later version (which builds on the
+<a href="GPL-3.0.txt">GNU GPL, version 3</a>). The file names its source, licence and changes at the top, and
+<a href="scripts/build_parts.py"><code>build_parts.py</code></a> shows how it was made. You may change it and use your
+version in the app: Settings › About and data sources › Character parts file. That screen also shares the exact file the
+app is using. Nothing in the app's terms limits these rights, including changing the file and reverse engineering
+the app to debug your changes.</p>
 <h2>How the files were built</h2>
-<p><a href="scripts/build_chars.py"><code>build_chars.py</code></a>, <a href="scripts/build_strokes.py"><code>build_strokes.py</code></a>, <a href="scripts/build_widget_words.py"><code>build_widget_words.py</code></a>, <a href="scripts/build_words.py"><code>build_words.py</code></a>, <a href="scripts/clean_meanings.py"><code>clean_meanings.py</code></a>, <a href="scripts/credit_sentences.py"><code>credit_sentences.py</code></a>, <a href="scripts/rename_font.py"><code>rename_font.py</code></a></p>
+<p><a href="scripts/build_chars.py"><code>build_chars.py</code></a>, <a href="scripts/build_parts.py"><code>build_parts.py</code></a>, <a href="scripts/build_strokes.py"><code>build_strokes.py</code></a>, <a href="scripts/build_widget_words.py"><code>build_widget_words.py</code></a>, <a href="scripts/build_words.py"><code>build_words.py</code></a>, <a href="scripts/clean_meanings.py"><code>clean_meanings.py</code></a>, <a href="scripts/credit_sentences.py"><code>credit_sentences.py</code></a>, <a href="scripts/drop_sentences.py"><code>drop_sentences.py</code></a>, <a href="scripts/rename_font.py"><code>rename_font.py</code></a></p>
 <p>The app's own code is not open source; these licences cover the data and the font only.</p>
 
 <footer>© 2026 Isgandar Jafarli. HSK is a trademark of the Center for Language Education and Cooperation;

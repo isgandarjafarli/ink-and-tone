@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds words.json and sentences.json from open sources. This is the script that made the
-bundled files on 16 November 2026; clean_meanings.py, build_widget_words.py and
-credit_sentences.py then ran on its output.
+bundled files on 16 November 2026; clean_meanings.py, credit_sentences.py and drop_sentences.py
+then ran on its output, and build_widget_words.py last.
 
 Inputs (in DATA dir):
   hsk.json                         complete-hsk-vocabulary (MIT): words, HSK levels, frequency, parts of speech
