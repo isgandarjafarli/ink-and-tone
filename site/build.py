@@ -189,7 +189,7 @@ def build_fonts(text: str) -> dict:
         out[f.name] = name
     # The brush font: only the characters the pages use.
     hanzi = sorted({c for c in text if "\u2e80" <= c <= "\u9fff" or "\uff00" <= c <= "\uffef"})
-    font = TTFont(DATA / "SealKai-Subset.ttf")
+    font = TTFont(DATA / "SealKai-Subset.ttf", recalcTimestamp=False)
     opts = subset.Options()
     opts.flavor = "woff2"
     opts.layout_features = ["kern", "vert", "locl"]

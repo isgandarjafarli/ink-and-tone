@@ -44,7 +44,7 @@ Open **Settings** and choose **Word list** or **My level**. Your progress is kep
 
 ### Which word lists are there?
 
-The HSK 2026 list used by the current exam, HSK 3.0 from the 2021 standard and the classic HSK 2.0 list. A word you have learned counts on every list that has it.
+Three. **HSK 2026** is the new syllabus published in November 2025, which the HSK exams use from December 2026. **HSK 3.0** is the 2021 standard, and **HSK 2.0** the classic list most textbooks follow. A word you have learned counts on every list that has it.
 
 ### The voice sounds robotic
 

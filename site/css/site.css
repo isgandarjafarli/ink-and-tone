@@ -56,6 +56,7 @@ a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 2px solid var(--seal-text); outline-offset: 3px; border-radius: 6px; }
 ::selection { background: var(--seal-soft); color: var(--ink); }
 [lang|="zh"] { font-family: var(--kai); }
+[lang="zh-Latn-pinyin"] { font-family: var(--sans); }
 .zh-plain[lang|="zh"] { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", var(--sans); }
 h1, h2, h3, p { margin: 0; }
 h1, h2 { font-family: var(--serif); font-weight: 500; text-wrap: balance; }

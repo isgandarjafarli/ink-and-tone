@@ -2,7 +2,7 @@
 @font-face { font-family: "Inter"; src: url("fonts/inter.0b7a691464.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
 @font-face { font-family: "Source Serif"; src: url("fonts/source-serif.7e10db5967.woff2") format("woff2"); font-weight: 500 600; font-display: swap; }
 @font-face { font-family: "Source Serif"; src: url("fonts/source-serif-italic.5787ed2e84.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; unicode-range: U+26; }
-@font-face { font-family: "LXGW WenKai"; src: url("fonts/wenkai.7ff660e1e0.woff2") format("woff2"); font-display: block; unicode-range: U+2E80-9FFF, U+3000-303F, U+FF00-FFEF; }
+@font-face { font-family: "LXGW WenKai"; src: url("fonts/wenkai.4de8a6ce05.woff2") format("woff2"); font-display: block; unicode-range: U+2E80-9FFF, U+3000-303F, U+FF00-FFEF; }
 @font-face { font-family: "Inter Fallback"; src: local("Arial"); size-adjust: 107%; ascent-override: 90%; descent-override: 22%; line-gap-override: 0%; }
 @font-face { font-family: "Serif Fallback"; src: local("Georgia"); size-adjust: 96%; ascent-override: 98%; descent-override: 30%; line-gap-override: 0%; }
 :root {
@@ -48,6 +48,7 @@ a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 2px solid var(--seal-text); outline-offset: 3px; border-radius: 6px; }
 ::selection { background: var(--seal-soft); color: var(--ink); }
 [lang|="zh"] { font-family: var(--kai); }
+[lang="zh-Latn-pinyin"] { font-family: var(--sans); }
 .zh-plain[lang|="zh"] { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", var(--sans); }
 h1, h2, h3, p { margin: 0; }
 h1, h2 { font-family: var(--serif); font-weight: 500; text-wrap: balance; }
