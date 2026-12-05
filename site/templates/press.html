@@ -6,7 +6,7 @@
 {% block main %}
 <header class="page-head night press-head">
   <div class="wrap">
-    <img class="icon-big" src="../assets/img/apple-touch-icon.png" width="120" height="120" alt="The Ink &amp; Tone app icon: the character 砚 in white on a red seal">
+    <img class="icon-big" src="../assets/img/app-icon-dark.png" width="120" height="120" alt="The Ink &amp; Tone app icon: the character 砚 in white on a red seal">
     <h1 class="page-title">Press kit</h1>
     <p class="lead">Descriptions to quote, the facts, the icon and screenshots. Use them freely in articles and reviews about the&nbsp;app.</p>
   </div>
@@ -50,7 +50,7 @@
           <dt>Platforms</dt><dd>iPhone with iOS 17 or later; Apple Watch with watchOS 10 or later</dd>
           <dt>Release</dt><dd>{{ cfg.launch_text }}{% if cfg.app_store_url %} · <a href="{{ cfg.app_store_url }}">App Store</a>{% endif %}</dd>
           <dt>Price</dt><dd>Free to download, with {{ cfg.free_levels }} free. Pro: {{ cfg.price_year }} a year with a free {{ cfg.trial | replace("one ", "") }}, or {{ cfg.price_once }} once. Local prices elsewhere.</dd>
-          <dt>Word lists</dt><dd>HSK 2026, HSK 3.0 (2021) and HSK 2.0: {{ facts.words }} words, HSK 1 to 9</dd>
+          <dt>Word lists</dt><dd>HSK 2026, HSK 3.0 (2021) and HSK 2.0: {{ facts.words }} words, HSK 1 to 6 and the combined 7 to 9 band</dd>
           <dt>Content</dt><dd>{{ facts.sentences }} example sentences · {{ facts.characters }} characters with stroke order · {{ facts.dictionary }} dictionary entries</dd>
           <dt>Privacy</dt><dd>No account, no ads, no analytics, no tracking. Works offline.</dd>
           <dt>Open data</dt><dd>Every word list, sentence, stroke and font file the app ships, with its licence: <a href="../data/">open data</a></dd>
@@ -98,7 +98,11 @@
         <ul class="downloads">
           <li class="download">
             <div class="thumb"><img src="../assets/img/apple-touch-icon.png" width="180" height="180" alt="" loading="lazy"></div>
-            <a href="../assets/img/apple-touch-icon.png" download="ink-and-tone-icon.png">{{ icon("download") }}App icon</a><span>PNG · 180 × 180</span>
+            <a href="../assets/press/ink-and-tone-icon.png" download>{{ icon("download") }}App icon</a><span>PNG · 1024 × 1024</span>
+          </li>
+          <li class="download">
+            <div class="thumb on-dark"><img src="../assets/img/app-icon-dark.png" width="240" height="240" alt="" loading="lazy"></div>
+            <a href="../assets/press/ink-and-tone-icon-dark.png" download>{{ icon("download") }}App icon, dark</a><span>PNG · 1024 × 1024</span>
           </li>
           <li class="download">
             <div class="thumb"><img src="../assets/favicon.svg" width="120" height="120" alt="" loading="lazy"></div>
@@ -131,9 +135,28 @@
           </li>
           {% endfor %}
         </ul>
-        <p class="small">{% if cfg.press_zip is defined and cfg.press_zip %}<a href="{{ cfg.press_zip }}">Full-resolution screenshots and icon (zip)</a>. {% endif %}Device frames from Apple Design Resources.</p>
+        <p class="small">Device frames from Apple Design Resources.</p>
       </div>
     </section>
+
+    {% if kit %}
+    <section class="press-section" aria-labelledby="full-size">
+      <div class="press-label">
+        <h2 id="full-size">Full size</h2>
+        <p>The app icon at 1024 pixels and raw screenshots at the iPhone’s full resolution, without frames.</p>
+      </div>
+      <div class="press-body">
+        {% set z = kit[0] %}
+        <p><a class="button" href="../assets/press/{{ z.name }}" download>{{ icon("download") }}<span>Download the press kit</span></a></p>
+        <p class="small">ZIP · {{ z.size }} · {{ kit | length - 1 }} PNG files</p>
+        <ul class="files" role="list">
+          {% for f in kit[1:] %}
+          <li class="file"><a href="../assets/press/{{ f.name }}" download>{{ f.name }}</a><span class="size">{{ f.size }}</span><span class="what">{{ f.label }}, {{ f.w }} × {{ f.h }}</span></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </section>
+    {% endif %}
   </div>
 </div>
 {% endblock %}

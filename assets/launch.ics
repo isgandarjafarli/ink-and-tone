@@ -11,5 +11,10 @@ SUMMARY:Ink & Tone is out on the App Store
 DESCRIPTION:Learn Chinese on your lock screen and Apple Watch. https://isgandarjafarli.github.io/ink-and-tone/
 URL:https://isgandarjafarli.github.io/ink-and-tone/
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ink & Tone is out on the App Store today
+TRIGGER;RELATED=START:PT9H
+END:VALARM
 END:VEVENT
 END:VCALENDAR

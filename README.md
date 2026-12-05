@@ -35,17 +35,17 @@ It is a native app for iPhone and Apple Watch. It works offline, needs no accoun
 
 <table>
   <tr>
-    <td align="center" width="25%"><img src="assets/img/hero-lock-light-360.webp" width="180" alt="Lock screen with the word 朋友 and a sentence that uses it, under the clock"><br><sub><b>Lock screen</b><br>A word every time you check the time</sub></td>
-    <td align="center" width="25%"><img src="assets/img/session-light-360.webp" width="180" alt="A study session meeting the new word 喜欢, xǐhuan, to like"><br><sub><b>Daily sessions</b><br>Meet it, hear it, write it</sub></td>
+    <td align="center" width="25%"><img src="assets/img/hero-lock-light-440.webp" width="180" alt="Lock screen with the word 朋友 and a sentence that uses it, under the clock"><br><sub><b>Lock screen</b><br>A word every time you check the time</sub></td>
+    <td align="center" width="25%"><img src="assets/img/session-light-300.webp" width="180" alt="A study session meeting the new word 喜欢, xǐhuan, to like"><br><sub><b>Daily sessions</b><br>Meet it, hear it, write it</sub></td>
     <td align="center" width="25%"><img src="assets/img/char-light-320.webp" width="180" alt="The character page for a character, with its parts, origin and stroke order"><br><sub><b>Characters</b><br>Parts, origin and stroke order</sub></td>
-    <td align="center" width="25%"><img src="assets/img/dict-light-320.webp" width="180" alt="The dictionary entry for 咖啡馆, kāfēiguǎn, café"><br><sub><b>Dictionary</b><br>More than 100,000 words, offline</sub></td>
+    <td align="center" width="25%"><img src="assets/img/dict-light-320.webp" width="180" alt="The dictionary page for 朋友, péngyou, friend"><br><sub><b>Dictionary</b><br>More than 100,000 words, offline</sub></td>
   </tr>
 </table>
 
 <p align="center">
-  <img src="assets/img/watch-face-light-200.webp" width="150" alt="A watch face with today's word">&nbsp;&nbsp;
-  <img src="assets/img/watch-review-light-200.webp" width="150" alt="A quick review on Apple Watch">&nbsp;&nbsp;
-  <img src="assets/img/watch-write-light-200.webp" width="150" alt="Writing a character on the watch screen">
+  <img src="assets/img/watch-face-light-280.webp" width="150" alt="A watch face with today's word">&nbsp;&nbsp;
+  <img src="assets/img/watch-review-light-280.webp" width="150" alt="A quick review on Apple Watch">&nbsp;&nbsp;
+  <img src="assets/img/watch-write-light-280.webp" width="150" alt="Writing a character on the watch screen">
 </p>
 
 ## What it does
@@ -63,12 +63,13 @@ It is a native app for iPhone and Apple Watch. It works offline, needs no accoun
 | | Free | Pro |
 | --- | :---: | :---: |
 | HSK 1 and 2, in all three word lists | ✓ | ✓ |
-| HSK 3 to 7–9 | | ✓ |
+| HSK 3 to 6, and the combined 7 to 9 band | | ✓ |
 | Every question type, stroke order and handwriting | ✓ | ✓ |
 | The offline dictionary, and the reader for short texts | ✓ | ✓ |
 | The Word widget on the lock screen and home screen | ✓ | ✓ |
 | The Sentence widget, and the medium and large home screen widgets | | ✓ |
-| The Apple Watch app and its reviews complication | | ✓ |
+| Today’s word on Apple Watch and its watch face complication | ✓ | ✓ |
+| Reviews and handwriting on Apple Watch, and the reviews complication | | ✓ |
 | Camera lookup, long texts in the reader, saving dictionary words | | ✓ |
 
 Pro is €14.99 a year with a free first week, or €29.99 once. The App Store shows the price for your country.

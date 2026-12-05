@@ -126,7 +126,17 @@ def tone_of(syllable: str) -> int:
 
 
 def syllables(pinyin: str) -> list[dict]:
-    return [{"text": s, "tone": tone_of(s)} for s in pinyin.split()]
+    """The syllables of a word, written together as pinyin is: an apostrophe goes before a
+    syllable that starts with a, o or e, as in yílùpíng’ān."""
+    out = []
+    for i, s in enumerate(pinyin.split()):
+        base = unicodedata.normalize("NFD", s)[:1].lower()
+        out.append({"text": ("’" if i and base in "aoe" else "") + s, "tone": tone_of(s)})
+    return out
+
+
+def joined(pinyin: str) -> str:
+    return "".join(s["text"] for s in syllables(pinyin))
 
 
 def retone(syllable: str, tone: int) -> str:
@@ -288,7 +298,7 @@ def press_assets(images: dict) -> list[dict]:
     """The press kit's downloads: the largest size of each screenshot the site has."""
     shots = [("hero-lock", "Lock screen with the Word and Sentence widgets"), ("widget-large", "Large home screen widget"),
              ("widget-home", "Small and medium widgets"), ("today", "Today"), ("session", "A study session"),
-             ("writing", "Writing from memory"), ("char", "A character page"), ("dict", "The dictionary"),
+             ("writing", "Writing from memory"), ("char", "A character page"), ("dict", "A dictionary page"),
              ("reader", "The reader"), ("photo", "Photo and camera lookup"), ("watch-face", "Apple Watch face"),
              ("watch-review", "A review on Apple Watch"), ("watch-write", "Writing on Apple Watch")]
     out = []
@@ -383,6 +393,7 @@ def render_markdown(text: str, faq: bool = False) -> tuple[str, list]:
     body = body.replace("<table>", '<div class="table-scroll" role="region" tabindex="0"><table>').replace(
         "</table>", "</table></div>")
     body = re.sub(r"<th>", '<th scope="col">', body)
+    body = re.sub(r"(?s)<table>.*?</table>", label_cells, body)
     toc = [(t["id"], t["name"]) for t in md.toc_tokens]
     if faq:
         # Every question (h3) and its answer becomes a disclosure.
@@ -396,6 +407,40 @@ def render_markdown(text: str, faq: bool = False) -> tuple[str, list]:
             return out
         body = re.sub(r"(?s)(<h3 .*?)(?=<h2 |\Z)", fold, body)
     return body, toc
+
+
+def label_cells(match: re.Match) -> str:
+    """Gives each table cell its column's name, so narrow screens can show rows as cards."""
+    table = match.group(0)
+    heads = [re.sub(r"<[^>]+>", "", h).strip() for h in re.findall(r"(?s)<th[^>]*>(.*?)</th>", table)]
+
+    def row(m):
+        cells = iter(heads)
+        return re.sub(r"<td(?=[ >])", lambda c: f'<td data-label="{html.escape(next(cells, ""))}"', m.group(0))
+    return re.sub(r"(?s)<tr>.*?</tr>", row, table)
+
+
+def press_kit() -> list[dict]:
+    """Publishes site/press (made by tools/presskit.py) under assets/press, with one ZIP of it all."""
+    import zipfile
+    sys.path.insert(0, str(SITE / "tools"))
+    from presskit import FILES
+    out_dir = ASSETS / "press"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    files = []
+    zpath = out_dir / "ink-and-tone-press-kit.zip"
+    with zipfile.ZipFile(zpath, "w", zipfile.ZIP_STORED) as z:
+        for name, (_, label) in FILES.items():
+            src = SITE / "press" / name
+            if not src.exists():
+                continue
+            shutil.copy2(src, out_dir / name)
+            info = zipfile.ZipInfo(f"ink-and-tone-press-kit/{name}", date_time=(2026, 12, 1, 0, 0, 0))
+            info.external_attr = 0o644 << 16
+            z.writestr(info, src.read_bytes())
+            w, h = struct.unpack(">II", src.read_bytes()[16:24])
+            files.append({"name": name, "label": label, "w": w, "h": h, "size": size_text(src.stat().st_size)})
+    return files and [{"name": zpath.name, "label": "Everything below, in one ZIP", "size": size_text(zpath.stat().st_size)}] + files
 
 
 def external(html_text: str) -> str:
@@ -417,6 +462,7 @@ def main(check: bool = False) -> None:
     env.filters["syllables"] = syllables
     env.filters["tone"] = tone_of
     env.filters["zh"] = zh
+    env.filters["joined"] = joined
 
     for old in ASSETS.glob("**/*"):
         if old.is_file():
@@ -455,7 +501,8 @@ def main(check: bool = False) -> None:
                                            "body": terms_body, "toc": terms_toc, "kind": "terms"}),
         "support/index.html": ("page.html", {"root": "../", "path": "support/", "meta": support_meta,
                                              "body": support_body, "toc": support_toc, "kind": "support"}),
-        "press/index.html": ("press.html", {"root": "../", "path": "press/", "press": press_assets(images)}),
+        "press/index.html": ("press.html", {"root": "../", "path": "press/", "press": press_assets(images),
+                                              "kit": press_kit()}),
         "data/index.html": ("data.html", {"root": "../", "path": "data/", "files": data_files, "scripts": scripts}),
         # GitHub Pages serves 404.html for any missing path, so its links start from the site's root.
         "404.html": ("404.html", {"root": re.sub(r"^https?://[^/]+", "", base), "path": "404.html"}),
@@ -494,7 +541,11 @@ def main(check: bool = False) -> None:
         f"DTSTART;VALUE=DATE:{d}\r\nDTEND;VALUE=DATE:{nxt}\r\n"
         "SUMMARY:Ink & Tone is out on the App Store\r\n"
         f"DESCRIPTION:Learn Chinese on your lock screen and Apple Watch. {url}\r\n"
-        f"URL:{url}\r\nTRANSP:TRANSPARENT\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n")
+        f"URL:{url}\r\nTRANSP:TRANSPARENT\r\n"
+        # An alert at 9:00 on the day, in the calendar's own time zone.
+        "BEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:Ink & Tone is out on the App Store today\r\n"
+        "TRIGGER;RELATED=START:PT9H\r\nEND:VALARM\r\n"
+        "END:VEVENT\r\nEND:VCALENDAR\r\n")
     shutil.copy2(SITE / "favicon.svg", ASSETS / "favicon.svg")
 
     # GitHub Pages reads the custom domain from a CNAME file at the root of the branch.

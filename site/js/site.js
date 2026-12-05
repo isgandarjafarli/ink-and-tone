@@ -4,12 +4,22 @@ const $ = (sel, el = document) => el.querySelector(sel);
 const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
 document.documentElement.classList.add("js");
 
-// Header: a hairline once the page scrolls.
+// Header: a hairline once the page scrolls, and light over light bands, dark over dark ones.
 const header = $(".site-header");
 if (header) {
-  const onScroll = () => header.classList.toggle("scrolled", scrollY > 8);
+  const bands = $$("#main > *, .site-footer");
+  let queued = false;
+  const update = () => {
+    queued = false;
+    header.classList.toggle("scrolled", scrollY > 8);
+    const y = header.offsetHeight / 2;
+    const band = bands.find((b) => { const r = b.getBoundingClientRect(); return r.top <= y && r.bottom > y; });
+    header.classList.toggle("on-light", !!band && !band.classList.contains("night"));
+  };
+  const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
   addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
+  addEventListener("resize", onScroll, { passive: true });
+  update();
 }
 
 // The small-screen menu closes when a link is chosen, on Escape, and on a tap outside it.
@@ -45,10 +55,13 @@ function toneOf(s) {
   for (const ch of s.normalize("NFC").toLowerCase()) for (let t = 0; t < 4; t++) if (marks[t].includes(ch)) return t + 1;
   return 5;
 }
-const toneSpans = (p) => p.split(" ").map((s) => {
+// Syllables are written together, with an apostrophe before a, o or e: yílùpíng’ān.
+const joinMark = (s, i) => (i && /^[aoe]/i.test(s.normalize("NFD")) ? "’" : "") + s;
+const joinPinyin = (p) => p.split(" ").map(joinMark).join("");
+const toneSpans = (p) => p.split(" ").map((s, i) => {
   const span = document.createElement("span");
   span.className = "t" + toneOf(s);
-  span.textContent = s;
+  span.textContent = joinMark(s, i);
   return span;
 });
 
@@ -244,7 +257,7 @@ if (quiz && qs?.length) {
     }
     if (!right) b.classList.add("is-wrong");
     quiz.classList.add(right ? "right" : "wrong");
-    status.textContent = right ? "That’s it." : `It’s ${q.answer}.`;
+    status.textContent = right ? "That’s it." : `It’s ${joinPinyin(q.answer)}.`;
     say(q.s);
     setTimeout(() => { n++; render(); if (keyboard) opts.querySelector("button")?.focus({ preventScroll: true }); }, right ? 1300 : 2200);
   });

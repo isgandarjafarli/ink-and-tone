@@ -27,24 +27,33 @@ PHONE = ("Bezel-iPhone-17/PNG/iPhone 17 Pro/iPhone 17 Pro - Silver - Portrait.pn
 WATCH = ("Bezel-Apple-Watch-Series-11-2025/PNG/Sport Band/Apple Watch S11 - 46mm - Aluminum Jet Black + Sport Band Black.png",
          (72, 192), (416, 496))
 
-# name: (kind, screen, widths, crop as fractions of the screenshot's height)
+# name: (kind, screen, widths, crop, hide)
+#   crop: (top, bottom) as fractions of the height; for "crop" of the raw screenshot, for "phone"
+#         of the framed phone, so the device can rise from the bottom edge of a section.
+#   hide: an optional box (left, top, right, bottom) in screenshot pixels to paint over with the
+#         background around it. The watch clocks are hidden this way, so watches shown side by
+#         side never disagree about the time.
 # Every product image on the site is one entry here; the templates ask for it by name.
+WATCH_CLOCK = (294, 32, 390, 70)
 IMAGES = {
+    "hero-top":      ("phone", "widgets-lock", (640, 1280), (0, 0.47)),
     "hero-lock":     ("phone", "widgets-lock", (440, 820), None),
-    "hero-watch":    ("watch", "watch-home", (200, 380), None),
+    "hero-watch":    ("watch", "watch-home", (200, 380), None, WATCH_CLOCK),
     "lock-top":      ("crop", "widgets-lock", (480, 840), (0.068, 0.33)),
     "widget-large":  ("crop", "widgets-large", (420, 760), (0.075, 0.55)),
     "widget-home":   ("crop", "widgets-home", (420, 840), (0.075, 0.52)),
     "today":         ("phone", "today", (360, 720), None),
-    "session":       ("phone", "session-learn", (360, 720), None),
-    "writing":       ("phone", "session-writing-mid", (320, 680), None),
+    "session":       ("phone", "session-learn", (300, 600), None),
+    "listening":     ("phone", "session-listening", (300, 600), None),
+    "tone-question": ("phone", "session-tones", (300, 600), None),
+    "writing":       ("phone", "session-writing-mid", (300, 600), None),
     "char":          ("phone", "char", (320, 600), None),
-    "dict":          ("phone", "dict", (320, 680), None),
+    "dict":          ("phone", "word", (320, 680), None),
     "reader":        ("phone", "reader", (320, 680), None),
     "photo":         ("phone", "reader-photo", (320, 680), None),
-    "watch-face":    ("watch", "watch-face", (280, 520), None),
-    "watch-review":  ("watch", "watch-review", (280, 520), None),
-    "watch-write":   ("watch", "watch-write", (280, 520), None),
+    "watch-face":    ("watch", "watch-face", (280, 560), None, WATCH_CLOCK),
+    "watch-review":  ("watch", "watch-review", (280, 560), None, WATCH_CLOCK),
+    "watch-write":   ("watch", "watch-write", (280, 560), None, (160, 32, 256, 70)),
     "og-lock":       ("phone", "widgets-lock", (520,), None),
 }
 
@@ -64,6 +73,18 @@ def framed(shot: Image.Image, bezel_dir: pathlib.Path, spec) -> Image.Image:
     canvas = Image.new("RGBA", bezel.size, (0, 0, 0, 0))
     canvas.paste(layer, (0, 0), screen)
     return Image.alpha_composite(canvas, bezel)
+
+
+def hide(shot: Image.Image, box) -> Image.Image:
+    """Paints over a box, row by row, with a blend of the pixels just left and right of it."""
+    l, t, r, b = box
+    px = shot.load()
+    for y in range(t, b):
+        a, z = px[l - 2, y], px[r + 2, y]
+        for x in range(l, r):
+            k = (x - l) / (r - l)
+            px[x, y] = tuple(round(a[i] + (z[i] - a[i]) * k) for i in range(3))
+    return shot
 
 
 def save(im: Image.Image, name: str, scheme: str, widths) -> dict:
@@ -86,7 +107,7 @@ def main(shots: pathlib.Path, bezels: pathlib.Path, only: list[str]) -> None:
     path = OUT / "manifest.json"
     manifest = json.loads(path.read_text()) if only and path.exists() else {}
     for name in names:
-        kind, screen, widths, crop = IMAGES[name]
+        kind, screen, widths, crop, *box = IMAGES[name]
         entry = {}
         for scheme in ("light", "dark"):
             file = shots / (f"{screen}.png" if kind == "watch" else f"{scheme}-{screen}.png")
@@ -95,8 +116,12 @@ def main(shots: pathlib.Path, bezels: pathlib.Path, only: list[str]) -> None:
             if kind == "watch" and scheme == "dark":
                 continue  # the watch is always dark
             shot = Image.open(file).convert("RGB")
+            if box:
+                shot = hide(shot, box[0])
             if kind == "phone":
                 im = framed(shot, bezels, PHONE)
+                if crop:
+                    im = im.crop((0, round(im.height * crop[0]), im.width, round(im.height * crop[1])))
             elif kind == "watch":
                 im = framed(shot, bezels, WATCH)
             else:
