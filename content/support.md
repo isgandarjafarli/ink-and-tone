@@ -12,7 +12,11 @@ Press and hold the lock screen, tap **Customize › Lock Screen**, tap the box u
 
 ### How do I add home screen widgets?
 
-Press and hold an empty area, tap **Edit › Add Widget** and search for **Ink & Tone**. The small Word widget is free. The medium and large widgets, with buttons to mark a word known, are part of Pro.
+Press and hold an empty area, tap **Edit › Add Widget** and search for **Ink & Tone**. The small Word widget, Quiz me and Today’s study are free. The medium and large Word widgets, and the buttons that mark a word known or skip it, are part of Pro.
+
+### What is the Quiz me widget?
+
+It shows a word’s characters on their own. Tap **Show** to see the pinyin and meaning and check yourself. With Pro, **Know it** and **Next** move you on without opening the app. It works on the home screen and the lock screen.
 
 ### How often does the word change?
 
@@ -32,6 +36,10 @@ Touch and hold the watch face, tap **Edit**, swipe to the complications, tap a s
 
 Open Ink & Tone on your iPhone once, so it sends your words to the watch.
 
+### What works on the watch without Pro?
+
+Today’s word, on the watch and on the watch face. Reviews and handwriting on the watch are part of Pro.
+
 ### I bought Pro but the watch is still locked
 
 Open the app on your iPhone once, so it tells the watch.
@@ -40,7 +48,7 @@ Open the app on your iPhone once, so it tells the watch.
 
 ### How do I change my word list or level?
 
-Open **Settings** and choose **Word list** or **My level**. Your progress is kept when you switch.
+On **Today**, tap the gear to open **Settings**, then choose **Word list** or **My level**. Your progress is kept when you switch.
 
 ### Which word lists are there?
 
@@ -66,13 +74,13 @@ Up to 200 characters at a time for free, and up to 3,000 with Pro. Pinyin appear
 
 ### Camera lookup doesn't find any text
 
-Hold the iPhone steady with the text flat and well lit. Camera lookup is part of Pro and reads printed simplified and traditional Chinese.
+Hold the iPhone steady with the text flat and well lit, or tap the shutter to freeze the picture and tap words on it. Camera and photo lookup are part of Pro and read printed simplified and traditional Chinese.
 
 ## Purchases
 
 ### What does Pro add?
 
-Every HSK level above 2, the Sentence lock screen widget, the medium and large home screen widgets, the Apple Watch app and its reviews complication, camera lookup, longer texts in the reader and saving dictionary words to study.
+Every HSK level above 2, the Sentence widget, the medium and large Word widgets, Know it and Next on the widgets, reviews and handwriting on Apple Watch with the reviews complication, camera and photo lookup, longer texts in the reader and saving dictionary words to study.
 
 ### How does the free week work?
 

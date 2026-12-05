@@ -77,7 +77,7 @@
         {{ eyebrow("一", "Widgets") }}
         <h2 class="h2" id="widgets-title">A word in the corner of your&nbsp;eye.</h2>
       </div>
-      <p>You pick up your phone dozens of times a day. Each time, today’s word is there, with its pinyin and a real sentence that uses it. Mark it known, or move on, without opening the&nbsp;app.</p>
+      <p>You pick up your phone dozens of times a day. Each time, today’s word is there, with its pinyin and a real sentence that uses it. Quiz yourself on it right there and, with Pro, mark it known or move on, without opening the&nbsp;app.</p>
     </header>
     <div class="bento reveal" data-stagger>
       <figure class="tile tile-live">
@@ -268,7 +268,7 @@
       <figure><div class="dev">{{ shot(images, "", "watch-review", "A review on the watch: a word and buttons for Again and Good.", "(max-width: 700px) 40vw, 210px") }}</div><figcaption><b>Reviews in seconds</b>Tap Again or Good.</figcaption></figure>
       <figure><div class="dev">{{ shot(images, "", "watch-write", "Writing a character on the watch screen with a finger.", "(max-width: 700px) 40vw, 210px") }}</div><figcaption><b>Write on your wrist</b>The whole screen is the page.</figcaption></figure>
     </div>
-    <p class="footnote">Ink &amp; Tone for Apple Watch is part of Pro. It needs watchOS 10 or later.</p>
+    <p class="footnote">Today’s word and its watch face complication are free. Reviews and handwriting on Apple Watch are part of Pro. It needs watchOS 10 or later.</p>
   </div>
 </section>
 
@@ -289,7 +289,8 @@
           <li>{{ icon("check") }}<span>{{ cfg.free_levels }}, in all three word lists</span></li>
           <li>{{ icon("check") }}<span>Every kind of question, stroke order and handwriting</span></li>
           {% if cfg.show_v11 %}<li>{{ icon("check") }}<span>The full offline dictionary, and the reader for short texts</span></li>{% endif %}
-          <li>{{ icon("check") }}<span>The Word widget on your lock screen and home screen</span></li>
+          <li>{{ icon("check") }}<span>The Word widget on your lock screen and in the small size, plus Quiz me and Today’s study</span></li>
+          <li>{{ icon("check") }}<span>Today’s word on Apple Watch and its watch face</span></li>
           <li>{{ icon("check") }}<span>Progress, streaks, reminders and backup</span></li>
         </ul>
         <p class="plan-foot">Upgrade any time in Settings&nbsp;›&nbsp;Pro.</p>
@@ -311,10 +312,10 @@
         <p class="plan-sub">Everything in Free, and:</p>
         <ul class="plan-list">
           <li>{{ icon("check") }}<span>Every HSK level, from 3 to 7–9</span></li>
-          <li>{{ icon("check") }}<span>The Sentence lock screen widget, and the medium and large home screen widgets</span></li>
-          <li>{{ icon("check") }}<span>Ink &amp; Tone for Apple Watch and its reviews complication</span></li>
+          <li>{{ icon("check") }}<span>The Sentence widget, the medium and large Word widgets, and Know it and Next on your widgets</span></li>
+          <li>{{ icon("check") }}<span>Reviews and handwriting on Apple Watch, with the reviews complication</span></li>
           {% if cfg.show_v11 %}
-          <li>{{ icon("check") }}<span>Camera lookup, and the reader for long texts</span></li>
+          <li>{{ icon("check") }}<span>Camera and photo lookup, and the reader for long texts</span></li>
           <li>{{ icon("check") }}<span>Save any dictionary word to study</span></li>
           {% endif %}
         </ul>
@@ -334,11 +335,11 @@
     <div class="faq reveal">
       {% set faqs = [
         ("When can I get it?", "On the App Store on " ~ cfg.launch_text ~ ". The Remind me button adds the day to your calendar."),
-        ("What’s free, and what does Pro add?", cfg.free_levels ~ " are free for good, with every kind of question, the dictionary and the Word widget. Pro adds every other level, the sentence and home screen widgets, the Apple Watch app" ~ (", camera lookup and long texts in the reader." if cfg.show_v11 else ".")),
+        ("What’s free, and what does Pro add?", cfg.free_levels ~ " are free for good, with every kind of question, the dictionary, the Word, Quiz me and Today’s study widgets, and today’s word on Apple Watch. Pro adds every other level, the Sentence widget, the larger home screen widgets with their buttons, reviews and handwriting on Apple Watch" ~ (", camera and photo lookup and long texts in the reader." if cfg.show_v11 else ".")),
         ("How does the free week work?", "Start it from Settings › Pro. Apple charges " ~ cfg.price_year ~ " at the end of the week unless you cancel at least 24 hours before, in the iPhone Settings app under your name › Subscriptions."),
         ("Which HSK lists does it use?", "Three. The new syllabus published in November 2025, which the HSK exams use from December 2026 (called HSK 2026 in the app); the 2021 standard, often called HSK 3.0; and the classic HSK 2.0 list. Switch any time; a word you’ve learned counts on every list."),
         ("Do I need an account or an internet connection?", "No. Only buying or restoring Pro needs a connection."),
-        ("Do I need an Apple Watch?", "No. The watch app is optional, and part of Pro."),
+        ("Do I need an Apple Watch?", "No. The watch app is optional. Today’s word on the watch is free; reviews and handwriting there are part of Pro."),
         ("Which devices does it work on?", "iPhone with iOS 17 or later, and Apple Watch with watchOS 10 or later."),
         ("Where do the words and sentences come from?", "From open projects: CC-CEDICT, Tatoeba, Make Me a Hanzi, Unicode and LXGW WenKai. The open data page lists every file and licence."),
         ("Can I move my progress to a new phone?", "Yes, with Export progress and Import progress in Settings. Your progress is also in your normal iPhone backups."),

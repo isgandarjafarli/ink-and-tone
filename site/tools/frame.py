@@ -30,13 +30,11 @@ WATCH = ("Bezel-Apple-Watch-Series-11-2025/PNG/Sport Band/Apple Watch S11 - 46mm
 # name: (kind, screen, widths, crop as fractions of the screenshot's height)
 IMAGES = {
     "hero-lock":     ("phone", "widgets-lock", (360, 640), None),
-    "hero-watch":    ("watch", "watch-carousel", (180, 320), None),
+    "hero-watch":    ("watch", "watch-home", (180, 320), None),
     "lock-top":      ("crop", "widgets-lock", (480, 840), (0.068, 0.33)),
     "widget-large":  ("crop", "widgets-large", (420, 760), (0.075, 0.55)),
     "widget-home":   ("crop", "widgets-home", (420, 760), (0.075, 0.52)),
     "session":       ("phone", "session-learn", (360, 640), None),
-    "q-tones":       ("crop", "session-tones", (420, 760), (0.10, 0.66)),
-    "q-writing":     ("crop", "session-writing", (420, 760), (0.10, 0.70)),
     "char":          ("phone", "char", (320, 600), None),
     "dict":          ("phone", "dict", (320, 600), None),
     "reader":        ("phone", "reader", (320, 600), None),
