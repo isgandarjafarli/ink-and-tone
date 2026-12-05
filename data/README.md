@@ -1,6 +1,6 @@
-# Open data
+# Licences and data
 
-The words, definitions, sentences, stroke data and font in Ink & Tone come from open projects. These are the files exactly as the app ships them, free to download, each under its own licence. The same list is on the [open data page](https://isgandarjafarli.github.io/ink-and-tone/data/).
+The words, definitions, sentences, stroke data and font in Ink & Tone come from open projects. These are the files exactly as the app ships them, free to download, each under its own licence. The same list is on the [Licences page](https://isgandarjafarli.github.io/ink-and-tone/data/).
 
 | File | What it holds | Licence | Size |
 | --- | --- | --- | --- |
@@ -19,6 +19,5 @@ The words, definitions, sentences, stroke data and font in Ink & Tone come from 
 
 [`ThirdPartyNotices.txt`](ThirdPartyNotices.txt) names every source, says what was changed and when, and holds the full licence texts. The scripts that built the files: [`build_chars.py`](scripts/build_chars.py), [`build_dict.py`](scripts/build_dict.py), [`build_parts.py`](scripts/build_parts.py), [`build_strokes.py`](scripts/build_strokes.py), [`build_widget_words.py`](scripts/build_widget_words.py), [`build_words.py`](scripts/build_words.py), [`clean_meanings.py`](scripts/clean_meanings.py), [`credit_sentences.py`](scripts/credit_sentences.py), [`curate_words.py`](scripts/curate_words.py), [`drop_sentences.py`](scripts/drop_sentences.py), [`hand_meanings.json`](scripts/hand_meanings.json), [`hand_pos.json`](scripts/hand_pos.json), [`rename_font.py`](scripts/rename_font.py). They were first run in the app's own source tree, so the notes at the top of `dict.tsv` and `parts.json` name them by their path there, `scripts/data/`; here they are in [`scripts/`](scripts/).
 
-Found a wrong meaning, pinyin, tone or stroke? [Report it](https://github.com/isgandarjafarli/ink-and-tone/issues/new/choose) and it will be fixed in the next update.
 
 This file is made by `site/build.py`.

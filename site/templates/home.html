@@ -265,7 +265,7 @@
     </div>
     <div class="faq reveal">
       {% set when = ("It’s on the App Store now." if cfg.app_store_url else
-                     "On the App Store on " ~ cfg.launch_text ~ "." ~ (" Leave your email below and you’ll hear when it’s out." if cfg.newsletter_buttondown else " The Remind me button adds the day to your calendar, with an alert at 9:00.")) %}
+                     "On the App Store on " ~ cfg.launch_text ~ "." ~ (" Leave your email below and we’ll write to you on launch day." if list_mode else " The Remind me button adds the day to your calendar, with an alert at 9:00.")) %}
       {% set faqs = [
         ("When can I get it?", when),
         ("What’s free, and what does Pro add?", cfg.free_levels ~ " are free, with every kind of question, the dictionary, the word, quiz and daily study widgets, and today’s word on Apple Watch. Pro adds the other levels, the sentence widget, the larger home screen widgets with their buttons, and reviews and handwriting on Apple Watch" ~ (", plus camera and photo lookup and long texts in the reader." if cfg.show_v11 else ".")),
@@ -274,7 +274,7 @@
         ("Do I need an account or an internet connection?", "No. Only buying or restoring Pro needs a connection."),
         ("Do I need an Apple Watch?", "No. The watch app is optional. Today’s word on the watch is free; reviews and handwriting there are part of Pro."),
         ("Which devices does it work on?", "iPhone with iOS 17 or later, and Apple Watch with watchOS 10 or later."),
-        ("Where do the words and sentences come from?", "From open projects: CC-CEDICT, Tatoeba, Make Me a Hanzi, Unicode and LXGW WenKai. The open data page lists every file and licence."),
+        ("Where do the words and sentences come from?", "From open projects: CC-CEDICT, Tatoeba, Make Me a Hanzi, Unicode and LXGW WenKai. The Licences page lists every file and licence."),
         ("Can I move my progress to a new phone?", "Yes, with Export progress and Import progress in Settings. Your progress is also in your normal iPhone backups."),
       ] %}
       {% for q, a in faqs %}

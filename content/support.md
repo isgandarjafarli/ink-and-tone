@@ -1,7 +1,7 @@
 ---
 title: Support
-description: Answers about widgets, Apple Watch, study, the dictionary, purchases and backups, and how to reach the maker.
-lead: Quick answers first. If yours isn’t here, the maker reads every message.
+description: Answers about widgets, Apple Watch, study, the dictionary, purchases and backups.
+lead: Answers to the questions people ask most, from widgets and Apple Watch to purchases and backups.
 ---
 
 ## Widgets
@@ -106,4 +106,4 @@ Yes. In **Settings**, tap **Export progress** and save the file. On the new phon
 
 ### I found a wrong meaning, pinyin or stroke
 
-Thank you. Report it with the **Data error** form on GitHub and it will be fixed in the next update.
+Thank you. {% if show_form %}Choose **Wrong meaning, pinyin or stroke** in the [contact form](?topic=data#contact) and tell us the word.{% elif cfg.support_email %}Email [{{ cfg.support_email }}](mailto:{{ cfg.support_email }}) and tell us the word.{% else %}You’ll be able to tell us with the contact form on this page before launch.{% endif %} We fix data errors in the next update.

@@ -19,15 +19,8 @@
     <article class="prose">
       {{ body | safe }}
       {% if kind == "support" %}
-      <section class="contact-card" aria-labelledby="contact">
-        <h2 id="contact">Still stuck?</h2>
-        {% if cfg.support_email %}
-        <p>Email <a href="mailto:{{ cfg.support_email }}">{{ cfg.support_email }}</a>. You’ll get an answer from the person who makes the app, usually within two working days. Or <a href="{{ cfg.repo_url }}/issues/new/choose">open an issue on GitHub</a>, where anyone can read it.</p>
-        {% else %}
-        <p><a href="{{ cfg.repo_url }}/issues/new/choose">Open an issue on GitHub</a> and describe what happened. The person who makes the app reads every one. Issues are public, so please leave out anything private.</p>
-        {% endif %}
-        <p class="small">It helps to include your iPhone model, iOS version and the app’s version, shown in Settings › About and data sources.</p>
-      </section>
+      {% from "macros.html" import contact_form with context %}
+      {{ contact_form(cfg, root) }}
       {% endif %}
     </article>
   </div>

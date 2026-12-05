@@ -278,3 +278,11 @@ if (navigator.clipboard) {
     });
   }
 }
+
+// Contact form: a link such as support/?topic=press#contact arrives with that topic chosen.
+const topicSelect = $("#c-topic");
+if (topicSelect) {
+  const want = new URLSearchParams(location.search).get("topic");
+  const option = want && $$("option", topicSelect).find((o) => o.dataset.topic === want);
+  if (option) option.selected = true;
+}

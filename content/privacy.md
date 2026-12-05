@@ -11,7 +11,7 @@ Ink & Tone is an app for learning Chinese words on iPhone and Apple Watch. This 
 
 ## The short version
 
-**Ink & Tone does not collect any data.** Nothing you do in the app leaves your devices, except through Apple features that you choose to use, such as iCloud backup. This website sets no cookies{% if cfg.analytics_cf_token %} and counts visits without collecting any personal data{% else %} and has no analytics either{% endif %}.
+**Ink & Tone does not collect any data.** Nothing you do in the app leaves your devices, except through Apple features that you choose to use, such as iCloud backup. This website sets no cookies{% if cfg.analytics_cf_token %} and counts visits without collecting any personal data{% else %} and has no analytics either{% endif %}.{% if show_form or cfg.support_email or list_mode %} If you {% if show_form or cfg.support_email %}write to us{% endif %}{% if (show_form or cfg.support_email) and list_mode %} or {% endif %}{% if list_mode %}join the launch list{% endif %}, we receive only what you send.{% endif %}
 
 </div>
 
@@ -44,31 +44,54 @@ Ink & Tone is an app for learning Chinese words on iPhone and Apple Watch. This 
 
 ## This website
 
-This website is a set of static pages hosted by GitHub Pages. It sets no cookies{% if not cfg.analytics_cf_token %}, runs no analytics{% endif %} and serves its own fonts and images. Like any web host, GitHub may record technical data such as your IP address to keep the service secure, under [GitHub's privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement). We cannot see those records.
+This website is a set of static pages hosted by GitHub Pages, a service of GitHub, Inc. It sets no cookies{% if not cfg.analytics_cf_token %}, runs no analytics{% endif %} and serves its own fonts and images. Like any web host, GitHub may record technical data such as your IP address to keep the service secure, under [its privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement). We cannot see those records.
 {% if cfg.analytics_cf_token %}
 
 ### Visit counts
 
 The site counts visits with [Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/), which uses no cookies, does not track you across sites and does not build a profile of you. It tells us how many people visit each page, from which kind of device and which site linked here. Cloudflare processes this on our behalf under its [privacy policy](https://www.cloudflare.com/privacypolicy/). The legal basis is our legitimate interest in knowing which pages are useful (GDPR Article 6(1)(f)).
 {% endif %}
-{% if cfg.newsletter_buttondown %}
 
-### Launch news
+{% if show_form or cfg.support_email %}
+## If you contact us {: #contact-form }
+{% if show_form %}
 
-If you leave your email address for launch news, it is stored by [Buttondown](https://buttondown.com), which sends those emails for us, under its [privacy policy](https://buttondown.com/legal/privacy). We use your address only to send you news about Ink & Tone, never share or sell it, and delete it when you unsubscribe with the link in every email. The legal basis is your consent (GDPR Article 6(1)(a)), which you can withdraw at any time.
+The [contact form](../support/#contact) asks for your email address, a topic and your message, and, only if you choose to give them, your name and your iPhone model, iOS and app version. [Web3Forms](https://web3forms.com) receives the form and passes it on to our email inbox. It acts on our behalf, under [its privacy policy](https://web3forms.com/privacy). A hidden field that people leave empty and spam robots fill in helps it turn spam away.
+{% endif %}
+{% if cfg.support_email %}
+
+If you email us at [{{ cfg.support_email }}](mailto:{{ cfg.support_email }}), we receive your email address and whatever you write.
 {% endif %}
 
-## If you contact us
+We use what you send only to answer you and to fix what you report. The legal basis is our legitimate interest in supporting the app and the people who use it (GDPR Article 6(1)(f)). We don't sell it, share it or use it for marketing, and writing to us never adds you to the launch list.
 
-Ink & Tone is made by Isgandar Jafarli, an independent developer, who is responsible for this policy.
+We keep a conversation for 12 months after our last reply, in case the problem comes back, and then delete it. Ask and we'll delete it sooner.
+{% endif %}
+{% if list_mode %}
 
-The only personal data we may handle is what you choose to send us when you ask for help{% if cfg.newsletter_buttondown %}, and your email address if you sign up for launch news{% endif %}. Support requests go through GitHub issues, which are public: anyone can read what you post there, and GitHub keeps it under its own privacy statement. Don't post anything private there.
+## The launch list {: #launch-list }
+{% if list_mode == "kit" %}
 
-We use what you send only to answer you and to fix the problem you report. The legal basis is our legitimate interest in supporting the app (GDPR Article 6(1)(f)). We don't sell it, share it or use it for marketing. It stays on GitHub until you or we delete it; ask and we will delete or hide your issue.
+If you join the launch list, we collect your email address. [Kit](https://kit.com) stores it and sends the emails for us, under [its privacy policy](https://kit.com/privacy). Kit also records when you joined and, like most email services, can count how many emails are opened and links clicked; we look only at the totals. We use your address only to email you about Ink & Tone: on launch day, and now and then after that. We never share or sell it.
+
+Every email has a link to unsubscribe. When you use it, the emails stop at once, and we delete your address from the list within 30 days.
+{% else %}
+
+If you join the launch list, we collect your email address. [Web3Forms](https://web3forms.com) passes it on to our email inbox, acting on our behalf under [its privacy policy](https://web3forms.com/privacy), and we add it to our list. We use it only to email you about Ink & Tone: on launch day, and now and then after that. We never share or sell it.
+
+Every email says how to leave the list: reply to it, or use the [contact form](../support/?topic=other#contact). We then delete your address within 30 days.
+{% endif %}
+
+The legal basis is your consent (GDPR Article 6(1)(a)), which you can withdraw at any time.
+{% endif %}
+
+## Who is responsible
+
+{{ owner }} is responsible for this policy and for the personal data it describes (the controller, in the words of the GDPR).
 
 ## Your rights
 
-If you live in the European Union, the EEA or the United Kingdom, you can ask to see, correct or delete personal data we hold about you, and you can object to how we use it. You can also complain to your local data protection authority. Because the app itself collects nothing, these rights cover only messages you have sent us{% if cfg.newsletter_buttondown %} and the email address you left for launch news{% endif %}.
+If you live in the European Union, the EEA or the United Kingdom, you can ask to see, correct or delete personal data we hold about you, and you can object to how we use it. You can also complain to your local data protection authority. Because the app itself collects nothing, these rights cover only messages you have sent us{% if list_mode %} and the email address you left for the launch list{% endif %}. {% if show_form %}To use them, write to us through the [contact form](../support/?topic=other#contact){% if cfg.support_email %} or at [{{ cfg.support_email }}](mailto:{{ cfg.support_email }}){% endif %}.{% elif cfg.support_email %}To use them, email [{{ cfg.support_email }}](mailto:{{ cfg.support_email }}).{% else %}A contact form for them will open on the [support page](../support/) before launch.{% endif %}
 
 ## Children
 
@@ -80,8 +103,8 @@ Delete the app to remove all of its data from your iPhone and Apple Watch. You c
 
 ## Changes
 
-If this policy changes, the new version will be posted on this page with a new date. Every earlier version is kept in [this page's history on GitHub](https://github.com/isgandarjafarli/ink-and-tone/commits/main/content/privacy.md).
+If this policy changes, the new version will be posted on this page with a new date. We keep every earlier version; ask and we'll send it to you.
 
 ## Contact
 
-Questions about privacy: [open an issue on GitHub](https://github.com/isgandarjafarli/ink-and-tone/issues/new/choose).
+{% if show_form %}Questions about privacy: use the [contact form](../support/?topic=other#contact){% if cfg.support_email %} or email [{{ cfg.support_email }}](mailto:{{ cfg.support_email }}){% endif %}.{% elif cfg.support_email %}Questions about privacy: email [{{ cfg.support_email }}](mailto:{{ cfg.support_email }}).{% else %}Questions about privacy: a contact form will open on the [support page](../support/) before launch.{% endif %}

@@ -27,34 +27,116 @@
 <a class="button{{ ' ' ~ cls if cls }}{{ ' cta-' ~ where if where }}" href="{{ root }}assets/launch.ics" download="ink-and-tone-launch.ics">{{ icon("calendar") }}<span>Remind me on {{ cfg.launch_text | replace(" " ~ cfg.launch_iso[:4], "") }}</span></a>
 {%- endmacro %}
 
-{# Launch news by email through Buttondown: a plain form that works without scripts. #}
-{% macro signup(cfg, root, id, cls="") -%}
-<form class="signup{{ ' ' ~ cls if cls }}" action="https://buttondown.com/api/emails/embed-subscribe/{{ cfg.newsletter_buttondown }}" method="post">
-  <label class="visually-hidden" for="email-{{ id }}">Email address</label>
-  <input id="email-{{ id }}" type="email" name="email" required autocomplete="email" inputmode="email" placeholder="Email address" spellcheck="false" aria-describedby="note-{{ id }}">
-  <input type="hidden" name="embed" value="1">
-  <button type="submit">Notify me</button>
-</form>
-<p class="signup-note" id="note-{{ id }}">Launch news by email. Unsubscribe any time. <a href="{{ root }}privacy/#launch-news">Privacy</a></p>
+{# The same reminder as a quiet text link, under a signup form. #}
+{% macro calendar_link(root) -%}
+<a class="calendar-link" href="{{ root }}assets/launch.ics" download="ink-and-tone-launch.ics">{{ icon("calendar") }}<span>Add to calendar</span></a>
 {%- endmacro %}
 
-{# The main call to action. After launch: the App Store. Before: launch news by email when the
-   newsletter is set up, otherwise a calendar reminder. #}
+{# The launch list: a plain form that works without scripts. It posts to Kit when a Kit form is set,
+   else to Web3Forms, which emails the address to us and then opens /thanks/. #}
+{% macro signup(cfg, root, id, cls="", note=True) -%}
+{% if list_mode == "kit" %}
+<form class="signup{{ ' ' ~ cls if cls }}" action="https://app.kit.com/forms/{{ cfg.newsletter_kit_form }}/subscriptions" method="post">
+  <label class="visually-hidden" for="email-{{ id }}">Email address</label>
+  <input id="email-{{ id }}" type="email" name="email_address" required autocomplete="email" inputmode="email" placeholder="Email address" spellcheck="false"{% if note %} aria-describedby="note-{{ id }}"{% endif %}>
+  <button type="submit">Sign up</button>
+</form>
+{% else %}
+<form class="signup{{ ' ' ~ cls if cls }}" action="https://api.web3forms.com/submit" method="post">
+  <input type="hidden" name="access_key" value="{{ cfg.forms_web3_key }}">
+  <input type="hidden" name="subject" value="Launch list">
+  <input type="hidden" name="from_name" value="Ink &amp; Tone website">
+  <input type="hidden" name="redirect" value="{{ base }}thanks/">
+  <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <label class="visually-hidden" for="email-{{ id }}">Email address</label>
+  <input id="email-{{ id }}" type="email" name="email" required autocomplete="email" inputmode="email" placeholder="Email address" spellcheck="false"{% if note %} aria-describedby="note-{{ id }}"{% endif %}>
+  <button type="submit">Sign up</button>
+</form>
+{% endif %}
+{% if note %}<p class="signup-note" id="note-{{ id }}">No spam; unsubscribe any time. <a href="{{ root }}privacy/#launch-list">Privacy</a></p>{% endif %}
+{%- endmacro %}
+
+{# The main call to action. After launch: the App Store. Before: the launch list when a form service
+   is set up, otherwise a calendar reminder. #}
 {% macro cta(cfg, root, where="", id="") -%}
 {% if where == "header" %}
   {% if cfg.app_store_url %}
 <a class="button small cta-header" href="{{ cfg.app_store_url }}">Get the app</a>
-  {% elif cfg.newsletter_buttondown %}
+  {% elif list_mode %}
 <a class="button small cta-header" href="{{ root }}#notify">Get launch news</a>
   {% else %}
 <a class="button small cta-header" href="{{ root }}assets/launch.ics" download="ink-and-tone-launch.ics">{{ icon("calendar") }}<span>Remind me<span class="wide-only"> · {{ cfg.launch_text.split(" ")[0] }} {{ cfg.launch_text.split(" ")[1][:3] }}</span></span></a>
   {% endif %}
 {% elif cfg.app_store_url %}
 {{ app_store(cfg, root, where) }}
-{% elif cfg.newsletter_buttondown %}
+{% elif list_mode and where == "hero" %}
+<a class="button cta-hero" href="#notify">Email me on launch day</a>
+{% elif list_mode %}
+<p class="signup-promise">Get an email on launch day, and the occasional update.</p>
 {{ signup(cfg, root, id or where) }}
+<p class="signup-alt">{{ calendar_link(root) }}</p>
 {% else %}
 {{ remind(cfg, root, where) }}
+{% endif %}
+{%- endmacro %}
+
+{# The contact form on /support/. It posts to Web3Forms, which emails the message to us and then
+   opens /support/thanks/. Without a Web3Forms key there is no form: the support email if there is
+   one, else one quiet line (and the build says which key to set). #}
+{% macro contact_form(cfg, root) -%}
+{% set topics = [("problem", "Problem with the app"), ("billing", "Subscription or billing"), ("suggestion", "Suggestion"),
+                 ("data", "Wrong meaning, pinyin or stroke"), ("press", "Press"), ("partnerships", "Partnerships"),
+                 ("other", "Something else")] %}
+{% if show_form or cfg.support_email %}
+<section class="contact" aria-labelledby="contact">
+  <h2 id="contact">Contact us</h2>
+  {% if show_form %}
+  <p>Tell us what happened, or what you’d like to see. We read every message and usually reply within two working days{% if cfg.support_email %}. You can also email <a href="mailto:{{ cfg.support_email }}">{{ cfg.support_email }}</a>{% endif %}.</p>
+  <form class="form" action="https://api.web3forms.com/submit" method="post">
+    <input type="hidden" name="access_key" value="{{ cfg.forms_web3_key }}">
+    <input type="hidden" name="from_name" value="Ink &amp; Tone website">
+    <input type="hidden" name="redirect" value="{{ base }}support/thanks/">
+    <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="field-row">
+      <div class="field">
+        <label for="c-name">Name <span class="opt">Optional</span></label>
+        <input id="c-name" name="name" autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="c-email">Email</label>
+        <input id="c-email" type="email" name="email" required autocomplete="email" inputmode="email" spellcheck="false">
+      </div>
+    </div>
+    <div class="field">
+      <label for="c-topic">Topic</label>
+      <div class="select">
+        <select id="c-topic" name="subject" required>
+          {% for key, label in topics %}<option value="Ink &amp; Tone: {{ label }}" data-topic="{{ key }}">{{ label }}</option>{% endfor %}
+        </select>
+        {{ icon("chevron") }}
+      </div>
+    </div>
+    <div class="field">
+      <label for="c-message">Message</label>
+      <textarea id="c-message" name="message" rows="6" required></textarea>
+    </div>
+    <div class="field">
+      <label for="c-device">iPhone model, iOS and app version <span class="opt">Optional</span></label>
+      <input id="c-device" name="device" aria-describedby="c-device-hint" placeholder="For example: iPhone 15, iOS 18.2, 1.0">
+      <p class="hint" id="c-device-hint">The app’s version is in Settings › About and data sources. The iOS version is in the iPhone Settings app, under General › About.</p>
+    </div>
+    <div class="form-foot">
+      <button class="button" type="submit">Send message</button>
+      <p class="form-note">We use your email address only to reply to you. <a href="{{ root }}privacy/#contact-form">How we handle messages</a></p>
+    </div>
+  </form>
+  {% else %}
+  <p>Email <a href="mailto:{{ cfg.support_email }}">{{ cfg.support_email }}</a>. We read every message and usually reply within two working days.</p>
+  <p class="small">It helps to include your iPhone model, iOS version and the app’s version, shown in Settings › About and data sources.</p>
+  {% endif %}
+</section>
+{% else %}
+<p class="contact-soon" id="contact">Can’t find your answer? A contact form will open on this page before&nbsp;launch.</p>
 {% endif %}
 {%- endmacro %}
 

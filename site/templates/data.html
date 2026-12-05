@@ -1,21 +1,31 @@
 {% extends "base.html" %}
-{% block title %}Open data · Ink & Tone{% endblock %}
-{% block description %}The word lists, dictionary, sentences, stroke data and font in Ink & Tone, exactly as the app ships them, with their licences.{% endblock %}
+{% block title %}Licences · Ink & Tone{% endblock %}
+{% block description %}The open projects behind the words, sentences, strokes and font in Ink & Tone, with their files exactly as the app ships them and their licences.{% endblock %}
 {% block body_class %}longform data{% endblock %}
 {% block main %}
 <header class="page-head night">
   <div class="wrap">
-    <h1 class="page-title">Open data</h1>
-    <p class="lead">The words, definitions, sentences, stroke data and font in Ink &amp; Tone come from open projects. Here they are exactly as the app ships them, free to download, with their&nbsp;licences.</p>
+    <h1 class="page-title">Licences</h1>
+    <p class="lead">Ink &amp; Tone stands on the work of open projects and the people who keep them going. Thank you. Their files are here exactly as the app ships them, free to download, each under its own&nbsp;licence.</p>
   </div>
 </header>
 <div class="page-body">
   <div class="page-grid wrap">
     <aside class="toc" aria-label="On this page">
       <p>On this page</p>
-      <ol><li><a href="#files">Files</a></li><li><a href="#sources">Sources and changes</a></li><li><a href="#parts">Character parts</a></li><li><a href="#scripts">How the files were built</a></li></ol>
+      <ol><li><a href="#thanks">With thanks</a></li><li><a href="#files">Files</a></li><li><a href="#sources">Sources and changes</a></li><li><a href="#parts">Character parts</a></li><li><a href="#scripts">How the files were built</a></li></ol>
     </aside>
     <article class="prose">
+    <h2 id="thanks">With thanks</h2>
+    <ul class="credits" role="list">
+      <li><b><a href="https://cc-cedict.org" rel="noopener noreferrer">CC-CEDICT</a></b>, by MDBG and the CC-CEDICT contributors<span>Definitions and the offline dictionary · CC BY-SA 4.0</span></li>
+      <li><b><a href="https://tatoeba.org" rel="noopener noreferrer">Tatoeba</a></b> and the people who write and translate its sentences<span>Example sentences · CC BY 2.0 FR</span></li>
+      <li><b>complete-hsk-vocabulary</b>, by Yanis Zafirópulos, building on hsk30 by Pleco Inc. and hsk-vocabulary by Clement Venard<span>Word lists, levels and frequency, with parts of speech from SUBTLEX-CH and HanLP · MIT</span></li>
+      <li><b><a href="https://www.unicode.org/ucd/" rel="noopener noreferrer">The Unicode Character Database</a></b>, by Unicode, Inc.<span>Character readings, meanings and radicals · Unicode License v3</span></li>
+      <li><b>Make Me a Hanzi</b>, by Shaunak Kishore, from fonts by Arphic Technology and data from Unihan and CJKlib<span>Stroke order and outlines · Arphic Public License; character parts and origins · GNU LGPL v3 or later</span></li>
+      <li><b>LXGW WenKai</b>, by LXGW, with Klee by the Klee Project Authors<span>The Chinese brush font · SIL Open Font License 1.1</span></li>
+      <li><b>FSRS</b>, by Open Spaced Repetition<span>The review scheduler’s method and default parameters · MIT</span></li>
+    </ul>
     <h2 id="files">Files</h2>
     <ul class="files" role="list">
       {% for f in files %}
@@ -33,7 +43,7 @@
     <p>You may change it and use your version in the app: Settings › About and data sources › Character parts file. That screen also shares the exact file the app is using. Nothing in the <a href="../terms/">terms of use</a> limits these rights, including changing the file and reverse engineering the app to debug your changes.</p>
     <h2 id="scripts">How the files were built</h2>
     <ul class="script-list">{% for s in scripts %}<li><a href="scripts/{{ s }}">{{ s }}</a></li>{% endfor %}</ul>
-    <p class="small">The app’s own code is not open source; these licences cover the data and the font only. Found a wrong meaning, pinyin or stroke? <a href="{{ cfg.repo_url }}/issues/new/choose">Report a data error</a>.</p>
+    <p class="small">The app’s own code is not open source; these licences cover the data and the font only. {% if show_form %}Found a wrong meaning, pinyin or stroke? <a href="../support/?topic=data#contact">Tell us</a> and we’ll fix it in the next update.{% elif cfg.support_email %}Found a wrong meaning, pinyin or stroke? <a href="mailto:{{ cfg.support_email }}">Email us</a> and we’ll fix it in the next update.{% endif %}</p>
     </article>
   </div>
 </div>

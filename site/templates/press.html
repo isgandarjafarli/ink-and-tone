@@ -53,9 +53,9 @@
           <dt>Word lists</dt><dd>HSK 2026, HSK 3.0 (2021) and HSK 2.0: {{ facts.words }} words, HSK 1 to 6 and the combined 7 to 9 band</dd>
           <dt>Content</dt><dd>{{ facts.sentences }} example sentences · {{ facts.characters }} characters with stroke order · {{ facts.dictionary }} dictionary entries</dd>
           <dt>Privacy</dt><dd>No account, no ads, no analytics, no tracking. Works offline.</dd>
-          <dt>Open data</dt><dd>Every word list, sentence, stroke and font file the app ships, with its licence: <a href="../data/">open data</a></dd>
-          <dt>Maker</dt><dd>{{ cfg.maker }}, an independent developer</dd>
-          <dt>Contact</dt><dd>{% if cfg.support_email %}<a href="mailto:{{ cfg.support_email }}">{{ cfg.support_email }}</a>{% else %}<a href="{{ cfg.repo_url }}/issues/new/choose">GitHub</a>{% endif %}</dd>
+          <dt>Licences</dt><dd>Every word list, sentence, stroke and font file the app ships, with its licence: <a href="../data/">Licences</a></dd>
+          {% if cfg.company %}<dt>Company</dt><dd>{{ cfg.company }}</dd>{% endif %}
+          {% if show_form or cfg.support_email %}<dt>Press enquiries</dt><dd>{% if cfg.support_email %}<a href="mailto:{{ cfg.support_email }}">{{ cfg.support_email }}</a>, or {% endif %}<a href="../support/?topic=press#contact">{{ "the" if cfg.support_email else "Use the" }} contact form</a>{{ "" if cfg.support_email else ", with Press as the topic" }}</dd>{% endif %}
         </dl>
       </div>
     </section>

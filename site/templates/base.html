@@ -1,4 +1,4 @@
-{% from "macros.html" import seal, cta with context %}
+{% from "macros.html" import seal, cta, signup, calendar_link with context %}
 <!doctype html>
 <html lang="en-GB">
 <head>
@@ -8,7 +8,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>{% block title %}{% endblock %}</title>
 <meta name="description" content="{% block description %}{% endblock %}">
-{% if path == "404.html" %}
+{% if path == "404.html" or (noindex is defined and noindex) %}
 <meta name="robots" content="noindex">
 {% else %}
 <link rel="canonical" href="{{ base }}{{ path }}">
@@ -60,7 +60,6 @@
         <a href="{{ root }}#pricing">Pricing</a>
         <a href="{{ root }}#faq">Questions</a>
         <a href="{{ root }}support/">Support</a>
-        <a href="{{ root }}press/">Press kit</a>
       </nav>
     </details>
   </div>
@@ -74,6 +73,17 @@
       <div class="footer-brand">
         <a class="brand" href="{{ root or './' }}" aria-label="Ink &amp; Tone, home">{{ seal() }}<span class="wordmark">Ink &amp; Tone</span></a>
         <p>Chinese words on your lock screen, home screen and Apple&nbsp;Watch. {% if cfg.app_store_url %}On the App Store now.{% else %}Out {{ cfg.launch_text | replace(" ", " ") }}.{% endif %}</p>
+        {% if not cfg.app_store_url %}
+        <div class="footer-list">
+          <h2 id="f-news">{{ "Launch news" if list_mode else "Launch day" }}</h2>
+          {% if list_mode %}
+          {{ signup(cfg, root, "footer", "compact", note=False) }}
+          <p class="signup-note">One email on launch day, and the occasional update. <a href="{{ root }}privacy/#launch-list">Privacy</a></p>
+          {% else %}
+          <p class="signup-note">{{ calendar_link(root) }}</p>
+          {% endif %}
+        </div>
+        {% endif %}
       </div>
       <nav class="footer-col" aria-labelledby="f-product">
         <h2 id="f-product">Product</h2>
@@ -84,27 +94,32 @@
           {% if cfg.app_store_url %}<li><a href="{{ cfg.app_store_url }}">App Store</a></li>{% endif %}
         </ul>
       </nav>
-      <nav class="footer-col" aria-labelledby="f-help">
-        <h2 id="f-help">Help</h2>
+      <nav class="footer-col" aria-labelledby="f-support">
+        <h2 id="f-support">Support</h2>
         <ul>
-          <li><a href="{{ root }}support/">Support</a></li>
+          <li><a href="{{ root }}support/"{% if path == "support/" %} aria-current="page"{% endif %}>Help</a></li>
+          <li><a href="{{ root }}support/#contact">Contact us</a></li>
           <li><a href="{{ root }}#faq">Questions</a></li>
-          <li><a href="{{ cfg.repo_url }}/issues/new/choose">Report a problem</a></li>
-          {% if cfg.support_email %}<li><a href="mailto:{{ cfg.support_email }}">Email</a></li>{% endif %}
         </ul>
       </nav>
       <nav class="footer-col" aria-labelledby="f-company">
         <h2 id="f-company">Company</h2>
         <ul>
-          <li><a href="{{ root }}press/">Press kit</a></li>
-          <li><a href="{{ root }}data/">Open data</a></li>
+          <li><a href="{{ root }}press/"{% if path == "press/" %} aria-current="page"{% endif %}>Press</a></li>
+          <li><a href="{{ root }}support/?topic=partnerships#contact">Partnerships</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-labelledby="f-legal">
+        <h2 id="f-legal">Legal</h2>
+        <ul>
           <li><a href="{{ root }}privacy/"{% if path == "privacy/" %} aria-current="page"{% endif %}>Privacy</a></li>
-          <li><a href="{{ root }}terms/"{% if path == "terms/" %} aria-current="page"{% endif %}>Terms of use</a></li>
+          <li><a href="{{ root }}terms/"{% if path == "terms/" %} aria-current="page"{% endif %}>Terms</a></li>
+          <li><a href="{{ root }}data/"{% if path == "data/" %} aria-current="page"{% endif %}>Licences</a></li>
         </ul>
       </nav>
     </div>
     <div class="legal">
-      <p class="copyright">© {{ year }} {{ cfg.maker }}. All rights reserved.</p>
+      <p class="copyright">© {{ year }} {{ cfg.company or "Ink & Tone" }}. All rights reserved.</p>
       <p>Apple, the Apple logo, iPhone, Apple Watch and App Store are trademarks of Apple Inc., registered in the U.S. and other countries and regions. HSK is a trademark of the Center for Language Education and Cooperation; Ink &amp; Tone is not affiliated with or endorsed by it.</p>
     </div>
   </div>

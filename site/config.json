@@ -3,11 +3,14 @@
   "site_url": "https://isgandarjafarli.github.io/ink-and-tone/",
   "repo_url": "https://github.com/isgandarjafarli/ink-and-tone",
   "maker": "Isgandar Jafarli",
+  "company": "",
   "year": "2026",
   "launch_iso": "2027-01-12",
   "launch_text": "12 January 2027",
   "app_store_url": "",
   "support_email": "",
+  "forms_web3_key": "",
+  "newsletter_kit_form": "",
   "price_year": "€14.99",
   "price_once": "€29.99",
   "trial": "one week",
@@ -18,7 +21,6 @@
   "show_v11": true,
   "launch_short": "Out 12 January",
   "app_id": "",
-  "newsletter_buttondown": "",
   "analytics_cf_token": "",
   "custom_domain": ""
 }

@@ -6,7 +6,7 @@
 
 Sources:
     site/config.json        facts that change: launch date, prices, App Store link, support email,
-                            and three optional services (see below)
+                            the company name, and the optional services below
     site/templates/         the pages (Jinja2)
     site/css, site/js       the stylesheet and the one small script
     site/fonts              Onest, made by site/tools/fonts.py
@@ -16,13 +16,22 @@ Sources:
     data/                   the app's open data; the brush font and the stroke-order demo come from here
 
 Everything the pages need is served from this site: no fonts, scripts or images from anywhere
-else, which the Content Security Policy enforces. Three config keys may each add one outside
+else, which the Content Security Policy enforces. These config keys may each add one outside
 service, and the policy allows that service only while its key is set:
 
-    newsletter_buttondown   a Buttondown username: the launch-news form posts there
+    forms_web3_key          a Web3Forms access key: the contact form on /support/ posts there, and
+                            so does the launch list when there is no Kit form
+    newsletter_kit_form     a Kit form id: the launch list posts there (in Kit, set the form to
+                            redirect to <site>/thanks/ after someone subscribes)
     analytics_cf_token      a Cloudflare Web Analytics token: cookieless visit counts
     custom_domain           e.g. "inkandtone.app": writes CNAME and makes https://<domain>/ the
                             canonical address in links, Open Graph, the sitemap and robots.txt
+
+`company` is the legal name of the company behind the app. Once it is set, it replaces `maker`
+everywhere the site names who is responsible (the privacy policy, the terms, the copyright line).
+Nothing that cannot work is published: without forms_web3_key there is no contact form (and no
+/support/thanks/), without a list service there is no signup (and no /thanks/), and the privacy
+policy describes only what is live. The build says which key to set.
 
 The build writes only the files it owns (see OUTPUTS) and never touches data/, content/ or site/.
 """
@@ -50,7 +59,8 @@ ROOT = SITE.parent
 DATA = ROOT / "data"
 ASSETS = ROOT / "assets"
 OUTPUTS = ["index.html", "404.html", "privacy/index.html", "terms/index.html", "support/index.html",
-           "press/index.html", "data/index.html", "data/README.md", "robots.txt", "sitemap.xml"]
+           "support/thanks/index.html", "thanks/index.html", "press/index.html", "data/index.html",
+           "data/README.md", "robots.txt", "sitemap.xml"]
 
 # What the home page may weigh before any product image loads: the stylesheet, the script and
 # the fonts. --check fails above it.
@@ -60,12 +70,15 @@ BUDGET_KB = 160
 def csp(cfg: dict) -> str:
     """The Content Security Policy. Nothing loads from anywhere else unless the config turns on
     one of the optional services, and then only that service's own address."""
-    script, connect, form = ["'self'"], [], ["'none'"]
+    script, connect, form = ["'self'"], [], []
     if cfg.get("analytics_cf_token"):
         script.append("https://static.cloudflareinsights.com")
         connect.append("https://cloudflareinsights.com")
-    if cfg.get("newsletter_buttondown"):
-        form = ["https://buttondown.com"]
+    if cfg.get("newsletter_kit_form"):
+        form.append("https://app.kit.com")
+    if cfg.get("forms_web3_key"):
+        form.append("https://api.web3forms.com")
+    form = form or ["'none'"]
     return ("default-src 'none'; script-src " + " ".join(script) + "; style-src 'self'; img-src 'self'; "
             "font-src 'self'; manifest-src 'self'; " + (f"connect-src {' '.join(connect)}; " if connect else "")
             + "base-uri 'none'; form-action " + " ".join(form) + "; upgrade-insecure-requests")
@@ -284,7 +297,7 @@ def structured_data(cfg: dict, counts: dict, images: dict) -> dict:
         "url": url, "image": url + "assets/img/og.png",
         "screenshot": [f"{url}assets/img/{k}-light-{images[k]['light']['w'][-1]}.webp"
                        for k in ("hero-lock", "session", "char", "dict") if k in images],
-        "author": {"@type": "Person", "name": cfg["maker"]},
+        "author": {"@type": "Organization", "name": cfg["company"] or cfg["name"]},
         "offers": [{"@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "EUR"},
                    {"@type": "Offer", "name": "Pro, yearly", "price": euros(cfg["price_year"]), "priceCurrency": "EUR"},
                    {"@type": "Offer", "name": "Pro, once", "price": euros(cfg["price_once"]), "priceCurrency": "EUR"}],
@@ -452,9 +465,11 @@ def external(html_text: str) -> str:
 
 def main(check: bool = False) -> None:
     cfg = json.loads((SITE / "config.json").read_text(encoding="utf8"))
-    for key in ("newsletter_buttondown", "analytics_cf_token", "custom_domain"):
+    for key in ("company", "forms_web3_key", "newsletter_kit_form", "analytics_cf_token", "custom_domain"):
         cfg.setdefault(key, "")
+        cfg[key] = cfg[key].strip()
     base = base_url(cfg)
+    warn_services(cfg)
     words = widget_words()
     env = jinja2.Environment(loader=jinja2.FileSystemLoader(SITE / "templates"), autoescape=True,
                              trim_blocks=True, lstrip_blocks=True, undefined=jinja2.StrictUndefined)
@@ -480,8 +495,13 @@ def main(check: bool = False) -> None:
     write_data_readme(data_files, scripts, cfg)
 
     counts = facts(cfg)
+    # Who is responsible: the company once there is one, else the person, who the law then names.
+    owner = cfg["company"] or cfg["maker"]
+    # How people join the launch list: Kit, else Web3Forms, else (empty) a calendar reminder.
+    list_mode = "kit" if cfg["newsletter_kit_form"] else ("web3" if cfg["forms_web3_key"] else "")
     common = {"cfg": cfg, "csp": csp(cfg), "base": base, "images": images, "year": cfg["year"], "facts": counts,
-              "badge": (SITE / "img" / "app-store-badge.svg").exists()}
+              "badge": (SITE / "img" / "app-store-badge.svg").exists(), "owner": owner, "list_mode": list_mode,
+              "show_form": bool(cfg["forms_web3_key"])}
 
     def content(name: str, faq: bool = False) -> tuple[dict, str, list]:
         meta, text = front_matter(ROOT / "content" / f"{name}.md")
@@ -507,6 +527,12 @@ def main(check: bool = False) -> None:
         # GitHub Pages serves 404.html for any missing path, so its links start from the site's root.
         "404.html": ("404.html", {"root": re.sub(r"^https?://[^/]+", "", base), "path": "404.html"}),
     }
+    # The pages a form opens after it sends: only while that form exists.
+    if list_mode:
+        pages["thanks/index.html"] = ("thanks.html", {"root": "../", "path": "thanks/", "kind": "list", "noindex": True})
+    if cfg["forms_web3_key"]:
+        pages["support/thanks/index.html"] = ("thanks.html", {"root": "../../", "path": "support/thanks/",
+                                                              "kind": "contact", "noindex": True})
 
     # First pass with placeholder asset names, to learn which characters the pages use.
     first = {out: env.get_template(t).render(**common, **ctx, css="x", js=js) for out, (t, ctx) in pages.items()}
@@ -519,6 +545,12 @@ def main(check: bool = False) -> None:
         dest = ROOT / out
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(page, encoding="utf8")
+    # A page this build owns but doesn't publish this time (a thanks page without its form) goes.
+    for out in OUTPUTS:
+        if out.endswith(".html") and out not in pages and (ROOT / out).exists():
+            (ROOT / out).unlink()
+            if not any((ROOT / out).parent.iterdir()):
+                (ROOT / out).parent.rmdir()
 
     # Small files. Their dates come from git, so rebuilding without changes changes nothing.
     url = base
@@ -572,14 +604,38 @@ def main(check: bool = False) -> None:
         print("README.md and CHANGELOG.md match the data")
 
 
+def warn_services(cfg: dict) -> None:
+    """Says, by name, which config key turns on each form that is missing."""
+    notes = []
+    if not cfg["forms_web3_key"]:
+        notes.append("forms_web3_key is empty: /support/ has no contact form. Set it to your Web3Forms access key.")
+    if not cfg["newsletter_kit_form"] and not cfg["forms_web3_key"]:
+        notes.append("newsletter_kit_form is empty: there is no launch-list signup, only the calendar button. "
+                     "Set it to your Kit form id.")
+    if not cfg["forms_web3_key"] and not cfg["support_email"]:
+        notes.append("support_email is empty too, so the site has no way to contact you at all. "
+                     "Set forms_web3_key or support_email before launch.")
+    if notes:
+        bar = "!" * 78
+        print(f"\n{bar}\n" + "\n".join(f"!! site/config.json: {n}" for n in notes) + f"\n{bar}\n")
+
+
 def write_data_readme(files: list, scripts: list, cfg: dict) -> None:
     """data/README.md: what people see when they open the folder on GitHub."""
     rows = "\n".join(f"| [`{f['name']}`]({f['name']}) | {f['what']} | {f['licence'] or 'Licence text'} | {f['size']} |"
                      for f in files)
     script_links = ", ".join(f"[`{s}`](scripts/{s})" for s in scripts)
-    (DATA / "README.md").write_text(f"""# Open data
+    if cfg["forms_web3_key"]:
+        where = f"[Tell us]({base_url(cfg)}support/?topic=data#contact)"
+    elif cfg["support_email"]:
+        where = f"[Email us](mailto:{cfg['support_email']})"
+    else:
+        where = ""
+    report = (f"Found a wrong meaning, pinyin, tone or stroke? {where} and we will fix it in the next update.\n\n"
+              if where else "")
+    (DATA / "README.md").write_text(f"""# Licences and data
 
-The words, definitions, sentences, stroke data and font in Ink & Tone come from open projects. These are the files exactly as the app ships them, free to download, each under its own licence. The same list is on the [open data page]({base_url(cfg)}data/).
+The words, definitions, sentences, stroke data and font in Ink & Tone come from open projects. These are the files exactly as the app ships them, free to download, each under its own licence. The same list is on the [Licences page]({base_url(cfg)}data/).
 
 | File | What it holds | Licence | Size |
 | --- | --- | --- | --- |
@@ -587,8 +643,7 @@ The words, definitions, sentences, stroke data and font in Ink & Tone come from 
 
 [`ThirdPartyNotices.txt`](ThirdPartyNotices.txt) names every source, says what was changed and when, and holds the full licence texts. The scripts that built the files: {script_links}. They were first run in the app's own source tree, so the notes at the top of `dict.tsv` and `parts.json` name them by their path there, `scripts/data/`; here they are in [`scripts/`](scripts/).
 
-Found a wrong meaning, pinyin, tone or stroke? [Report it]({cfg['repo_url']}/issues/new/choose) and it will be fixed in the next update.
-
+{report}
 This file is made by `site/build.py`.
 """, encoding="utf8")
 
@@ -616,7 +671,7 @@ def check_budget(css: str, js: str, fonts: dict) -> str:
 
 def check_links() -> list[str]:
     missing = []
-    for page in [ROOT / p for p in OUTPUTS if p.endswith(".html")]:
+    for page in [ROOT / p for p in OUTPUTS if p.endswith(".html") and (ROOT / p).exists()]:
         text = page.read_text(encoding="utf8")
         for ref in re.findall(r'(?:href|src|srcset)="([^"]+)"', text):
             for part in ref.split(","):

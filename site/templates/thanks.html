@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{{ "You’re on the list" if kind == "list" else "Message sent" }} · Ink & Tone{% endblock %}
+{% block description %}{{ "Thanks for joining the Ink & Tone launch list." if kind == "list" else "Thanks for writing to Ink & Tone." }}{% endblock %}
+{% block body_class %}longform thanks{% endblock %}
+{% block main %}
+<section class="thanks-card night">
+  <div class="wrap">
+    <span class="seal thanks-seal" aria-hidden="true" lang="zh-Hans">砚</span>
+    {% if kind == "list" %}
+    <h1 class="page-title">You’re on the list.</h1>
+    <p class="lead">We’ll email you on {{ cfg.launch_text }}, when Ink &amp; Tone is out, and now and then after that. Every email says how to stop them.</p>
+    {% else %}
+    <h1 class="page-title">Message sent.</h1>
+    <p class="lead">Thanks for writing. We’ll reply to the email address you gave, usually within two working days.</p>
+    {% endif %}
+    <div class="cta-row">
+      <a class="button light" href="{{ root }}">Back to the home page</a>
+      <a class="textlink" href="{{ root }}support/">Help and questions</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
