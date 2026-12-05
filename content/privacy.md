@@ -1,6 +1,7 @@
 ---
 title: Privacy policy
 description: Ink & Tone collects no data. What stays on your devices, what the app never does, and your rights.
+lead: The app collects no data. This page explains what stays on your devices and what this website does.
 updated: 5 December 2026
 ---
 

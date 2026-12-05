@@ -10,7 +10,12 @@
   </div>
 </header>
 <div class="page-body">
-  <div class="narrow prose">
+  <div class="page-grid wrap">
+    <aside class="toc" aria-label="On this page">
+      <p>On this page</p>
+      <ol><li><a href="#files">Files</a></li><li><a href="#sources">Sources and changes</a></li><li><a href="#parts">Character parts</a></li><li><a href="#scripts">How the files were built</a></li></ol>
+    </aside>
+    <article class="prose">
     <h2 id="files">Files</h2>
     <ul class="files" role="list">
       {% for f in files %}
@@ -29,6 +34,7 @@
     <h2 id="scripts">How the files were built</h2>
     <ul class="script-list">{% for s in scripts %}<li><a href="scripts/{{ s }}">{{ s }}</a></li>{% endfor %}</ul>
     <p class="small">The app’s own code is not open source; these licences cover the data and the font only. Found a wrong meaning, pinyin or stroke? <a href="{{ cfg.repo_url }}/issues/new/choose">Report a data error</a>.</p>
+    </article>
   </div>
 </div>
 {% endblock %}

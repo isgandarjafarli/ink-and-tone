@@ -1,6 +1,7 @@
 ---
 title: Terms of use
 description: The terms for the Ink & Tone app and this website: who runs them, how the app is licensed and sold, the open data, and the limits of what we promise.
+lead: The rules for using the app and this website, in plain English.
 updated: 5 December 2026
 ---
 
