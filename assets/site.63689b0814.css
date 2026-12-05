@@ -212,7 +212,7 @@ p, li, dd { text-wrap: pretty; }
 .split-copy .lead { margin-top: 20px; max-width: 30rem; }
 @media (max-width: 899px) { .split { grid-template-columns: 1fr; } }
 .split-copy .h2, .char-intro .h2, .closing-copy .h2 { font-size: clamp(2.125rem, 1.4rem + 2vw, 3.25rem); }
-.hero { position: relative; overflow: clip; padding-top: calc(var(--header) + clamp(48px, 7vw, 104px)); }
+.hero { position: relative; z-index: 1; overflow-x: clip; padding-top: calc(var(--header) + clamp(48px, 7vw, 104px)); }
 .hero-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); grid-template-areas: "title title" "copy stage"; gap: clamp(28px, 4vw, 56px) clamp(32px, 4vw, 64px); }
 .hero .display { grid-area: title; }
 .hero-copy { grid-area: copy; padding-bottom: clamp(48px, 6vw, 96px); }
@@ -222,20 +222,20 @@ p, li, dd { text-wrap: pretty; }
 .hero .signup { margin-inline: 0; }
 .hero .fine { margin-top: 18px; font-size: .9375rem; color: var(--ink-3); }
 .hero-stage { grid-area: stage; position: relative; align-self: end; }
-.hero-phone { width: min(560px, 88%); margin-left: auto; margin-right: 6%; }
-.hero-watch { position: absolute; right: 0; bottom: clamp(24px, 4vw, 56px); width: clamp(116px, 12vw, 176px); }
-.js .hero-phone, .js .hero-watch { animation: rise 1.2s var(--ease-out) both; }
+.hero-phone { width: min(560px, 88%); margin-left: auto; margin-right: 6%; overflow: clip; }
+.hero-phone > * { display: block; }
+.hero-watch { position: absolute; z-index: 1; right: 0; bottom: 0; width: clamp(116px, 12vw, 176px); translate: 0 50%; }
+.js .hero-phone > *, .js .hero-watch { animation: rise 1.2s var(--ease-out) both; }
 .js .hero-watch { animation-delay: .18s; }
 @keyframes rise { from { opacity: 0; transform: translateY(40px); } }
 @media (max-width: 899px) {
   .hero-grid { grid-template-columns: 1fr; grid-template-areas: "title" "copy" "stage"; }
   .hero .display { font-size: clamp(3rem, 13.2vw, 6.5rem); }
   .hero-copy { padding-bottom: 16px; }
-  .hero-stage { display: flex; justify-content: center; align-items: flex-end; gap: clamp(8px, 2vw, 16px); }
-  .hero-phone { flex: 0 1 520px; min-width: 0; width: auto; margin: 0; }
-  .hero-watch { position: static; flex: 0 0 min(24vw, 120px); width: auto; margin-bottom: 8px; }
+  .hero-phone { width: min(520px, 84%); margin: 0 auto; }
+  .hero-watch { right: max(0px, calc(50% - 320px)); width: min(24vw, 112px); }
 }
-@media (min-width: 900px) { .hero-watch { right: auto; left: -2%; bottom: clamp(16px, 3vw, 40px); } }
+@media (max-width: 1199px) { .hero + .section { padding-top: calc(var(--section) + min(12vw, 72px)); } }
 .widgets-art {
   display: grid; grid-template-columns: minmax(0, 0.9615fr) minmax(0, 1.0055fr); justify-content: center; align-items: start;
   gap: clamp(20px, 2.6vw, 32px); padding: clamp(28px, 5vw, 72px) max(clamp(28px, 5vw, 72px), calc((100% - 860px) / 2));
