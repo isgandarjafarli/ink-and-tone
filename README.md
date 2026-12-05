@@ -17,7 +17,7 @@
   <a href="https://github.com/isgandarjafarli/ink-and-tone/issues/new/choose">Report a problem</a>
 </p>
 
-<p align="center"><sub>On the App Store from 6 February 2027 · iPhone with iOS 17 or later · Apple Watch with watchOS 10 or later</sub></p>
+<p align="center"><sub>On the App Store from 12 January 2027 · iPhone with iOS 17 or later · Apple Watch with watchOS 10 or later</sub></p>
 
 ---
 

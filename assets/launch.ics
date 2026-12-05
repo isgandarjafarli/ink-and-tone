@@ -3,10 +3,10 @@ VERSION:2.0
 PRODID:-//Ink & Tone//Launch//EN
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
-UID:launch-20270206@inkandtone
-DTSTAMP:20261204T000000Z
-DTSTART;VALUE=DATE:20270206
-DTEND;VALUE=DATE:20270207
+UID:launch-20270112@inkandtone
+DTSTAMP:20261205T000000Z
+DTSTART;VALUE=DATE:20270112
+DTEND;VALUE=DATE:20270113
 SUMMARY:Ink & Tone is out on the App Store
 DESCRIPTION:Learn Chinese on your lock screen and Apple Watch. https://isgandarjafarli.github.io/ink-and-tone/
 URL:https://isgandarjafarli.github.io/ink-and-tone/
