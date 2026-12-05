@@ -500,6 +500,7 @@ p { text-wrap: pretty; }
 @media (max-width: 1099px) { .page-grid { grid-template-columns: minmax(0, 720px); } .toc { display: none; } }
 .page-title { font-family: var(--serif); font-weight: 500; font-size: clamp(2.6rem, 1.6rem + 3.4vw, 4.25rem); line-height: 1.02; letter-spacing: -.028em; margin-bottom: 16px; }
 .page-lead { font-size: clamp(1.125rem, 1rem + .45vw, 1.3rem); line-height: 1.5; color: var(--ink-2); margin: 0 0 44px; max-width: 40rem; }
+.prose .page-lead { margin-bottom: 52px; }
 .page .updated { color: var(--ink-3); font-size: .9375rem; margin-bottom: 36px; }
 .prose { font-size: 1.0625rem; }
 .prose h2 { font-size: clamp(1.6rem, 1.35rem + .9vw, 2.05rem); line-height: 1.15; letter-spacing: -.015em; margin: 56px 0 16px; }

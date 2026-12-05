@@ -1,7 +1,7 @@
 ---
 title: Support
 description: Answers about widgets, Apple Watch, study, the dictionary, purchases and backups, and how to reach the maker.
-lead: Quick answers first. If yours isn't here, the maker reads every message.
+lead: Quick answers first. If yours isn’t here, the maker reads every message.
 ---
 
 ## Widgets

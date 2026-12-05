@@ -338,8 +338,9 @@ def front_matter(path: pathlib.Path) -> tuple[dict, str]:
 
 
 def render_markdown(text: str, faq: bool = False) -> tuple[str, list]:
-    md = markdown.Markdown(extensions=["tables", "md_in_html", "attr_list", "toc"],
-                           extension_configs={"toc": {"permalink": False}})
+    md = markdown.Markdown(extensions=["tables", "md_in_html", "attr_list", "toc", "smarty"],
+                           extension_configs={"toc": {"permalink": False},
+                                              "smarty": {"smart_dashes": False, "smart_ellipses": False}})
     body = md.convert(text)
     body = body.replace("<table>", '<div class="table-scroll" role="region" tabindex="0"><table>').replace(
         "</table>", "</table></div>")
