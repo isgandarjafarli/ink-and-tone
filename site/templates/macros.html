@@ -6,7 +6,19 @@
 {% elif name == "play" %}<svg viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path d="M6 4.2v11.6a.8.8 0 0 0 1.2.7l9.3-5.8a.8.8 0 0 0 0-1.4L7.2 3.5A.8.8 0 0 0 6 4.2Z"/></svg>
 {% elif name == "speaker" %}<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8v4h3l4 3.5v-11L6.5 8z"/><path d="M13.5 7.2a4 4 0 0 1 0 5.6M15.8 5a7 7 0 0 1 0 10"/></svg>
 {% elif name == "arrow" %}<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h11.5M11 5.5l4.5 4.5-4.5 4.5"/></svg>
-{% elif name == "github" %}<svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 .2a8 8 0 0 0-2.5 15.6c.4 0 .5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.3.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.6 7.6 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.7-3.6 3.9.3.3.5.8.5 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 8 .2Z"/></svg>
+{% elif name == "download" %}<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5v9M6 8.8l4 4 4-4M4 16.5h12"/></svg>
+{% elif name == "copy" %}<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="9.5" height="9.5" rx="2"/><path d="M13 7V5.5A2 2 0 0 0 11 3.5H5.5a2 2 0 0 0-2 2V11a2 2 0 0 0 2 2H7"/></svg>
+{% endif %}
+{%- endmacro %}
+
+{# The one call to action: the App Store once there is a link, a calendar reminder until then. #}
+{% macro cta(cfg, root, size="", where="") -%}
+{% if cfg.app_store_url %}
+<a class="button{{ ' ' ~ size if size }}{{ ' cta-' ~ where if where }}" href="{{ cfg.app_store_url }}">{% if size == "small" %}Get the app{% else %}View on the App Store{% endif %}</a>
+{% elif size == "small" %}
+<a class="button small cta-{{ where }}" href="{{ root }}assets/launch.ics" download="ink-and-tone-launch.ics">{{ icon("calendar") }}<span><span class="wide-only">Remind me · </span>{{ cfg.launch_text.split(" ")[0] }} {{ cfg.launch_text.split(" ")[1][:3] }}</span></a>
+{% else %}
+<a class="button{{ ' cta-' ~ where if where }}" href="{{ root }}assets/launch.ics" download="ink-and-tone-launch.ics">{{ icon("calendar") }}<span>Remind me on {{ cfg.launch_text | replace(" " ~ cfg.launch_iso[:4], "") }}</span></a>
 {% endif %}
 {%- endmacro %}
 
@@ -31,3 +43,8 @@
 {%- endmacro %}
 
 {% macro seal(cls="seal") -%}<span class="{{ cls }}" aria-hidden="true" lang="zh-Hans">砚</span>{%- endmacro %}
+
+{# A chapter mark: the section's number as a Chinese numeral, then its name. #}
+{% macro eyebrow(n, label) -%}
+<p class="eyebrow">{% if n %}<span class="num" lang="zh-Hans" aria-hidden="true">{{ n }}</span>{% endif %}<span>{{ label }}</span></p>
+{%- endmacro %}

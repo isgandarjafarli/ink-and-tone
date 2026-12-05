@@ -12,107 +12,45 @@ if (header) {
   onScroll();
 }
 
-// Sections ease in once as they arrive.
+// The small-screen menu closes when a link is chosen, on Escape, and on a tap outside it.
+const menu = $(".menu");
+if (menu) {
+  const close = () => { if (menu.open) menu.open = false; };
+  menu.addEventListener("click", (e) => { if (e.target.closest("a")) close(); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && menu.open) { close(); $("summary", menu).focus(); }
+  });
+  document.addEventListener("click", (e) => { if (!menu.contains(e.target)) close(); });
+}
+
+// Sections ease in once as they arrive; lists marked data-stagger bring their items in one by one.
 const reveals = $$(".reveal");
 if ("IntersectionObserver" in window && !reduce.matches) {
   const io = new IntersectionObserver((entries) => {
     for (const e of entries) if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+  }, { rootMargin: "0px 0px -10% 0px", threshold: 0.12 });
   for (const el of reveals) {
-    if (el.getBoundingClientRect().top > innerHeight) { el.classList.add("pending"); io.observe(el); }
-    else el.classList.add("in");
+    if (el.getBoundingClientRect().top < innerHeight * 0.92) continue;
+    el.classList.add("pending");
+    if (el.hasAttribute("data-stagger")) {
+      [...el.children].forEach((c, i) => { c.style.transitionDelay = `${i * 90}ms`; });
+    }
+    io.observe(el);
   }
-} else reveals.forEach((el) => el.classList.add("in"));
+}
 
 const data = (id) => { try { return JSON.parse($("#" + id)?.textContent || "null"); } catch { return null; } };
+function toneOf(s) {
+  const marks = ["āēīōūǖ", "áéíóúǘ", "ǎěǐǒǔǚ", "àèìòùǜ"];
+  for (const ch of s.normalize("NFC").toLowerCase()) for (let t = 0; t < 4; t++) if (marks[t].includes(ch)) return t + 1;
+  return 5;
+}
 const toneSpans = (p) => p.split(" ").map((s) => {
   const span = document.createElement("span");
   span.className = "t" + toneOf(s);
   span.textContent = s;
   return span;
 });
-function toneOf(s) {
-  const marks = ["āēīōūǖ", "áéíóúǘ", "ǎěǐǒǔǚ", "àèìòùǜ"];
-  for (const ch of s.normalize("NFC").toLowerCase()) for (let t = 0; t < 4; t++) if (marks[t].includes(ch)) return t + 1;
-  return 5;
-}
-
-// The hero's lock screen widget: today's word changes every few seconds, like the real one.
-const card = $("#word-card");
-const words = data("hero-words");
-if (card && words?.length > 1) {
-  const pause = $(".wc-pause", card);
-  const body = $(".wc-body", card);
-  const dots = $$(".wc-dots i", card);
-  let i = 0, timer = null, paused = reduce.matches, hovering = false;
-  const show = (n) => {
-    i = (n + words.length) % words.length;
-    const w = words[i];
-    body.classList.add("swap");
-    setTimeout(() => {
-      $(".wc-word", body).textContent = w.s;
-      const py = $(".wc-meta .py", body);
-      py.replaceChildren(...toneSpans(w.p));
-      $(".wc-mean", body).textContent = w.m.split(";")[0];
-      $(".wc-zh", body).textContent = w.zh;
-      $(".wc-en", body).textContent = w.en;
-      dots.forEach((d, k) => d.classList.toggle("on", k === i));
-      body.classList.remove("swap");
-    }, reduce.matches ? 0 : 220);
-  };
-  const tick = () => { if (!paused && !hovering && !document.hidden) show(i + 1); };
-  const setPaused = (p) => {
-    paused = p;
-    pause.setAttribute("aria-pressed", String(p));
-    $(".visually-hidden", pause).textContent = p ? "Play the changing words" : "Pause the changing words";
-    pause.classList.toggle("is-paused", p);
-  };
-  pause.hidden = false;
-  pause.addEventListener("click", () => setPaused(!paused));
-  card.addEventListener("pointerenter", () => { hovering = true; });
-  card.addEventListener("pointerleave", () => { hovering = false; });
-  card.addEventListener("focusin", () => { hovering = true; });
-  card.addEventListener("focusout", () => { hovering = false; });
-  setPaused(paused);
-  timer = setInterval(tick, 4200);
-}
-
-// Stroke order: the character writes itself once when it comes into view; Replay and the
-// character buttons run it again.
-const grid = $(".grid-card");
-if (grid) {
-  const replay = $(".replay", grid);
-  const picker = $(".char-picker");
-  let current = $(".strokes:not(.is-hidden)", grid);
-  const run = (svg) => {
-    const paths = $$(".m", svg);
-    svg.classList.remove("play");
-    svg.classList.add("ready");
-    void svg.getBoundingClientRect();
-    if (reduce.matches) { svg.classList.remove("ready"); return; }
-    let t = 0;
-    paths.forEach((p) => { p.style.animationDelay = t + "ms"; t += 430; });
-    svg.classList.add("play");
-  };
-  const choose = (ch) => {
-    $$(".strokes", grid).forEach((s) => s.classList.toggle("is-hidden", s.dataset.char !== ch));
-    $$(".char-info").forEach((s) => s.classList.toggle("is-hidden", s.dataset.char !== ch));
-    $$("button", picker).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.char === ch)));
-    current = $(`.strokes[data-char="${ch}"]`, grid);
-    run(current);
-  };
-  replay.hidden = false;
-  picker.hidden = false;
-  replay.addEventListener("click", () => run(current));
-  picker.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) choose(b.dataset.char); });
-  if ("IntersectionObserver" in window && !reduce.matches) {
-    current.classList.add("ready");
-    const io = new IntersectionObserver((es) => {
-      if (es.some((e) => e.isIntersecting)) { run(current); io.disconnect(); }
-    }, { threshold: 0.5 });
-    io.observe(grid);
-  }
-}
 
 // Hearing a word: only with a Chinese voice that is built into the device, so nothing is sent
 // anywhere. Without one, the buttons stay hidden.
@@ -136,12 +74,139 @@ if ("speechSynthesis" in window) {
   document.addEventListener("click", (e) => { const b = e.target.closest(".say"); if (b) say(b.dataset.say); });
 }
 
-// Tone contours draw when a card is pointed at or focused.
-$$(".tone").forEach((t) => {
-  const on = () => t.classList.add("drawn");
-  t.addEventListener("pointerenter", on);
-  t.addEventListener("focusin", on);
-});
+// The live widget: like the large home screen widget, a new word arrives on a timer, ✓ marks the
+// word known and → moves on. It pauses while pointed at or focused, and with reduced motion it
+// only changes when asked.
+const widget = $("#widget");
+const words = data("hero-words");
+if (widget && words?.length > 1) {
+  const body = $(".wg-body", widget);
+  const dots = $$(".wg-dots i", widget);
+  const pause = $(".wg-pause", widget);
+  const known = $(".wg-known", widget);
+  const next = $(".wg-next", widget);
+  const status = $(".wg-status", widget);
+  const bar = $(".wg-progress i", widget);
+  const dwell = 5200;
+  widget.style.setProperty("--dwell", dwell + "ms");
+  let i = 0, timer = null, paused = reduce.matches, hold = false, inView = false, visible = false;
+
+  const fill = (w) => {
+    $(".wg-word", body).textContent = w.s;
+    $(".wg-meta .py", body).replaceChildren(...toneSpans(w.p));
+    $(".wg-mean", body).textContent = w.m;
+    const zh = $(".wg-zh", body);
+    const at = w.zh.indexOf(w.s);
+    if (at >= 0) {
+      const b = document.createElement("b");
+      b.textContent = w.s;
+      zh.replaceChildren(w.zh.slice(0, at), b, w.zh.slice(at + w.s.length));
+    } else zh.textContent = w.zh;
+    $(".wg-zhpy", body).textContent = w.py;
+    $(".wg-en", body).textContent = w.en;
+    $(".wg-level", widget).textContent = "HSK " + w.level;
+  };
+  const restartBar = () => {
+    widget.classList.remove("running");
+    void bar.offsetWidth;
+    if (!paused && !hold && visible) widget.classList.add("running");
+  };
+  const schedule = () => {
+    clearTimeout(timer);
+    restartBar();
+    if (!paused && !hold && visible) timer = setTimeout(() => show(i + 1), dwell);
+  };
+  const show = (n) => {
+    i = (n + words.length) % words.length;
+    const swap = () => {
+      fill(words[i]);
+      dots.forEach((d, k) => d.classList.toggle("on", k === i));
+      known.classList.remove("done");
+      if (reduce.matches) { schedule(); return; }
+      body.classList.remove("out");
+      body.classList.add("in");
+      void body.offsetWidth;
+      body.classList.remove("in");
+      schedule();
+    };
+    if (reduce.matches) swap();
+    else { body.classList.add("out"); setTimeout(swap, 280); }
+  };
+  const setPaused = (p) => {
+    paused = p;
+    pause.setAttribute("aria-pressed", String(p));
+    $(".visually-hidden", pause).textContent = p ? "Play the changing words" : "Pause the changing words";
+    widget.classList.toggle("paused", p);
+    schedule();
+  };
+  pause.addEventListener("click", () => setPaused(!paused));
+  next.addEventListener("click", () => { status.textContent = ""; show(i + 1); });
+  known.addEventListener("click", () => {
+    known.classList.add("done");
+    status.textContent = `${words[i].s} marked as known`;
+    setTimeout(() => show(i + 1), reduce.matches ? 0 : 520);
+  });
+  const holdOn = () => { hold = true; clearTimeout(timer); widget.classList.add("paused"); };
+  const holdOff = () => { hold = false; widget.classList.toggle("paused", paused); schedule(); };
+  widget.addEventListener("pointerenter", holdOn);
+  widget.addEventListener("pointerleave", holdOff);
+  widget.addEventListener("focusin", holdOn);
+  widget.addEventListener("focusout", (e) => { if (!widget.contains(e.relatedTarget)) holdOff(); });
+  const seen = () => { visible = inView && !document.hidden; schedule(); };
+  document.addEventListener("visibilitychange", seen);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver((es) => { inView = es[0].isIntersecting; seen(); }, { threshold: 0.4 }).observe(widget);
+  } else { inView = true; visible = !document.hidden; }
+  for (const b of [pause, known, next]) b.hidden = false;
+  setPaused(paused);
+}
+
+// Stroke order: the character writes itself once when it comes into view; Replay and the
+// character buttons run it again. The strip under it lights each stroke as it is drawn.
+const grid = $(".grid-card");
+if (grid) {
+  const replay = $(".replay", grid);
+  const picker = $(".char-picker");
+  let current = $(".strokes:not(.is-hidden)", grid);
+  let timers = [];
+  const strip = (ch) => $$(`.char-info[data-char="${ch}"] .strip li`);
+  const run = (svg) => {
+    timers.forEach(clearTimeout); timers = [];
+    const paths = $$(".m", svg);
+    const steps = strip(svg.dataset.char);
+    steps.forEach((s) => s.classList.remove("lit"));
+    svg.classList.remove("play");
+    svg.classList.add("ready");
+    void svg.getBoundingClientRect();
+    if (reduce.matches) { svg.classList.remove("ready"); return; }
+    let t = 0;
+    paths.forEach((p, k) => {
+      p.style.animationDelay = t + "ms";
+      timers.push(setTimeout(() => { steps.forEach((s, j) => s.classList.toggle("lit", j === k)); }, t));
+      t += 430;
+    });
+    timers.push(setTimeout(() => steps.forEach((s) => s.classList.remove("lit")), t + 300));
+    svg.classList.add("play");
+  };
+  const choose = (ch) => {
+    $$(".strokes", grid).forEach((s) => s.classList.toggle("is-hidden", s.dataset.char !== ch));
+    $$(".char-info").forEach((s) => s.classList.toggle("is-hidden", s.dataset.char !== ch));
+    $$("button", picker).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.char === ch)));
+    current = $(`.strokes[data-char="${ch}"]`, grid);
+    run(current);
+  };
+  replay.hidden = false;
+  picker.hidden = false;
+  replay.addEventListener("click", () => run(current));
+  picker.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) choose(b.dataset.char); });
+  if ("IntersectionObserver" in window && !reduce.matches) {
+    current.classList.add("ready");
+    const io = new IntersectionObserver((es) => {
+      if (es.some((e) => e.isIntersecting)) { run(current); io.disconnect(); }
+    }, { threshold: 0.5 });
+    io.observe(grid);
+  }
+}
 
 // "Try one": the app's tone question, playable here.
 const quiz = $("#quiz");
@@ -170,6 +235,7 @@ if (quiz && qs?.length) {
     const b = e.target.closest("button");
     if (!b || done) return;
     const q = qs[n % qs.length];
+    const keyboard = opts.contains(document.activeElement) && b.matches(":focus-visible");
     done = true;
     const right = b.dataset.value === q.answer;
     for (const x of $$("button", opts)) {
@@ -180,8 +246,22 @@ if (quiz && qs?.length) {
     quiz.classList.add(right ? "right" : "wrong");
     status.textContent = right ? "That’s it." : `It’s ${q.answer}.`;
     say(q.s);
-    setTimeout(() => { n++; render(); }, right ? 1300 : 2200);
+    setTimeout(() => { n++; render(); if (keyboard) opts.querySelector("button")?.focus({ preventScroll: true }); }, right ? 1300 : 2200);
   });
   render();
   quiz.hidden = false;
+}
+
+// Press kit: copy a description to the clipboard.
+if (navigator.clipboard) {
+  for (const b of $$(".copy")) {
+    b.hidden = false;
+    b.addEventListener("click", async () => {
+      const text = $$("p", b.closest(".blurb")).map((p) => p.textContent.trim()).join("\n\n");
+      const label = $("span", b);
+      try { await navigator.clipboard.writeText(text); label.textContent = "Copied"; }
+      catch { label.textContent = "Select and copy"; }
+      setTimeout(() => { label.textContent = "Copy"; }, 1800);
+    });
+  }
 }
