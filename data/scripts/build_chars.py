@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds App/Resources/chars.json from the Unicode Han Database (Unihan), under the Unicode
+"""Builds data/chars.json from the Unicode Han Database (Unihan), under the Unicode
 License v3.
 
 Each character gets its stroke count (from strokes.pack where it has the character, so it matches
@@ -10,8 +10,8 @@ When the character is also a word in the app's list, the reading and gloss come 
 (the most frequent one if there are several), so the two screens agree. Otherwise they come from
 Unihan's kMandarin (first reading) and kDefinition.
 
-    python3 -I scripts/data/build_chars.py UNIHAN_DIR CJKRadicals.txt App/Resources/words.json \
-        Shared/Resources/strokes.pack App/Resources/chars.json
+    python3 -I data/scripts/build_chars.py UNIHAN_DIR CJKRadicals.txt data/words.json \
+        data/strokes.pack data/chars.json
 """
 import glob
 import json

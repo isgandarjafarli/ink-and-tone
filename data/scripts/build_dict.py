@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds App/Resources/dict.tsv, the full offline dictionary, from CC-CEDICT
+"""Builds data/dict.tsv, the full offline dictionary, from CC-CEDICT
 (https://cc-cedict.org, by MDBG and the CC-CEDICT contributors, CC BY-SA 4.0). dict.tsv stays
 under CC BY-SA 4.0.
 
@@ -9,7 +9,7 @@ entry ("variant of", "see") are left out, as are swear words and entries already
 with the same reading (the app shows its own, fuller page for those); pinyin numbers become
 tone marks; cross-references such as "CL:個|个[ge4]" become "measure word: 个 (gè)".
 
-    python3 -I scripts/data/build_dict.py cedict_1_0_ts_utf-8_mdbg.txt App/Resources/words.json App/Resources/dict.tsv
+    python3 -I data/scripts/build_dict.py cedict_1_0_ts_utf-8_mdbg.txt data/words.json data/dict.tsv
 """
 import json
 import re

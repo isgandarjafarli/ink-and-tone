@@ -16,7 +16,7 @@ topics are assigned by the rules below. Characters and strokes are built separat
 build_chars.py and build_strokes.py.
 
     pip install opencc-python-reimplemented pypinyin
-    python3 -I scripts/data/build_words.py DATA OUT
+    python3 -I data/scripts/build_words.py DATA OUT
 """
 import json, os, re, sys, unicodedata, collections, random
 from opencc import OpenCC

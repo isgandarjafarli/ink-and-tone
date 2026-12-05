@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Final tidy of CC-CEDICT glosses in words.json: drops dictionary bookkeeping that confuses learners.
 
-    python3 -I scripts/data/clean_meanings.py App/Resources/words.json
+    python3 -I data/scripts/clean_meanings.py data/words.json
 """
 import json, re, sys
 p = sys.argv[1]

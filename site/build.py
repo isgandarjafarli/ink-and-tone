@@ -472,7 +472,7 @@ The words, definitions, sentences, stroke data and font in Ink & Tone come from 
 | --- | --- | --- | --- |
 {rows}
 
-[`ThirdPartyNotices.txt`](ThirdPartyNotices.txt) names every source, says what was changed and when, and holds the full licence texts. The scripts that built the files: {script_links}.
+[`ThirdPartyNotices.txt`](ThirdPartyNotices.txt) names every source, says what was changed and when, and holds the full licence texts. The scripts that built the files: {script_links}. They were first run in the app's own source tree, so the notes at the top of `dict.tsv` and `parts.json` name them by their path there, `scripts/data/`; here they are in [`scripts/`](scripts/).
 
 Found a wrong meaning, pinyin, tone or stroke? [Report it]({cfg['repo_url']}/issues/new/choose) and it will be fixed in the next update.
 

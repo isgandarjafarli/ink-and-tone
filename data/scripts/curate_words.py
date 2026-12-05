@@ -21,7 +21,7 @@ What it changes, and why:
 - hand_meanings.json and hand_pos.json hold a hand review of every HSK 1 and 2 word: meanings and
   parts of speech written for beginners where CC-CEDICT's order or wording misleads. They win.
 
-    python3 -I scripts/data/curate_words.py App/Resources/words.json DATA/hsk.json DATA/cedict_1_0_ts_utf-8_mdbg.txt
+    python3 -I data/scripts/curate_words.py data/words.json DATA/hsk.json DATA/cedict_1_0_ts_utf-8_mdbg.txt
 """
 import json
 import os

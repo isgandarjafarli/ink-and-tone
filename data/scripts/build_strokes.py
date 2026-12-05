@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds Shared/Resources/strokes.pack from Make Me a Hanzi's graphics.txt.
+"""Builds data/strokes.pack from Make Me a Hanzi's graphics.txt.
 
 graphics.txt is under the Arphic Public License, which asks that a changed copy say how and when
 it was changed. The pack keeps every stroke outline and median exactly as graphics.txt has them,
@@ -9,7 +9,7 @@ one character at a time. It carries that notice inside the file, under the key "
 Format: a 4-byte little-endian index length, a JSON index {hex code point: [offset, length]},
 then one compact JSON object per character: {"s": [SVG path, ...], "m": [[[x, y], ...], ...]}.
 
-    python3 -I scripts/data/build_strokes.py graphics.txt App/Resources/words.json Shared/Resources/strokes.pack
+    python3 -I data/scripts/build_strokes.py graphics.txt data/words.json data/strokes.pack
 """
 import datetime
 import json

@@ -2,7 +2,7 @@
 """Builds widget_words.tsv, the compact word list the widgets and the watch read: one row per word
 with its first definition (cut to about 40 characters) and its first example sentence.
 
-    python3 -I scripts/data/build_widget_words.py OUT    (OUT holds words.json and sentences.json)
+    python3 -I data/scripts/build_widget_words.py OUT    (OUT holds words.json and sentences.json)
 """
 import json, os, sys
 OUT = sys.argv[1]

@@ -5,7 +5,7 @@ The SIL Open Font License reserves the names 霞鹜, 霞鶩, 落霞孤鹜, 落�
 copy (a subset counts) has to use another name. This keeps the copyright (name ID 0), the licence
 (IDs 13 and 14) and the designer credits, and changes only the font's own names.
 
-    python3 -I scripts/data/rename_font.py SUBSET.ttf Shared/Resources/SealKai-Subset.ttf
+    python3 -I data/scripts/rename_font.py SUBSET.ttf data/SealKai-Subset.ttf
 """
 import sys
 

@@ -6,7 +6,7 @@ Sentences are matched on either side: swearing, sexual content and crude jokes. 
 性感 ("sexy") or 自杀 ("suicide") keep their own plain examples; only crude uses are removed.
 Each word's example list is renumbered to match the shorter sentences.json.
 
-    python3 -I scripts/data/drop_sentences.py App/Resources
+    python3 -I data/scripts/drop_sentences.py data
 """
 import json, os, re, sys
 

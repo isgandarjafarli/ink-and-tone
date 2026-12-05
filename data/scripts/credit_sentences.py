@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Adds Tatoeba credits to App/Resources/sentences.json.
+"""Adds Tatoeba credits to data/sentences.json.
 
 Tatoeba's terms ask for each sentence's author to be named. For every pair this adds the English
 sentence's id ("e") and both authors' usernames ("by": [Chinese author, English author]; an empty
@@ -8,7 +8,7 @@ https://downloads.tatoeba.org/exports/per_language/:
 
     cmn/cmn_sentences_detailed.tsv, eng/eng_sentences_detailed.tsv, cmn/cmn-eng_links.tsv
 
-    python3 -I scripts/data/credit_sentences.py EXPORT_DIR App/Resources/sentences.json
+    python3 -I data/scripts/credit_sentences.py EXPORT_DIR data/sentences.json
 """
 import collections
 import json

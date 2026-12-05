@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Builds App/Resources/parts.json from Make Me a Hanzi's dictionary.txt
+"""Builds data/parts.json from Make Me a Hanzi's dictionary.txt
 (https://github.com/skishore/makemeahanzi), which is under the GNU LGPL, version 3 or later.
 parts.json stays under that licence. It is kept as its own file so that it can be read, replaced
 and downloaded separately from the rest of the app (see the data page linked in Settings).
 
-For each character in App/Resources/chars.json that dictionary.txt knows, parts.json keeps:
+For each character in data/chars.json that dictionary.txt knows, parts.json keeps:
     c   the components: the leaves of the decomposition, in order, without the unknown "？"
     et  the etymology type: "i" ideographic, "g" pictographic, "s" pictophonetic
     h   the etymology hint, when there is one
@@ -13,7 +13,7 @@ For each character in App/Resources/chars.json that dictionary.txt knows, parts.
         radical is the one the app shows (from Unihan, in chars.json), or a written form of it
     rf  that written form, such as 氵 for 水, when it differs from the radical the app shows
 
-    python3 -I scripts/data/build_parts.py dictionary.txt App/Resources/chars.json App/Resources/parts.json
+    python3 -I data/scripts/build_parts.py dictionary.txt data/chars.json data/parts.json
 """
 import json
 import sys
