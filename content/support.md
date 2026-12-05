@@ -106,4 +106,4 @@ Yes. In **Settings**, tap **Export progress** and save the file. On the new phon
 
 ### I found a wrong meaning, pinyin or stroke
 
-Thank you. {% if show_form %}Choose **Wrong meaning, pinyin or stroke** in the [contact form](?topic=data#contact) and tell us the word.{% elif cfg.support_email %}Email [{{ cfg.support_email }}](mailto:{{ cfg.support_email }}) and tell us the word.{% else %}You’ll be able to tell us with the contact form on this page before launch.{% endif %} We fix data errors in the next update.
+Thank you. {% if show_form %}Choose **Wrong meaning, pinyin or stroke** in the [contact form](?topic=data#contact) and tell us the word.{% elif cfg.support_email %}Email [{{ cfg.support_email }}](mailto:{{ cfg.support_email }}) and tell us the word.{% endif %} We fix data errors in the next update.

@@ -3,11 +3,11 @@
 {% block description %}{{ meta.description }}{% endblock %}
 {% block body_class %}longform {{ kind }}{% endblock %}
 {% block main %}
+{% if kind == "support" %}
 <header class="page-head night">
   <div class="wrap">
     <h1 class="page-title">{{ meta.title }}</h1>
     {% if meta.lead is defined %}<p class="lead">{{ meta.lead }}</p>{% endif %}
-    {% if meta.updated is defined %}<p class="updated">Last updated {{ meta.updated }}</p>{% endif %}
   </div>
 </header>
 <div class="page-body">
@@ -18,11 +18,24 @@
     </aside>
     <article class="prose">
       {{ body | safe }}
-      {% if kind == "support" %}
       {% from "macros.html" import contact_form with context %}
       {{ contact_form(cfg, root) }}
-      {% endif %}
     </article>
   </div>
 </div>
+{% else %}
+{# Legal pages: a plain document, one calm column. #}
+<div class="doc">
+  <div class="doc-col">
+    <header class="doc-head">
+      <h1 class="doc-title">{{ meta.title }}</h1>
+      {% if meta.lead is defined %}<p class="doc-lead">{{ meta.lead }}</p>{% endif %}
+      {% if meta.updated is defined %}<p class="updated">Last updated {{ meta.updated }}</p>{% endif %}
+    </header>
+    <article class="prose">
+      {{ body | safe }}
+    </article>
+  </div>
+</div>
+{% endif %}
 {% endblock %}

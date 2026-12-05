@@ -8,6 +8,8 @@
 {% elif name == "arrow" %}<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h11.5M11 5.5l4.5 4.5-4.5 4.5"/></svg>
 {% elif name == "download" %}<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5v9M6 8.8l4 4 4-4M4 16.5h12"/></svg>
 {% elif name == "copy" %}<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="9.5" height="9.5" rx="2"/><path d="M13 7V5.5A2 2 0 0 0 11 3.5H5.5a2 2 0 0 0-2 2V11a2 2 0 0 0 2 2H7"/></svg>
+{% elif name == "instagram" %}<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>
+{% elif name == "tiktok" %}<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 3.5v11.25a3.75 3.75 0 1 1-3.75-3.75"/><path d="M13.5 3.5c.4 2.6 2.4 4.5 5 4.75"/></svg>
 {% elif name == "chevron" %}<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 8 4 4 4-4"/></svg>
 {% endif %}
 {%- endmacro %}
@@ -24,12 +26,12 @@
 
 {# The calendar reminder for launch day. #}
 {% macro remind(cfg, root, where="", cls="") -%}
-<a class="button{{ ' ' ~ cls if cls }}{{ ' cta-' ~ where if where }}" href="{{ root }}assets/launch.ics" download="ink-and-tone-launch.ics">{{ icon("calendar") }}<span>Remind me on {{ cfg.launch_text | replace(" " ~ cfg.launch_iso[:4], "") }}</span></a>
+<a class="button{{ ' ' ~ cls if cls }}{{ ' cta-' ~ where if where }}" href="{{ root }}assets/launch.ics" download="ink-and-tone-launch.ics">{{ icon("calendar") }}<span>Add to Calendar</span></a>
 {%- endmacro %}
 
 {# The same reminder as a quiet text link, under a signup form. #}
 {% macro calendar_link(root) -%}
-<a class="calendar-link" href="{{ root }}assets/launch.ics" download="ink-and-tone-launch.ics">{{ icon("calendar") }}<span>Add to calendar</span></a>
+<a class="calendar-link" href="{{ root }}assets/launch.ics" download="ink-and-tone-launch.ics">{{ icon("calendar") }}<span>Add to Calendar</span></a>
 {%- endmacro %}
 
 {# The launch list: a plain form that works without scripts. It posts to Kit when a Kit form is set,
@@ -65,7 +67,7 @@
   {% elif list_mode %}
 <a class="button small cta-header" href="{{ root }}#notify">Get launch news</a>
   {% else %}
-<a class="button small cta-header" href="{{ root }}assets/launch.ics" download="ink-and-tone-launch.ics">{{ icon("calendar") }}<span>Remind me<span class="wide-only"> · {{ cfg.launch_text.split(" ")[0] }} {{ cfg.launch_text.split(" ")[1][:3] }}</span></span></a>
+<a class="button small cta-header" href="{{ root }}assets/launch.ics" download="ink-and-tone-launch.ics">{{ icon("calendar") }}<span>Add to Calendar</span></a>
   {% endif %}
 {% elif cfg.app_store_url %}
 {{ app_store(cfg, root, where) }}
@@ -80,9 +82,19 @@
 {% endif %}
 {%- endmacro %}
 
+{# The button on each pricing card. After launch: the App Store. Before: the launch list when a
+   form service is set up, otherwise none (the closing band's calendar button follows right after). #}
+{% macro plan_cta(cfg, root, plan) -%}
+{% if cfg.app_store_url %}
+<a class="button" href="{{ cfg.app_store_url }}">{{ "Download free" if plan == "free" else "Start free " ~ (cfg.trial | replace("one ", "")) }}</a>
+{% elif list_mode %}
+<a class="button" href="{{ root }}#notify">Get notified</a>
+{% endif %}
+{%- endmacro %}
+
 {# The contact form on /support/. It posts to Web3Forms, which emails the message to us and then
    opens /support/thanks/. Without a Web3Forms key there is no form: the support email if there is
-   one, else one quiet line (and the build says which key to set). #}
+   one, else nothing at all (and the build says which key to set). #}
 {% macro contact_form(cfg, root) -%}
 {% set topics = [("problem", "Problem with the app"), ("billing", "Subscription or billing"), ("suggestion", "Suggestion"),
                  ("data", "Wrong meaning, pinyin or stroke"), ("press", "Press"), ("partnerships", "Partnerships"),
@@ -122,7 +134,7 @@
     </div>
     <div class="field">
       <label for="c-device">iPhone model, iOS and app version <span class="opt">Optional</span></label>
-      <input id="c-device" name="device" aria-describedby="c-device-hint" placeholder="For example: iPhone 15, iOS 18.2, 1.0">
+      <input id="c-device" name="device" aria-describedby="c-device-hint" placeholder="For example: iPhone 17, iOS 26.2, 1.0">
       <p class="hint" id="c-device-hint">The app’s version is in Settings › About and data sources. The iOS version is in the iPhone Settings app, under General › About.</p>
     </div>
     <div class="form-foot">
@@ -135,8 +147,6 @@
   <p class="small">It helps to include your iPhone model, iOS version and the app’s version, shown in Settings › About and data sources.</p>
   {% endif %}
 </section>
-{% else %}
-<p class="contact-soon" id="contact">Can’t find your answer? A contact form will open on this page before&nbsp;launch.</p>
 {% endif %}
 {%- endmacro %}
 

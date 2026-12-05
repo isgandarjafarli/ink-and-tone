@@ -1,20 +1,15 @@
 {% extends "base.html" %}
+{% from "macros.html" import icon with context %}
 {% block title %}Licences · Ink & Tone{% endblock %}
 {% block description %}The open projects behind the words, sentences, strokes and font in Ink & Tone, with their files exactly as the app ships them and their licences.{% endblock %}
 {% block body_class %}longform data{% endblock %}
 {% block main %}
-<header class="page-head night">
-  <div class="wrap">
-    <h1 class="page-title">Licences</h1>
-    <p class="lead">Ink &amp; Tone stands on the work of open projects and the people who keep them going. Thank you. Their files are here exactly as the app ships them, free to download, each under its own&nbsp;licence.</p>
-  </div>
-</header>
-<div class="page-body">
-  <div class="page-grid wrap">
-    <aside class="toc" aria-label="On this page">
-      <p>On this page</p>
-      <ol><li><a href="#thanks">With thanks</a></li><li><a href="#files">Files</a></li><li><a href="#sources">Sources and changes</a></li><li><a href="#parts">Character parts</a></li><li><a href="#scripts">How the files were built</a></li></ol>
-    </aside>
+<div class="doc">
+  <div class="doc-col">
+    <header class="doc-head">
+      <h1 class="doc-title">Licences</h1>
+      <p class="doc-lead">Ink &amp; Tone is built on the work of open projects. Thank you. Their files are here exactly as the app ships them, each under its own licence.</p>
+    </header>
     <article class="prose">
     <h2 id="thanks">With thanks</h2>
     <ul class="credits" role="list">
@@ -37,13 +32,17 @@
       {% endfor %}
     </ul>
     <h2 id="sources">Sources and changes</h2>
-    <p><a href="ThirdPartyNotices.txt">ThirdPartyNotices.txt</a> names every source, says what was changed and when, and holds the full licence texts. The adapted CC-CEDICT definitions are released under CC BY-SA 4.0. Meanings for HSK 1 and 2 were checked by hand, and the scripts that clean the rest are below.</p>
+    <p><a href="ThirdPartyNotices.txt">ThirdPartyNotices.txt</a> names every source, says what was changed and when, and holds the full licence texts. The adapted CC-CEDICT definitions are released under CC BY-SA 4.0. Meanings for HSK 1 and 2 were checked by hand, and scripts cleaned the rest.</p>
+    <details class="scripts">
+      <summary>The scripts that built the files{{ icon("chevron") }}</summary>
+      <ul class="script-list">{% for s in scripts %}<li><a href="scripts/{{ s }}">{{ s }}</a></li>{% endfor %}</ul>
+    </details>
     <h2 id="parts">Character parts (GNU LGPL)</h2>
-    <p><a href="parts.json">parts.json</a> comes from the dictionary of <a href="https://github.com/skishore/makemeahanzi" rel="noopener noreferrer">Make Me a Hanzi</a> by Shaunak Kishore (<a href="https://github.com/skishore/makemeahanzi/blob/master/dictionary.txt" rel="noopener noreferrer">the original dictionary.txt</a>), itself derived from Unihan and CJKlib, and stays under the <a href="LGPL-3.0.txt">GNU LGPL, version 3</a> or any later version (which builds on the <a href="GPL-3.0.txt">GNU GPL, version 3</a>). The file names its source, licence and changes at the top, and <a href="scripts/build_parts.py">build_parts.py</a> shows how it was made.</p>
-    <p>You may change it and use your version in the app: Settings › About and data sources › Character parts file. That screen also shares the exact file the app is using. Nothing in the <a href="../terms/">terms of use</a> limits these rights, including changing the file and reverse engineering the app to debug your changes.</p>
-    <h2 id="scripts">How the files were built</h2>
-    <ul class="script-list">{% for s in scripts %}<li><a href="scripts/{{ s }}">{{ s }}</a></li>{% endfor %}</ul>
+    <p><a href="parts.json">parts.json</a> comes from dictionary.txt, part of Make&nbsp;Me&nbsp;a&nbsp;Hanzi by Shaunak Kishore, itself derived from Unihan and CJKlib, and stays under the <a href="LGPL-3.0.txt">GNU LGPL, version 3</a> or any later version (which builds on the <a href="GPL-3.0.txt">GNU GPL, version 3</a>). The file names its source, licence and changes at the top, and <a href="scripts/build_parts.py">build_parts.py</a> shows how it was made.</p>
+    <p>You may change it and use your version in the app: Settings › About and data sources › Character parts file. That screen also shares the exact file the app is using. You may also reverse engineer the app as far as you need to debug your changes. Nothing in our <a href="../terms/">terms of use</a> or in Apple’s licence for the app limits these rights.</p>
     <p class="small">The app’s own code is not open source; these licences cover the data and the font only. {% if show_form %}Found a wrong meaning, pinyin or stroke? <a href="../support/?topic=data#contact">Tell us</a> and we’ll fix it in the next update.{% elif cfg.support_email %}Found a wrong meaning, pinyin or stroke? <a href="mailto:{{ cfg.support_email }}">Email us</a> and we’ll fix it in the next update.{% endif %}</p>
+    <h2 id="trademarks">Trademarks</h2>
+    <p>HSK is a trademark of the Center for Language Education and Cooperation. Ink &amp; Tone is not affiliated with or endorsed by it.</p>
     </article>
   </div>
 </div>

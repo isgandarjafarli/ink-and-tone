@@ -33,6 +33,9 @@ WATCH = ("Bezel-Apple-Watch-Series-11-2025/PNG/Sport Band/Apple Watch S11 - 46mm
 #   hide: an optional box (left, top, right, bottom) in screenshot pixels to paint over with the
 #         background around it. The watch clocks are hidden this way, so watches shown side by
 #         side never disagree about the time.
+#   "widgets" takes the part of the screenshot that crop names, cuts the widgets out tight and
+#   sets them on a flat colour instead of the wallpaper: the last field gives that colour for light
+#   and dark, the same as the panel the picture sits on (.widgets-stage in site.css).
 # Every product image on the site is one entry here; the templates ask for it by name.
 WATCH_CLOCK = (294, 32, 390, 70)
 IMAGES = {
@@ -41,7 +44,8 @@ IMAGES = {
     "hero-watch":    ("watch", "watch-home", (200, 380), None, WATCH_CLOCK),
     "lock-top":      ("crop", "widgets-lock", (480, 840), (0.068, 0.33)),
     "widget-large":  ("crop", "widgets-large", (420, 760), (0.075, 0.55)),
-    "widget-home":   ("crop", "widgets-home", (420, 840), (0.075, 0.52)),
+    "widget-home":   ("widgets", "widgets-home", (400, 800), (0.075, 0.52),
+                      {"light": (0xE9, 0xE9, 0xEC), "dark": (0x2C, 0x2C, 0x2F)}),
     "today":         ("phone", "today", (360, 720), None),
     "session":       ("phone", "session-learn", (300, 600), None),
     "listening":     ("phone", "session-listening", (300, 600), None),
@@ -87,6 +91,70 @@ def hide(shot: Image.Image, box) -> Image.Image:
     return shot
 
 
+def widget_shapes(light: Image.Image):
+    """Finds the widgets on a light home screen: how much of each pixel is widget (1 inside, a
+    fraction on the anti-aliased edges), the band just inside their edges, and their bounding box.
+    The wallpaper is a vertical gradient, read row by row from the screen's side margins; the
+    widgets are the shapes the wallpaper doesn't reach. Light and dark share the same layout, so
+    the light screenshot, where the widgets stand out most, gives the shapes for both."""
+    w, h = light.size
+    px = light.load()
+    wall = []
+    for y in range(h):
+        side = [px[x, y] for x in (*range(6, 26), *range(w - 26, w - 6))]
+        wall.append(tuple(sum(c[i] for c in side) / len(side) for i in range(3)))
+    # The widgets' own colour: the commonest colour well away from the wallpaper.
+    counts = {}
+    for y in range(0, h, 3):
+        for x in range(0, w, 3):
+            p = px[x, y]
+            if sum(abs(p[i] - wall[y][i]) for i in range(3)) > 40:
+                counts[p] = counts.get(p, 0) + 1
+    face = max(counts, key=counts.get)
+    cover = Image.new("F", (w, h))
+    cp = cover.load()
+    flag = Image.new("L", (w, h), 0)
+    fp = flag.load()
+    for y in range(h):
+        d = [face[i] - wall[y][i] for i in range(3)]
+        n = sum(v * v for v in d) or 1
+        for x in range(w):
+            p = px[x, y]
+            a = max(0.0, min(1.0, sum((p[i] - wall[y][i]) * d[i] for i in range(3)) / n))
+            cp[x, y] = a
+            fp[x, y] = 255 if a >= 0.5 else 0
+    # Whatever the wallpaper reaches from the corners is outside; everything else is widget,
+    # text and buttons included.
+    for seed in ((0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1)):
+        if fp[seed] == 0:
+            ImageDraw.floodfill(flag, seed, 128, thresh=0)
+    outside = flag.point(lambda v: 255 if v == 128 else 0)
+    band = outside.filter(ImageFilter.MaxFilter(9))
+    inside = outside.point(lambda v: 0 if v else 255)
+    return cover, outside, band, inside.getbbox()
+
+
+def on_flat(shot: Image.Image, shapes, colour) -> Image.Image:
+    """Repaints the wallpaper around the widgets in one flat colour, keeping their soft edges."""
+    cover, outside, band, box = shapes
+    px, cp, op, bp = shot.load(), cover.load(), outside.load(), band.load()
+    counts = {}
+    w, h = shot.size
+    for y in range(box[1], box[3], 3):
+        for x in range(box[0], box[2], 3):
+            if bp[x, y] and not op[x, y]:
+                counts[px[x, y]] = counts.get(px[x, y], 0) + 1
+    face = max(counts, key=counts.get)
+    out = shot.copy()
+    qp = out.load()
+    for y in range(h):
+        for x in range(w):
+            if op[x, y] or bp[x, y]:
+                a = cp[x, y]
+                qp[x, y] = tuple(round(face[i] * a + colour[i] * (1 - a)) for i in range(3))
+    return out.crop(box)
+
+
 def save(im: Image.Image, name: str, scheme: str, widths) -> dict:
     out = {"w": [], "ratio": im.height / im.width}
     for w in widths:
@@ -109,6 +177,11 @@ def main(shots: pathlib.Path, bezels: pathlib.Path, only: list[str]) -> None:
     for name in names:
         kind, screen, widths, crop, *box = IMAGES[name]
         entry = {}
+        shapes, flat = None, None
+        if kind == "widgets":
+            flat = box.pop()
+            band = lambda im: im.crop((0, round(im.height * crop[0]), im.width, round(im.height * crop[1])))
+            shapes = widget_shapes(band(Image.open(shots / f"light-{screen}.png").convert("RGB")))
         for scheme in ("light", "dark"):
             file = shots / (f"{screen}.png" if kind == "watch" else f"{scheme}-{screen}.png")
             if not file.exists():
@@ -124,6 +197,8 @@ def main(shots: pathlib.Path, bezels: pathlib.Path, only: list[str]) -> None:
                     im = im.crop((0, round(im.height * crop[0]), im.width, round(im.height * crop[1])))
             elif kind == "watch":
                 im = framed(shot, bezels, WATCH)
+            elif kind == "widgets":
+                im = on_flat(band(shot), shapes, flat[scheme])
             else:
                 top, bottom = crop
                 im = shot.crop((0, round(shot.height * top), shot.width, round(shot.height * bottom)))

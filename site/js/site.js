@@ -265,20 +265,6 @@ if (quiz && qs?.length) {
   quiz.hidden = false;
 }
 
-// Press kit: copy a description to the clipboard.
-if (navigator.clipboard) {
-  for (const b of $$(".copy")) {
-    b.hidden = false;
-    b.addEventListener("click", async () => {
-      const text = $$("p", b.closest(".blurb")).map((p) => p.textContent.trim()).join("\n\n");
-      const label = $("span", b);
-      try { await navigator.clipboard.writeText(text); label.textContent = "Copied"; }
-      catch { label.textContent = "Select and copy"; }
-      setTimeout(() => { label.textContent = "Copy"; }, 1800);
-    });
-  }
-}
-
 // Contact form: a link such as support/?topic=press#contact arrives with that topic chosen.
 const topicSelect = $("#c-topic");
 if (topicSelect) {

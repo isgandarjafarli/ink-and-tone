@@ -9,7 +9,8 @@
 <meta name="description" content="The open projects behind the words, sentences, strokes and font in Ink & Tone, with their files exactly as the app ships them and their licences.">
 <link rel="canonical" href="https://isgandarjafarli.github.io/ink-and-tone/data/">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#0A0A0B">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161617" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ink &amp; Tone">
 <meta property="og:locale" content="en_GB">
@@ -19,14 +20,14 @@
 <meta property="og:image" content="https://isgandarjafarli.github.io/ink-and-tone/assets/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Ink &amp; Tone: an iPhone lock screen showing the word 朋友, péngyou, friend, beside an Apple Watch">
+<meta property="og:image:alt" content="Ink &amp; Tone: learn Chinese at a glance. An iPhone lock screen showing the word 朋友, péngyou, friend.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/onest.592baf2574.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/fonts/wenkai.73f8e2b315.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.79a837422c.css">
-<script type="module" src="../assets/site.475acd242d.js"></script>
+<link rel="preload" href="../assets/fonts/wenkai.5dfd1c36f7.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.bed1c2f1bd.css">
+<script type="module" src="../assets/site.f3568f4731.js"></script>
 </head>
 <body class="longform data">
 <a class="skip" href="#main">Skip to content</a>
@@ -40,7 +41,7 @@
       <a href="../support/">Support</a>
     </nav>
     <a class="button small cta-header" href="../assets/launch.ics" download="ink-and-tone-launch.ics"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
-<span>Remind me<span class="wide-only"> · 12 Jan</span></span></a>
+<span>Add to Calendar</span></a>
 
     <details class="menu">
       <summary><span class="visually-hidden">Menu</span><span class="menu-icon" aria-hidden="true"><i></i><i></i></span></summary>
@@ -48,25 +49,18 @@
         <a href="../#widgets">Features</a>
         <a href="../#watch">Apple Watch</a>
         <a href="../#pricing">Pricing</a>
-        <a href="../#faq">Questions</a>
         <a href="../support/">Support</a>
       </nav>
     </details>
   </div>
 </header>
 <main id="main">
-<header class="page-head night">
-  <div class="wrap">
-    <h1 class="page-title">Licences</h1>
-    <p class="lead">Ink &amp; Tone stands on the work of open projects and the people who keep them going. Thank you. Their files are here exactly as the app ships them, free to download, each under its own&nbsp;licence.</p>
-  </div>
-</header>
-<div class="page-body">
-  <div class="page-grid wrap">
-    <aside class="toc" aria-label="On this page">
-      <p>On this page</p>
-      <ol><li><a href="#thanks">With thanks</a></li><li><a href="#files">Files</a></li><li><a href="#sources">Sources and changes</a></li><li><a href="#parts">Character parts</a></li><li><a href="#scripts">How the files were built</a></li></ol>
-    </aside>
+<div class="doc">
+  <div class="doc-col">
+    <header class="doc-head">
+      <h1 class="doc-title">Licences</h1>
+      <p class="doc-lead">Ink &amp; Tone is built on the work of open projects. Thank you. Their files are here exactly as the app ships them, each under its own licence.</p>
+    </header>
     <article class="prose">
     <h2 id="thanks">With thanks</h2>
     <ul class="credits" role="list">
@@ -130,13 +124,18 @@
       </li>
     </ul>
     <h2 id="sources">Sources and changes</h2>
-    <p><a href="ThirdPartyNotices.txt">ThirdPartyNotices.txt</a> names every source, says what was changed and when, and holds the full licence texts. The adapted CC-CEDICT definitions are released under CC BY-SA 4.0. Meanings for HSK 1 and 2 were checked by hand, and the scripts that clean the rest are below.</p>
+    <p><a href="ThirdPartyNotices.txt">ThirdPartyNotices.txt</a> names every source, says what was changed and when, and holds the full licence texts. The adapted CC-CEDICT definitions are released under CC BY-SA 4.0. Meanings for HSK 1 and 2 were checked by hand, and scripts cleaned the rest.</p>
+    <details class="scripts">
+      <summary>The scripts that built the files<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 8 4 4 4-4"/></svg>
+</summary>
+      <ul class="script-list"><li><a href="scripts/build_chars.py">build_chars.py</a></li><li><a href="scripts/build_dict.py">build_dict.py</a></li><li><a href="scripts/build_parts.py">build_parts.py</a></li><li><a href="scripts/build_strokes.py">build_strokes.py</a></li><li><a href="scripts/build_widget_words.py">build_widget_words.py</a></li><li><a href="scripts/build_words.py">build_words.py</a></li><li><a href="scripts/clean_meanings.py">clean_meanings.py</a></li><li><a href="scripts/credit_sentences.py">credit_sentences.py</a></li><li><a href="scripts/curate_words.py">curate_words.py</a></li><li><a href="scripts/drop_sentences.py">drop_sentences.py</a></li><li><a href="scripts/hand_meanings.json">hand_meanings.json</a></li><li><a href="scripts/hand_pos.json">hand_pos.json</a></li><li><a href="scripts/rename_font.py">rename_font.py</a></li></ul>
+    </details>
     <h2 id="parts">Character parts (GNU LGPL)</h2>
-    <p><a href="parts.json">parts.json</a> comes from the dictionary of <a href="https://github.com/skishore/makemeahanzi" rel="noopener noreferrer">Make Me a Hanzi</a> by Shaunak Kishore (<a href="https://github.com/skishore/makemeahanzi/blob/master/dictionary.txt" rel="noopener noreferrer">the original dictionary.txt</a>), itself derived from Unihan and CJKlib, and stays under the <a href="LGPL-3.0.txt">GNU LGPL, version 3</a> or any later version (which builds on the <a href="GPL-3.0.txt">GNU GPL, version 3</a>). The file names its source, licence and changes at the top, and <a href="scripts/build_parts.py">build_parts.py</a> shows how it was made.</p>
-    <p>You may change it and use your version in the app: Settings › About and data sources › Character parts file. That screen also shares the exact file the app is using. Nothing in the <a href="../terms/">terms of use</a> limits these rights, including changing the file and reverse engineering the app to debug your changes.</p>
-    <h2 id="scripts">How the files were built</h2>
-    <ul class="script-list"><li><a href="scripts/build_chars.py">build_chars.py</a></li><li><a href="scripts/build_dict.py">build_dict.py</a></li><li><a href="scripts/build_parts.py">build_parts.py</a></li><li><a href="scripts/build_strokes.py">build_strokes.py</a></li><li><a href="scripts/build_widget_words.py">build_widget_words.py</a></li><li><a href="scripts/build_words.py">build_words.py</a></li><li><a href="scripts/clean_meanings.py">clean_meanings.py</a></li><li><a href="scripts/credit_sentences.py">credit_sentences.py</a></li><li><a href="scripts/curate_words.py">curate_words.py</a></li><li><a href="scripts/drop_sentences.py">drop_sentences.py</a></li><li><a href="scripts/hand_meanings.json">hand_meanings.json</a></li><li><a href="scripts/hand_pos.json">hand_pos.json</a></li><li><a href="scripts/rename_font.py">rename_font.py</a></li></ul>
+    <p><a href="parts.json">parts.json</a> comes from dictionary.txt, part of Make&nbsp;Me&nbsp;a&nbsp;Hanzi by Shaunak Kishore, itself derived from Unihan and CJKlib, and stays under the <a href="LGPL-3.0.txt">GNU LGPL, version 3</a> or any later version (which builds on the <a href="GPL-3.0.txt">GNU GPL, version 3</a>). The file names its source, licence and changes at the top, and <a href="scripts/build_parts.py">build_parts.py</a> shows how it was made.</p>
+    <p>You may change it and use your version in the app: Settings › About and data sources › Character parts file. That screen also shares the exact file the app is using. You may also reverse engineer the app as far as you need to debug your changes. Nothing in our <a href="../terms/">terms of use</a> or in Apple’s licence for the app limits these rights.</p>
     <p class="small">The app’s own code is not open source; these licences cover the data and the font only. </p>
+    <h2 id="trademarks">Trademarks</h2>
+    <p>HSK is a trademark of the Center for Language Education and Cooperation. Ink &amp; Tone is not affiliated with or endorsed by it.</p>
     </article>
   </div>
 </div>
@@ -146,11 +145,11 @@
     <div class="footer-top">
       <div class="footer-brand">
         <a class="brand" href="../" aria-label="Ink &amp; Tone, home"><span class="seal" aria-hidden="true" lang="zh-Hans">砚</span><span class="wordmark">Ink &amp; Tone</span></a>
-        <p>Chinese words on your lock screen, home screen and Apple&nbsp;Watch. Out 12 January 2027.</p>
+        <p>Chinese words on your lock screen, home screen and Apple Watch.</p>
         <div class="footer-list">
           <h2 id="f-news">Launch day</h2>
           <p class="signup-note"><a class="calendar-link" href="../assets/launch.ics" download="ink-and-tone-launch.ics"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
-<span>Add to calendar</span></a></p>
+<span>Add to Calendar</span></a></p>
         </div>
       </div>
       <nav class="footer-col" aria-labelledby="f-product">
@@ -165,29 +164,18 @@
         <h2 id="f-support">Support</h2>
         <ul>
           <li><a href="../support/">Help</a></li>
-          <li><a href="../support/#contact">Contact us</a></li>
-          <li><a href="../#faq">Questions</a></li>
         </ul>
       </nav>
       <nav class="footer-col" aria-labelledby="f-company">
         <h2 id="f-company">Company</h2>
         <ul>
           <li><a href="../press/">Press</a></li>
-          <li><a href="../support/?topic=partnerships#contact">Partnerships</a></li>
-        </ul>
-      </nav>
-      <nav class="footer-col" aria-labelledby="f-legal">
-        <h2 id="f-legal">Legal</h2>
-        <ul>
-          <li><a href="../privacy/">Privacy</a></li>
-          <li><a href="../terms/">Terms</a></li>
-          <li><a href="../data/" aria-current="page">Licences</a></li>
         </ul>
       </nav>
     </div>
     <div class="legal">
-      <p class="copyright">© 2026 Ink &amp; Tone. All rights reserved.</p>
-      <p>Apple, the Apple logo, iPhone, Apple Watch and App Store are trademarks of Apple Inc., registered in the U.S. and other countries and regions. HSK is a trademark of the Center for Language Education and Cooperation; Ink &amp; Tone is not affiliated with or endorsed by it.</p>
+      <p class="legal-links">© 2026 Ink &amp; Tone<span aria-hidden="true">·</span><a href="../privacy/">Privacy</a><span aria-hidden="true">·</span><a href="../terms/">Terms</a><span aria-hidden="true">·</span><a href="../data/" aria-current="page">Licences</a></p>
+      <p>Apple, the Apple logo, iPhone and Apple Watch are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc.</p>
     </div>
   </div>
 </footer>

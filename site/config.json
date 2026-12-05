@@ -11,8 +11,8 @@
   "support_email": "",
   "forms_web3_key": "",
   "newsletter_kit_form": "",
-  "price_year": "€14.99",
-  "price_once": "€29.99",
+  "price_year": "€24.99",
+  "price_once": "€49.99",
   "trial": "one week",
   "free_levels": "HSK 1 and 2",
   "reader_free": "200",
@@ -22,5 +22,7 @@
   "launch_short": "Out 12 January",
   "app_id": "",
   "analytics_cf_token": "",
-  "custom_domain": ""
+  "custom_domain": "",
+  "instagram_url": "",
+  "tiktok_url": ""
 }

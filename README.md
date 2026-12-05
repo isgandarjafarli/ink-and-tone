@@ -2,7 +2,7 @@
   <a href="https://isgandarjafarli.github.io/ink-and-tone/">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="assets/img/banner-dark.png">
-      <img src="assets/img/banner-light.png" width="900" alt="Ink & Tone: learn Chinese every time you check the time. An iPhone lock screen showing the word 朋友, péngyou, friend, beside an Apple Watch.">
+      <img src="assets/img/banner-light.png" width="900" alt="Ink & Tone: learn Chinese at a glance. An iPhone lock screen showing the word 朋友, péngyou, friend, beside an Apple Watch.">
     </picture>
   </a>
 </p>
@@ -72,7 +72,7 @@ It is a native app for iPhone and Apple Watch. It works offline, needs no accoun
 | Reviews and handwriting on Apple Watch, and the reviews complication | | ✓ |
 | Camera lookup, long texts in the reader, saving dictionary words | | ✓ |
 
-Pro is €14.99 a year with a free first week, or €29.99 once. The App Store shows the price for your country.
+Pro is €24.99 a year with a free first week, or €49.99 once. The App Store shows the price for your country.
 
 ## Get help
 
@@ -103,6 +103,8 @@ GitHub Pages serves the website straight from the root of `main`, so the built p
 | [`content/`](content/) | The privacy policy and the help page in Markdown. Their history is the public record of every change |
 | [`data/`](data/) | The open data, exactly as the app ships it, and the scripts that built it |
 | `index.html`, `privacy/`, `support/`, `press/`, `assets/`, … | The built website. Don't edit these by hand: change the source and run the build |
+
+Pages runs Jekyll on the branch. The built pages have no front matter, so Jekyll copies them through unchanged, and [`_config.yml`](_config.yml) keeps every source file off the website: this README, the licence, security and changelog files, `site/`, `content/` and `data/README.md`. There is no `.nojekyll` file, on purpose. `python3 site/build.py --check` fails if a top-level file or folder is neither built nor listed in `_config.yml`, if a published name starts with `_` or `.`, or if a built page could be read as a Jekyll template.
 
 To build and preview the site:
 

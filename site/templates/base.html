@@ -1,4 +1,4 @@
-{% from "macros.html" import seal, cta, signup, calendar_link with context %}
+{% from "macros.html" import seal, cta, signup, calendar_link, icon with context %}
 <!doctype html>
 <html lang="en-GB">
 <head>
@@ -14,7 +14,13 @@
 <link rel="canonical" href="{{ base }}{{ path }}">
 {% endif %}
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#0A0A0B">
+{% if path in ("privacy/", "terms/", "press/", "data/") %}
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161617" media="(prefers-color-scheme: dark)">
+{% else %}
+<meta name="theme-color" content="#0A0A0B" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+{% endif %}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ink &amp; Tone">
 <meta property="og:locale" content="en_GB">
@@ -24,7 +30,7 @@
 <meta property="og:image" content="{{ base }}assets/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Ink &amp; Tone: an iPhone lock screen showing the word 朋友, péngyou, friend, beside an Apple Watch">
+<meta property="og:image:alt" content="Ink &amp; Tone: learn Chinese at a glance. An iPhone lock screen showing the word 朋友, péngyou, friend.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{{ root }}assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{{ root }}assets/img/apple-touch-icon.png">
@@ -58,7 +64,6 @@
         <a href="{{ root }}#widgets">Features</a>
         <a href="{{ root }}#watch">Apple Watch</a>
         <a href="{{ root }}#pricing">Pricing</a>
-        <a href="{{ root }}#faq">Questions</a>
         <a href="{{ root }}support/">Support</a>
       </nav>
     </details>
@@ -72,8 +77,8 @@
     <div class="footer-top">
       <div class="footer-brand">
         <a class="brand" href="{{ root or './' }}" aria-label="Ink &amp; Tone, home">{{ seal() }}<span class="wordmark">Ink &amp; Tone</span></a>
-        <p>Chinese words on your lock screen, home screen and Apple&nbsp;Watch. {% if cfg.app_store_url %}On the App Store now.{% else %}Out {{ cfg.launch_text | replace(" ", " ") }}.{% endif %}</p>
-        {% if not cfg.app_store_url %}
+        <p>Chinese words on your lock screen, home screen and Apple Watch.</p>
+        {% if not cfg.app_store_url and path != "" %}
         <div class="footer-list">
           <h2 id="f-news">{{ "Launch news" if list_mode else "Launch day" }}</h2>
           {% if list_mode %}
@@ -83,6 +88,12 @@
           <p class="signup-note">{{ calendar_link(root) }}</p>
           {% endif %}
         </div>
+        {% endif %}
+        {% if cfg.instagram_url or cfg.tiktok_url %}
+        <ul class="social">
+          {% if cfg.instagram_url %}<li><a href="{{ cfg.instagram_url }}" rel="me">{{ icon("instagram") }}<span class="visually-hidden">Ink &amp; Tone on Instagram</span></a></li>{% endif %}
+          {% if cfg.tiktok_url %}<li><a href="{{ cfg.tiktok_url }}" rel="me">{{ icon("tiktok") }}<span class="visually-hidden">Ink &amp; Tone on TikTok</span></a></li>{% endif %}
+        </ul>
         {% endif %}
       </div>
       <nav class="footer-col" aria-labelledby="f-product">
@@ -98,29 +109,28 @@
         <h2 id="f-support">Support</h2>
         <ul>
           <li><a href="{{ root }}support/"{% if path == "support/" %} aria-current="page"{% endif %}>Help</a></li>
+          {% if show_form %}
           <li><a href="{{ root }}support/#contact">Contact us</a></li>
-          <li><a href="{{ root }}#faq">Questions</a></li>
+          {% elif cfg.support_email %}
+          <li><a href="mailto:{{ cfg.support_email }}">Contact us</a></li>
+          {% endif %}
         </ul>
       </nav>
       <nav class="footer-col" aria-labelledby="f-company">
         <h2 id="f-company">Company</h2>
         <ul>
           <li><a href="{{ root }}press/"{% if path == "press/" %} aria-current="page"{% endif %}>Press</a></li>
+          {% if show_form %}
           <li><a href="{{ root }}support/?topic=partnerships#contact">Partnerships</a></li>
-        </ul>
-      </nav>
-      <nav class="footer-col" aria-labelledby="f-legal">
-        <h2 id="f-legal">Legal</h2>
-        <ul>
-          <li><a href="{{ root }}privacy/"{% if path == "privacy/" %} aria-current="page"{% endif %}>Privacy</a></li>
-          <li><a href="{{ root }}terms/"{% if path == "terms/" %} aria-current="page"{% endif %}>Terms</a></li>
-          <li><a href="{{ root }}data/"{% if path == "data/" %} aria-current="page"{% endif %}>Licences</a></li>
+          {% elif cfg.support_email %}
+          <li><a href="mailto:{{ cfg.support_email }}?subject=Partnerships">Partnerships</a></li>
+          {% endif %}
         </ul>
       </nav>
     </div>
     <div class="legal">
-      <p class="copyright">© {{ year }} {{ cfg.company or "Ink & Tone" }}. All rights reserved.</p>
-      <p>Apple, the Apple logo, iPhone, Apple Watch and App Store are trademarks of Apple Inc., registered in the U.S. and other countries and regions. HSK is a trademark of the Center for Language Education and Cooperation; Ink &amp; Tone is not affiliated with or endorsed by it.</p>
+      <p class="legal-links">© {{ year }} {{ cfg.company or "Ink & Tone" }}<span aria-hidden="true">·</span><a href="{{ root }}privacy/"{% if path == "privacy/" %} aria-current="page"{% endif %}>Privacy</a><span aria-hidden="true">·</span><a href="{{ root }}terms/"{% if path == "terms/" %} aria-current="page"{% endif %}>Terms</a><span aria-hidden="true">·</span><a href="{{ root }}data/"{% if path == "data/" %} aria-current="page"{% endif %}>Licences</a></p>
+      <p>Apple, the Apple logo, iPhone and Apple Watch are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc.</p>
     </div>
   </div>
 </footer>

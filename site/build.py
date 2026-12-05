@@ -2,7 +2,8 @@
 """Builds the Ink & Tone website into the root of this repository, where GitHub Pages serves it.
 
     python3 -I site/build.py          # build
-    python3 -I site/build.py --check  # build, then fail if any page links to a file that is missing
+    python3 -I site/build.py --check  # build, then fail on a missing link, the size budget, numbers
+                                      # that don't match the data, or anything GitHub Pages shouldn't publish
 
 Sources:
     site/config.json        facts that change: launch date, prices, App Store link, support email,
@@ -27,8 +28,11 @@ service, and the policy allows that service only while its key is set:
     custom_domain           e.g. "inkandtone.app": writes CNAME and makes https://<domain>/ the
                             canonical address in links, Open Graph, the sitemap and robots.txt
 
-`company` is the legal name of the company behind the app. Once it is set, it replaces `maker`
+`instagram_url` and `tiktok_url` are plain links: each adds its icon to the footer once it is set.
+
+`company` is the legal name of the company behind the app. Once it is set, it replaces "Ink & Tone"
 everywhere the site names who is responsible (the privacy policy, the terms, the copyright line).
+`maker` is never printed on any page.
 Nothing that cannot work is published: without forms_web3_key there is no contact form (and no
 /support/thanks/), without a list service there is no signup (and no /thanks/), and the privacy
 policy describes only what is live. The build says which key to set.
@@ -61,6 +65,14 @@ ASSETS = ROOT / "assets"
 OUTPUTS = ["index.html", "404.html", "privacy/index.html", "terms/index.html", "support/index.html",
            "support/thanks/index.html", "thanks/index.html", "press/index.html", "data/index.html",
            "data/README.md", "robots.txt", "sitemap.xml"]
+
+# What GitHub Pages publishes from the root of the branch: the built site and the open data. Every
+# other top-level name must be one Jekyll skips (it starts with _ or .) or one _config.yml excludes.
+PUBLISHED = ["index.html", "404.html", "privacy", "terms", "support", "thanks", "press", "data", "assets",
+             "robots.txt", "sitemap.xml", "CNAME"]
+# Sources that must never be published, whatever else _config.yml lists.
+UNPUBLISHED = ["README.md", "LICENSE.md", "SECURITY.md", "CHANGELOG.md", "site/", "content/", "tools/",
+               "data/README.md"]
 
 # What the home page may weigh before any product image loads: the stylesheet, the script and
 # the fonts. --check fails above it.
@@ -307,28 +319,6 @@ def structured_data(cfg: dict, counts: dict, images: dict) -> dict:
     return app
 
 
-def press_assets(images: dict) -> list[dict]:
-    """The press kit's downloads: the largest size of each screenshot the site has."""
-    shots = [("hero-lock", "Lock screen with the Word and Sentence widgets"), ("widget-large", "Large home screen widget"),
-             ("widget-home", "Small and medium widgets"), ("today", "Today"), ("session", "A study session"),
-             ("writing", "Writing from memory"), ("char", "A character page"), ("dict", "A dictionary page"),
-             ("reader", "The reader"), ("photo", "Photo and camera lookup"), ("watch-face", "Apple Watch face"),
-             ("watch-review", "A review on Apple Watch"), ("watch-write", "Writing on Apple Watch")]
-    out = []
-    for key, label in shots:
-        e = images.get(key)
-        if not e:
-            continue
-        for scheme in ("light", "dark"):
-            if scheme in e:
-                w, w0, ratio = e[scheme]["w"][-1], e[scheme]["w"][0], e[scheme]["ratio"]
-                f = f"{key}-{scheme}-{w}.webp"
-                out.append({"key": key, "label": label, "scheme": scheme, "file": f, "w": w, "h": round(w * ratio),
-                            "thumb": f"{key}-{scheme}-{w0}.webp", "tw": w0, "th": round(w0 * ratio),
-                            "size": size_text((SITE / "img" / f).stat().st_size)})
-    return out
-
-
 # ------------------------------------------------------------------ assets
 
 def build_fonts(text: str) -> dict:
@@ -377,12 +367,18 @@ def build_js() -> str:
     return name
 
 
-def build_images() -> dict:
+def publish_images(texts: list[str]) -> int:
+    """Copies to assets/img only the images something links to: the pages (their Open Graph and
+    structured data included) and the README, which shows a few of them. Returns their weight."""
     (ASSETS / "img").mkdir(parents=True, exist_ok=True)
-    for f in (SITE / "img").iterdir():
-        if f.suffix in (".avif", ".webp", ".png", ".svg"):
-            shutil.copy2(f, ASSETS / "img" / f.name)
-    return json.loads((SITE / "img" / "manifest.json").read_text())
+    used = set(re.findall(r"assets/img/([\w.-]+)", "".join(texts)))
+    size = 0
+    for name in sorted(used):
+        src = SITE / "img" / name
+        if src.is_file():
+            shutil.copy2(src, ASSETS / "img" / name)
+            size += src.stat().st_size
+    return size
 
 
 # ------------------------------------------------------------------ content
@@ -465,7 +461,8 @@ def external(html_text: str) -> str:
 
 def main(check: bool = False) -> None:
     cfg = json.loads((SITE / "config.json").read_text(encoding="utf8"))
-    for key in ("company", "forms_web3_key", "newsletter_kit_form", "analytics_cf_token", "custom_domain"):
+    for key in ("company", "forms_web3_key", "newsletter_kit_form", "analytics_cf_token", "custom_domain",
+                "instagram_url", "tiktok_url"):
         cfg.setdefault(key, "")
         cfg[key] = cfg[key].strip()
     base = base_url(cfg)
@@ -483,7 +480,7 @@ def main(check: bool = False) -> None:
         if old.is_file():
             old.unlink()
     (ASSETS / "fonts").mkdir(parents=True, exist_ok=True)
-    images = build_images()
+    images = json.loads((SITE / "img" / "manifest.json").read_text())
     js = build_js()
 
     data_files = []
@@ -495,13 +492,21 @@ def main(check: bool = False) -> None:
     write_data_readme(data_files, scripts, cfg)
 
     counts = facts(cfg)
-    # Who is responsible: the company once there is one, else the person, who the law then names.
-    owner = cfg["company"] or cfg["maker"]
+    # Who is responsible: the company once there is one, else the app's own name. `maker` is never printed.
+    owner = cfg["company"] or cfg["name"]
     # How people join the launch list: Kit, else Web3Forms, else (empty) a calendar reminder.
     list_mode = "kit" if cfg["newsletter_kit_form"] else ("web3" if cfg["forms_web3_key"] else "")
+    # How to reach us, as the legal pages say it: the form, the email, both, or (neither set) nothing,
+    # in which case those sentences and the footer's contact links are left out.
+    routes = []
+    if cfg["forms_web3_key"]:
+        routes.append("through the [contact form](../support/?topic=other#contact)")
+    if cfg["support_email"]:
+        routes.append(f"at [{cfg['support_email']}](mailto:{cfg['support_email']})")
     common = {"cfg": cfg, "csp": csp(cfg), "base": base, "images": images, "year": cfg["year"], "facts": counts,
               "badge": (SITE / "img" / "app-store-badge.svg").exists(), "owner": owner, "list_mode": list_mode,
-              "show_form": bool(cfg["forms_web3_key"])}
+              "show_form": bool(cfg["forms_web3_key"]), "has_contact": bool(routes),
+              "contact_md": markupsafe.Markup(" or ".join(routes))}
 
     def content(name: str, faq: bool = False) -> tuple[dict, str, list]:
         meta, text = front_matter(ROOT / "content" / f"{name}.md")
@@ -521,8 +526,7 @@ def main(check: bool = False) -> None:
                                            "body": terms_body, "toc": terms_toc, "kind": "terms"}),
         "support/index.html": ("page.html", {"root": "../", "path": "support/", "meta": support_meta,
                                              "body": support_body, "toc": support_toc, "kind": "support"}),
-        "press/index.html": ("press.html", {"root": "../", "path": "press/", "press": press_assets(images),
-                                              "kit": press_kit()}),
+        "press/index.html": ("press.html", {"root": "../", "path": "press/", "kit": press_kit()}),
         "data/index.html": ("data.html", {"root": "../", "path": "data/", "files": data_files, "scripts": scripts}),
         # GitHub Pages serves 404.html for any missing path, so its links start from the site's root.
         "404.html": ("404.html", {"root": re.sub(r"^https?://[^/]+", "", base), "path": "404.html"}),
@@ -540,11 +544,14 @@ def main(check: bool = False) -> None:
     fonts = build_fonts(text)
     css = build_css(fonts)
     preload = {"sans": fonts["onest.woff2"], "wenkai": fonts["wenkai.woff2"]}
+    rendered = []
     for out, (t, ctx) in pages.items():
         page = env.get_template(t).render(**common, **ctx, css=css, js=js, fonts=preload)
         dest = ROOT / out
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(page, encoding="utf8")
+        rendered.append(page)
+    publish_images(rendered + [(ROOT / "README.md").read_text(encoding="utf8")])
     # A page this build owns but doesn't publish this time (a thanks page without its form) goes.
     for out in OUTPUTS:
         if out.endswith(".html") and out not in pages and (ROOT / out).exists():
@@ -602,6 +609,10 @@ def main(check: bool = False) -> None:
         if drift:
             sys.exit("numbers that don't match the data:\n" + "\n".join(drift))
         print("README.md and CHANGELOG.md match the data")
+        exposed = check_pages()
+        if exposed:
+            sys.exit("GitHub Pages would publish the wrong files:\n" + "\n".join(exposed))
+        print("GitHub Pages publishes the built site and the open data only")
 
 
 def warn_services(cfg: dict) -> None:
@@ -613,7 +624,8 @@ def warn_services(cfg: dict) -> None:
         notes.append("newsletter_kit_form is empty: there is no launch-list signup, only the calendar button. "
                      "Set it to your Kit form id.")
     if not cfg["forms_web3_key"] and not cfg["support_email"]:
-        notes.append("support_email is empty too, so the site has no way to contact you at all. "
+        notes.append("support_email is empty too, so the site has no way to contact you at all: the footer's "
+                     "Contact us and Partnerships links and the legal pages' contact lines are left out. "
                      "Set forms_web3_key or support_email before launch.")
     if notes:
         bar = "!" * 78
@@ -667,6 +679,52 @@ def check_budget(css: str, js: str, fonts: dict) -> str:
     if kb > BUDGET_KB:
         return f"the stylesheet, script and fonts weigh {kb:.0f} KB, over the {BUDGET_KB} KB budget"
     return ""
+
+
+def check_pages() -> list[str]:
+    """GitHub Pages runs Jekyll on the branch. This makes sure Jekyll publishes the built site and the
+    open data, unchanged, and none of the sources: no .nojekyll (which would publish everything),
+    _config.yml excluding every source, nothing published whose name Jekyll skips, no Markdown, and
+    nothing Jekyll would read as a template."""
+    import fnmatch
+    problems = []
+    if (ROOT / ".nojekyll").exists():
+        problems.append(".nojekyll exists, so GitHub Pages would publish the whole repository, sources too")
+    conf = ROOT / "_config.yml"
+    if not conf.exists():
+        return problems + ["_config.yml is missing, so GitHub Pages would publish the sources"]
+    excluded = re.findall(r"(?m)^\s+-\s+['\"]?([^'\"\s#]+)['\"]?\s*$",
+                          conf.read_text(encoding="utf8").split("exclude:", 1)[-1].split("\n\n")[0])
+    problems += [f"_config.yml doesn't exclude {x}" for x in UNPUBLISHED if x not in excluded]
+
+    def hidden(rel: str) -> str:
+        # Jekyll's own test: a pattern excludes every path that matches it or starts with it.
+        return next((x for x in excluded if fnmatch.fnmatch(rel, x) or rel.startswith(x)
+                     or (x.endswith("/") and rel == x[:-1])), "")
+    for entry in sorted(ROOT.iterdir()):
+        if entry.name.startswith((".", "_")) or entry.name in PUBLISHED or hidden(entry.name):
+            continue
+        problems.append(f"{entry.name} is neither built nor excluded in _config.yml, so GitHub Pages would publish it")
+    for top in PUBLISHED:
+        start = ROOT / top
+        for f in ([start] if start.is_file() else sorted(start.rglob("*")) if start.is_dir() else []):
+            rel = f.relative_to(ROOT).as_posix()
+            if not f.is_file() or f.name == ".DS_Store":
+                continue
+            if hidden(rel):
+                if rel not in UNPUBLISHED:
+                    problems.append(f"{rel} is part of the site, but _config.yml excludes it ({hidden(rel)})")
+                continue
+            if any(part.startswith(("_", ".")) for part in f.relative_to(ROOT).parts):
+                problems.append(f"{rel}: Jekyll never publishes a name that starts with _ or .")
+            if f.suffix.lower() in (".md", ".markdown"):
+                problems.append(f"{rel}: Jekyll would turn this Markdown into a page; exclude it in _config.yml")
+            with f.open("rb") as fh:
+                if fh.read(3) == b"---":
+                    problems.append(f"{rel} starts with ---, so Jekyll would run it as a template")
+            if f.suffix == ".html" and re.search(r"\{\{|\{%", f.read_text(encoding="utf8")):
+                problems.append(f"{rel} contains {{{{ or {{%, which Jekyll would read as Liquid")
+    return problems
 
 
 def check_links() -> list[str]:

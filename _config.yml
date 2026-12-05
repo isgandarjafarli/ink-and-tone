@@ -1,0 +1,23 @@
+# GitHub Pages runs Jekyll on this branch. The built pages have no front matter, so Jekyll copies
+# them through unchanged. Everything listed here is source, not website, and is never published.
+# `python3 site/build.py --check` fails if a top-level file or folder is neither built nor listed.
+# Folders end in a slash: Jekyll matches the start of a name, so "site" would also hide sitemap.xml.
+exclude:
+  - README.md
+  - LICENSE.md
+  - SECURITY.md
+  - CHANGELOG.md
+  - site/
+  - content/
+  - tools/
+  - data/README.md
+  - Gemfile
+  - Gemfile.lock
+  - node_modules/
+  - vendor/
+
+# No Markdown is published, and nothing is rewritten on the way through.
+readme_index:
+  enabled: false
+relative_links:
+  enabled: false
