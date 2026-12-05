@@ -4,9 +4,7 @@
 {% block og_title %}Learn Chinese every time you check the time{% endblock %}
 {% block description %}Learn HSK Chinese words from your lock screen, home screen and Apple Watch. Tone colours, stroke-order handwriting and an offline dictionary. No account, no tracking. Free to start.{% endblock %}
 {% block head %}
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"MobileApplication","name":"Ink & Tone","operatingSystem":"iOS 17.0 or later; watchOS 10.0 or later","applicationCategory":"EducationalApplication","inLanguage":"en","url":"{{ cfg.site_url }}","image":"{{ cfg.site_url }}og.png","author":{"@type":"Person","name":"{{ cfg.maker }}"},"offers":[{"@type":"Offer","price":"0","priceCurrency":"EUR","name":"Free"},{"@type":"Offer","price":"{{ cfg.price_year | replace('€', '') }}","priceCurrency":"EUR","name":"Pro, yearly"},{"@type":"Offer","price":"{{ cfg.price_once | replace('€', '') }}","priceCurrency":"EUR","name":"Pro, once"}]{% if cfg.app_store_url %},"downloadUrl":"{{ cfg.app_store_url }}"{% endif %}}
-</script>
+<script type="application/ld+json">{{ ld | tojson }}</script>
 <script type="application/json" id="hero-words">{{ words | tojson }}</script>
 <script type="application/json" id="quiz-words">{{ quiz | tojson }}</script>
 {% endblock %}
@@ -22,7 +20,7 @@
       {% if cfg.app_store_url %}
       <a class="button" href="{{ cfg.app_store_url }}">View on the App Store</a>
       {% else %}
-      <a class="button" href="launch.ics" download>{{ icon("calendar") }}<span>Add {{ cfg.launch_text | replace(" 2027", "") }} to my calendar</span></a>
+      <a class="button" href="assets/launch.ics" download="ink-and-tone-launch.ics">{{ icon("calendar") }}<span>Add {{ cfg.launch_text | replace(" 2027", "") }} to my calendar</span></a>
       {% endif %}
       <a class="textlink" href="#pricing">What’s free</a>
     </div>
@@ -306,7 +304,7 @@
       {% if cfg.app_store_url %}
       <a class="button" href="{{ cfg.app_store_url }}">View on the App Store</a>
       {% else %}
-      <a class="button" href="launch.ics" download>{{ icon("calendar") }}<span>Remind me on the day</span></a>
+      <a class="button" href="assets/launch.ics" download="ink-and-tone-launch.ics">{{ icon("calendar") }}<span>Remind me on the day</span></a>
       {% endif %}
     </div>
   </div>

@@ -8,7 +8,11 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>{% block title %}{% endblock %}</title>
 <meta name="description" content="{% block description %}{% endblock %}">
-<link rel="canonical" href="{{ cfg.site_url }}{{ path if path != '404.html' else '' }}">
+{% if path == "404.html" %}
+<meta name="robots" content="noindex">
+{% else %}
+<link rel="canonical" href="{{ cfg.site_url }}{{ path }}">
+{% endif %}
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F6F2EA" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)">
@@ -18,20 +22,21 @@
 <meta property="og:title" content="{% block og_title %}{{ self.title() }}{% endblock %}">
 <meta property="og:description" content="{{ self.description() }}">
 <meta property="og:url" content="{{ cfg.site_url }}{{ path if path != '404.html' else '' }}">
-<meta property="og:image" content="{{ cfg.site_url }}og.png">
+<meta property="og:image" content="{{ cfg.site_url }}assets/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The Ink &amp; Tone seal beside an iPhone lock screen showing the word 朋友, péngyou, friend">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="{{ root }}favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="{{ root }}apple-touch-icon.png">
+<link rel="icon" href="{{ root }}assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ root }}assets/img/apple-touch-icon.png">
 {% if fonts is defined %}
 <link rel="preload" href="{{ root }}assets/fonts/{{ fonts.inter }}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{ root }}assets/fonts/{{ fonts.serif }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ root }}assets/fonts/{{ fonts.wenkai }}" as="font" type="font/woff2" crossorigin>
 {% endif %}
 <link rel="stylesheet" href="{{ root }}assets/{{ css }}">
 <script type="module" src="{{ root }}assets/{{ js }}"></script>
-{% if cfg.app_id is defined and cfg.app_id %}<meta name="apple-itunes-app" content="app-id={{ cfg.app_id }}">{% endif %}
+{% if cfg.app_id %}<meta name="apple-itunes-app" content="app-id={{ cfg.app_id }}">{% endif %}
 {% block head %}{% endblock %}
 </head>
 <body class="{% block body_class %}{% endblock %}">
@@ -48,7 +53,7 @@
     {% if cfg.app_store_url %}
     <a class="button small" href="{{ cfg.app_store_url }}">Get the app</a>
     {% else %}
-    <a class="button small" href="{{ root }}launch.ics" download>{{ icon("calendar") }}<span>{{ cfg.launch_short }}</span></a>
+    <a class="button small" href="{{ root }}assets/launch.ics" download="ink-and-tone-launch.ics">{{ icon("calendar") }}<span>{{ cfg.launch_short }}</span></a>
     {% endif %}
     <details class="menu">
       <summary aria-label="Menu">Menu</summary>

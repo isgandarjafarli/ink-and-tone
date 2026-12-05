@@ -19,6 +19,7 @@ OUTPUTS) and never touches data/, content/ or site/.
 """
 import datetime
 import hashlib
+import subprocess
 import html
 import io
 import json
@@ -31,6 +32,7 @@ import unicodedata
 
 import jinja2
 import markdown
+import markupsafe
 from fontTools import subset
 from fontTools.ttLib import TTFont
 
@@ -39,8 +41,7 @@ ROOT = SITE.parent
 DATA = ROOT / "data"
 ASSETS = ROOT / "assets"
 OUTPUTS = ["index.html", "404.html", "privacy/index.html", "support/index.html", "press/index.html",
-           "data/index.html", "data/README.md", "robots.txt", "sitemap.xml", "launch.ics", "favicon.svg",
-           "apple-touch-icon.png", "og.png"]
+           "data/index.html", "data/README.md", "robots.txt", "sitemap.xml"]
 
 CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; "
        "manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests")
@@ -110,6 +111,31 @@ def retone(syllable: str, tone: int) -> str:
     return plain[:i] + TONE_MARKS[v][tone - 1] + plain[i + 1:]
 
 
+HAN_RUN = re.compile(r"[\u2e80-\u2fdf\u3005-\u3007\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]+")
+
+
+def zh(text: str) -> markupsafe.Markup:
+    """Escapes English text and marks every run of Chinese characters in it as Chinese, so screen
+    readers switch voice and browsers pick Chinese glyphs."""
+    return markupsafe.Markup(HAN_RUN.sub(lambda m: f'<span lang="zh-Hans">{m.group(0)}</span>', html.escape(text)))
+
+
+def source_date(*paths: str) -> str:
+    """The date of the last commit that touched these paths, so a rebuild with no changes writes
+    the same sitemap and calendar file. Uncommitted changes count as today."""
+    try:
+        rel = [str(pathlib.Path(p)) for p in paths]
+        dirty = subprocess.run(["git", "status", "--porcelain", "--", *rel], cwd=ROOT, capture_output=True,
+                               text=True, check=True).stdout.strip()
+        if dirty:
+            return datetime.date.today().isoformat()
+        out = subprocess.run(["git", "log", "-1", "--format=%cs", "--", *rel], cwd=ROOT, capture_output=True,
+                             text=True, check=True).stdout.strip()
+        return out or datetime.date.today().isoformat()
+    except (OSError, subprocess.CalledProcessError):
+        return datetime.date.today().isoformat()
+
+
 def size_text(n: int) -> str:
     if n >= 1_000_000:
         return f"{n / 1_000_000:.1f} MB"
@@ -119,11 +145,17 @@ def size_text(n: int) -> str:
 # ------------------------------------------------------------------ data
 
 def widget_words() -> dict:
+    """The compact list the widgets read: id, word, pinyin, meaning, levels, topic, rank, sentence,
+    its pinyin and its translation."""
     out = {}
     for line in (DATA / "widget_words.tsv").read_text(encoding="utf8").splitlines():
         f = line.split("\t")
         if len(f) >= 10 and f[1] not in out:
-            out[f[1]] = {"s": f[1], "p": f[2], "m": f[3], "zh": f[7], "py": f[8], "en": f[9]}
+            levels = dict(x.split(":") for x in f[4].split(",") if ":" in x)
+            mark = html.escape(f[7]).replace(html.escape(f[1]), f"<b>{html.escape(f[1])}</b>", 1)
+            out[f[1]] = {"s": f[1], "p": f[2], "m": re.sub(r"\s*\(.*?\)", "", f[3].split(";")[0]),
+                         "zh": f[7], "zh_html": mark, "py": f[8], "en": f[9],
+                         "level": levels.get("h26") or levels.get("h30") or levels.get("h20", "")}
     return out
 
 
@@ -188,6 +220,51 @@ def quiz_words(words: dict) -> list[dict]:
                 seen.add(pat)
                 options.append(" ".join(retone(x, t) for x, t in zip(syl, pat)))
         out.append({"s": s, "m": re.sub(r"\s*\(.*?\)", "", w["m"].split(";")[0]), "answer": w["p"], "options": sorted(options, key=lambda o: digest((o + s).encode()))})
+    return out
+
+
+def structured_data(cfg: dict, counts: dict) -> dict:
+    """schema.org data for search engines, inlined as JSON-LD on the home page."""
+    url = cfg["site_url"]
+    euros = lambda s: s.replace("€", "").strip()
+    app = {
+        "@context": "https://schema.org", "@type": "MobileApplication", "name": cfg["name"],
+        "description": (f"Learn the words of the HSK exam lists from your iPhone lock screen, home screen and "
+                        f"Apple Watch: {counts['words']} words, tone colours, stroke-order handwriting for "
+                        f"{counts['characters']} characters and an offline dictionary. No account, no tracking."),
+        "operatingSystem": "iOS 17.0 or later; watchOS 10.0 or later",
+        "applicationCategory": "EducationalApplication", "inLanguage": "en", "isAccessibleForFree": True,
+        "url": url, "image": url + "assets/img/og.png",
+        "screenshot": [f"{url}assets/img/{k}-light-{w}.webp" for k, w in
+                       (("hero-lock", 640), ("session", 640), ("char", 600), ("dict", 600))],
+        "author": {"@type": "Person", "name": cfg["maker"]},
+        "offers": [{"@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "EUR"},
+                   {"@type": "Offer", "name": "Pro, yearly", "price": euros(cfg["price_year"]), "priceCurrency": "EUR"},
+                   {"@type": "Offer", "name": "Pro, once", "price": euros(cfg["price_once"]), "priceCurrency": "EUR"}],
+    }
+    if cfg["app_store_url"]:
+        app["downloadUrl"] = cfg["app_store_url"]
+    return app
+
+
+def press_assets(images: dict) -> list[dict]:
+    """The press kit's downloads: the largest size of each screenshot the site has."""
+    shots = [("hero-lock", "Lock screen with the Word and Sentence widgets"), ("widget-large", "Large home screen widget"),
+             ("widget-home", "Small and medium widgets"), ("session", "A study session"), ("char", "A character page"),
+             ("dict", "The dictionary"), ("reader", "The reader"), ("watch-face", "Apple Watch face"),
+             ("watch-review", "A review on Apple Watch"), ("watch-write", "Writing on Apple Watch")]
+    out = []
+    for key, label in shots:
+        e = images.get(key)
+        if not e:
+            continue
+        for scheme in ("light", "dark"):
+            if scheme in e:
+                w, w0, ratio = e[scheme]["w"][-1], e[scheme]["w"][0], e[scheme]["ratio"]
+                f = f"{key}-{scheme}-{w}.webp"
+                out.append({"key": key, "label": label, "scheme": scheme, "file": f, "w": w, "h": round(w * ratio),
+                            "thumb": f"{key}-{scheme}-{w0}.webp", "tw": w0, "th": round(w0 * ratio),
+                            "size": size_text((SITE / "img" / f).stat().st_size)})
     return out
 
 
@@ -296,6 +373,7 @@ def main(check: bool = False) -> None:
     env.policies["json.dumps_kwargs"] = {"ensure_ascii": False, "sort_keys": True}
     env.filters["syllables"] = syllables
     env.filters["tone"] = tone_of
+    env.filters["zh"] = zh
 
     for old in ASSETS.glob("**/*"):
         if old.is_file():
@@ -317,16 +395,17 @@ def main(check: bool = False) -> None:
     privacy_body, privacy_toc = render_markdown(privacy_md)
     support_body, support_toc = render_markdown(support_md, faq=True)
 
-    common = {"cfg": cfg, "csp": CSP, "images": images, "year": cfg["year"], "facts": facts(cfg),
-              "today": datetime.date.today().isoformat()}
+    counts = facts(cfg)
+    common = {"cfg": cfg, "csp": CSP, "images": images, "year": cfg["year"], "facts": counts}
     pages = {
         "index.html": ("home.html", {"root": "", "path": "", "words": [words[w] for w in HERO_WORDS],
-                                     "quiz": quiz_words(words), "chars": demo_characters()}),
+                                     "quiz": quiz_words(words), "chars": demo_characters(),
+                                     "ld": structured_data(cfg, counts)}),
         "privacy/index.html": ("page.html", {"root": "../", "path": "privacy/", "meta": privacy_meta,
                                              "body": external(privacy_body), "toc": privacy_toc, "kind": "privacy"}),
         "support/index.html": ("page.html", {"root": "../", "path": "support/", "meta": support_meta,
                                              "body": external(support_body), "toc": support_toc, "kind": "support"}),
-        "press/index.html": ("press.html", {"root": "../", "path": "press/"}),
+        "press/index.html": ("press.html", {"root": "../", "path": "press/", "press": press_assets(images)}),
         "data/index.html": ("data.html", {"root": "../", "path": "data/", "files": data_files, "scripts": scripts}),
         "404.html": ("404.html", {"root": "/ink-and-tone/" if "github.io/ink-and-tone" in cfg["site_url"] else "/",
                                   "path": "404.html"}),
@@ -344,28 +423,28 @@ def main(check: bool = False) -> None:
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(page, encoding="utf8")
 
-    # Small files.
+    # Small files. Their dates come from git, so rebuilding without changes changes nothing.
     url = cfg["site_url"]
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {url}sitemap.xml\n")
-    today = datetime.date.today().isoformat()
-    locs = ["", "support/", "privacy/", "data/", "press/"]
+    sources = {"": ["site", "data"], "support/": ["content/support.md", "site/templates"],
+               "privacy/": ["content/privacy.md", "site/templates"], "data/": ["data", "site/templates/data.html"],
+               "press/": ["site/templates/press.html", "site/img", "site/config.json"]}
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + "".join(f"  <url><loc>{url}{p}</loc><lastmod>{today}</lastmod></url>\n" for p in locs) + "</urlset>\n")
+        + "".join(f"  <url><loc>{url}{p}</loc><lastmod>{source_date(*src)}</lastmod></url>\n"
+                  for p, src in sources.items()) + "</urlset>\n")
     d = cfg["launch_iso"].replace("-", "")
     nxt = (datetime.date.fromisoformat(cfg["launch_iso"]) + datetime.timedelta(days=1)).isoformat().replace("-", "")
-    (ROOT / "launch.ics").write_text(
+    stamp = source_date("site/config.json").replace("-", "")
+    (ASSETS / "launch.ics").write_text(
         "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Ink & Tone//Launch//EN\r\nCALSCALE:GREGORIAN\r\n"
         "BEGIN:VEVENT\r\n"
-        f"UID:launch-{d}@inkandtone\r\nDTSTAMP:{today.replace('-', '')}T000000Z\r\n"
+        f"UID:launch-{d}@inkandtone\r\nDTSTAMP:{stamp}T000000Z\r\n"
         f"DTSTART;VALUE=DATE:{d}\r\nDTEND;VALUE=DATE:{nxt}\r\n"
         "SUMMARY:Ink & Tone is out on the App Store\r\n"
         f"DESCRIPTION:Learn Chinese on your lock screen and Apple Watch. {url}\r\n"
         f"URL:{url}\r\nTRANSP:TRANSPARENT\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n")
-    shutil.copy2(SITE / "favicon.svg", ROOT / "favicon.svg")
-    shutil.copy2(SITE / "img" / "apple-touch-icon.png", ROOT / "apple-touch-icon.png")
-    if (SITE / "img" / "og.png").exists():
-        shutil.copy2(SITE / "img" / "og.png", ROOT / "og.png")
+    shutil.copy2(SITE / "favicon.svg", ASSETS / "favicon.svg")
 
     total = sum(f.stat().st_size for f in ASSETS.glob("**/*") if f.is_file())
     print(f"built {len(pages)} pages; assets {total / 1024:.0f} KB")
@@ -374,6 +453,10 @@ def main(check: bool = False) -> None:
         if missing:
             sys.exit("missing:\n" + "\n".join(missing))
         print("every local link resolves")
+        drift = check_numbers(counts)
+        if drift:
+            sys.exit("numbers that don't match the data:\n" + "\n".join(drift))
+        print("README.md and CHANGELOG.md match the data")
 
 
 def write_data_readme(files: list, scripts: list, cfg: dict) -> None:
@@ -395,6 +478,19 @@ Found a wrong meaning, pinyin, tone or stroke? [Report it]({cfg['repo_url']}/iss
 
 This file is made by `site/build.py`.
 """, encoding="utf8")
+
+
+def check_numbers(counts: dict) -> list[str]:
+    """Every large number in the README and the changelog must be one the build counts from the data
+    (or one of the few round numbers the copy uses), so the hand-written pages can't drift."""
+    cfg = json.loads((SITE / "config.json").read_text(encoding="utf8"))
+    allowed = set(counts.values()) | {"100,000", cfg["reader_pro"]}
+    drift = []
+    for name in ("README.md", "CHANGELOG.md"):
+        for n in re.findall(r"\b\d{1,3}(?:,\d{3})+\b", (ROOT / name).read_text(encoding="utf8")):
+            if n not in allowed:
+                drift.append(f"{name}: {n} (the data says {', '.join(sorted(counts.values()))})")
+    return drift
 
 
 def check_links() -> list[str]:
