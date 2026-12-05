@@ -25,6 +25,8 @@
 
 It is a native app for iPhone and Apple Watch. It works offline, needs no account, shows no ads and collects no data.
 
+> **What is in this repository:** the app's website and the open data the app ships with. The app's own source code is private, so there is nothing here to build into the app. [How the repository is laid out](#about-this-repository).
+
 | **11,470** | **15,175** | **3,034** | **106,478** |
 | :---: | :---: | :---: | :---: |
 | HSK words from three official lists | real example sentences | characters with stroke order | words in the offline dictionary |
