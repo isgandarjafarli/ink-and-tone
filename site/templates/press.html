@@ -1,39 +1,140 @@
 {% extends "base.html" %}
-{% from "macros.html" import shot %}
+{% from "macros.html" import shot, icon %}
 {% block title %}Press kit · Ink & Tone{% endblock %}
-{% block description %}Facts, screenshots and the icon for writing about Ink & Tone, an iPhone and Apple Watch app for learning Chinese words.{% endblock %}
+{% block description %}Descriptions, facts, the icon, brand colours and screenshots for writing about Ink & Tone, an iPhone and Apple Watch app for learning Chinese words.{% endblock %}
 {% block body_class %}longform press{% endblock %}
 {% block main %}
 <div class="page">
-  <div class="narrow prose">
-    <h1 class="page-title">Press kit</h1>
-    <p class="page-lead">Everything you need to write about Ink &amp; Tone. Use the screenshots and the icon freely in articles and reviews.</p>
-    <h2 id="facts">Fact sheet</h2>
-    <div class="table-scroll" role="region" tabindex="0" aria-label="Fact sheet">
-    <table>
-      <tbody>
-        <tr><th scope="row">Name</th><td>Ink &amp; Tone</td></tr>
-        <tr><th scope="row">What it is</th><td>An app for learning Chinese words from the lock screen, home screen and Apple Watch, with tone colours, stroke-order handwriting and spaced repetition{% if cfg.show_v11 %}, plus an offline dictionary, a reader and camera lookup{% endif %}.</td></tr>
-        <tr><th scope="row">Platforms</th><td>iPhone (iOS 17 or later) and Apple Watch (watchOS 10 or later)</td></tr>
-        <tr><th scope="row">Release</th><td>{{ cfg.launch_text }}</td></tr>
-        <tr><th scope="row">Price</th><td>Free to download, with {{ cfg.free_levels }} free. Pro: {{ cfg.price_year }} a year with a free week, or {{ cfg.price_once }} once.</td></tr>
-        <tr><th scope="row">Word lists</th><td>HSK 2026, HSK 3.0 (2021) and HSK 2.0: {{ facts.words }} words in all</td></tr>
-        <tr><th scope="row">Privacy</th><td>No account, no ads, no analytics, no tracking. Works offline.</td></tr>
-        <tr><th scope="row">Maker</th><td>{{ cfg.maker }}, an independent developer</td></tr>
-        <tr><th scope="row">Contact</th><td>{% if cfg.support_email %}<a href="mailto:{{ cfg.support_email }}">{{ cfg.support_email }}</a>{% else %}<a href="{{ cfg.repo_url }}/issues/new/choose">GitHub</a>{% endif %}</td></tr>
-      </tbody>
-    </table>
-    </div>
-    <h2 id="icon">Icon</h2>
-    <p><a href="../assets/img/apple-touch-icon.png" download="ink-and-tone-icon.png">App icon, 180 × 180 PNG</a>{% if cfg.press_zip is defined and cfg.press_zip %} · <a href="{{ cfg.press_zip }}">Full-size screenshots and icon (zip)</a>{% endif %}</p>
-    <h2 id="screens">Screenshots</h2>
-    <div class="press-shots">
-      {{ shot(images, root, "hero-lock", "The lock screen with the Word and Sentence widgets.", "(max-width: 700px) 44vw, 220px", "device phone") }}
-      {{ shot(images, root, "session", "A study session meeting a new word.", "(max-width: 700px) 44vw, 220px", "device phone") }}
-      {{ shot(images, root, "char", "A character page with stroke order.", "(max-width: 700px) 44vw, 220px", "device phone") }}
-      {% if cfg.show_v11 %}{{ shot(images, root, "dict", "The dictionary.", "(max-width: 700px) 44vw, 220px", "device phone") }}{% endif %}
-    </div>
-    <p class="small">Images show the app in Apple’s official device frames. Apple, iPhone and Apple Watch are trademarks of Apple Inc.</p>
+  <div class="wrap">
+    <header class="press-hero">
+      <img class="icon-big" src="../assets/img/apple-touch-icon.png" width="180" height="180" alt="The Ink &amp; Tone app icon: the character 砚 in white on a red seal">
+      <div>
+        <h1 class="page-title">Press kit</h1>
+        <p class="page-lead">Everything you need to write about Ink &amp; Tone: descriptions to quote, the facts, the icon and screenshots. Use the icon and screenshots freely in articles and reviews about the&nbsp;app.</p>
+      </div>
+    </header>
+
+    <section class="press-section" aria-labelledby="describe">
+      <div class="press-label">
+        <h2 id="describe">Describe it</h2>
+        <p>Copy any of these as they are, or edit them.</p>
+      </div>
+      <div class="press-body">
+        <div class="blurb">
+          <h3>In one line</h3>
+          <p>Ink &amp; Tone teaches Chinese words on your iPhone lock screen, home screen and Apple Watch.</p>
+          <button class="copy" type="button" hidden>{{ icon("copy") }}<span>Copy</span></button>
+        </div>
+        <div class="blurb">
+          <h3>Short</h3>
+          <p>Ink &amp; Tone teaches the words of the HSK exam lists a few at a time. The word you are learning sits on your lock screen, home screen and watch face, so you see it dozens of times a day. Five-minute sessions with tone colours and stroke-order handwriting turn those glances into words you know.</p>
+          <button class="copy" type="button" hidden>{{ icon("copy") }}<span>Copy</span></button>
+        </div>
+        <div class="blurb">
+          <h3>Long</h3>
+          <p>Ink &amp; Tone is an iPhone and Apple Watch app for learning Chinese words from the HSK exam lists: {{ facts.words }} words across HSK 2026, HSK 3.0 and HSK 2.0, with {{ facts.sentences }} real example sentences. Widgets put today’s word on the lock screen and home screen, and a complication puts it on the watch face. Five-minute sessions mix meaning, listening, tones and handwriting, and a spaced-repetition scheduler brings each word back just before it would be forgotten.</p>
+          <p>Every tone has its own colour. {{ facts.characters }} characters can be watched stroke by stroke, traced and written from memory.{% if cfg.show_v11 %} An offline dictionary of {{ facts.dictionary }} words, a reader that puts pinyin over any text, and camera lookup complete it.{% endif %} It needs no account, shows no ads and collects no data. {{ cfg.free_levels }} are free; Pro is {{ cfg.price_year }} a year with a free {{ cfg.trial | replace("one ", "") }}, or {{ cfg.price_once }} once.</p>
+          <button class="copy" type="button" hidden>{{ icon("copy") }}<span>Copy</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="press-section" aria-labelledby="facts">
+      <div class="press-label">
+        <h2 id="facts">Fact sheet</h2>
+      </div>
+      <div class="press-body">
+        <dl class="facts-list">
+          <dt>Name</dt><dd>Ink &amp; Tone</dd>
+          <dt>What it is</dt><dd>An app for learning Chinese words from the lock screen, home screen and Apple Watch, with tone colours, stroke-order handwriting and spaced repetition{% if cfg.show_v11 %}, plus an offline dictionary, a reader and camera lookup{% endif %}</dd>
+          <dt>Platforms</dt><dd>iPhone with iOS 17 or later; Apple Watch with watchOS 10 or later</dd>
+          <dt>Release</dt><dd>{{ cfg.launch_text }}{% if cfg.app_store_url %} · <a href="{{ cfg.app_store_url }}">App Store</a>{% endif %}</dd>
+          <dt>Price</dt><dd>Free to download, with {{ cfg.free_levels }} free. Pro: {{ cfg.price_year }} a year with a free {{ cfg.trial | replace("one ", "") }}, or {{ cfg.price_once }} once. Local prices elsewhere.</dd>
+          <dt>Word lists</dt><dd>HSK 2026, HSK 3.0 (2021) and HSK 2.0: {{ facts.words }} words, HSK 1 to 7–9</dd>
+          <dt>Content</dt><dd>{{ facts.sentences }} example sentences · {{ facts.characters }} characters with stroke order · {{ facts.dictionary }} dictionary entries</dd>
+          <dt>Privacy</dt><dd>No account, no ads, no analytics, no tracking. Works offline.</dd>
+          <dt>Open data</dt><dd>Every word list, sentence, stroke and font file the app ships, with its licence: <a href="../data/">open data</a></dd>
+          <dt>Maker</dt><dd>{{ cfg.maker }}, an independent developer</dd>
+          <dt>Contact</dt><dd>{% if cfg.support_email %}<a href="mailto:{{ cfg.support_email }}">{{ cfg.support_email }}</a>{% else %}<a href="{{ cfg.repo_url }}/issues/new/choose">GitHub</a>{% endif %}</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section class="press-section" aria-labelledby="brand">
+      <div class="press-label">
+        <h2 id="brand">Name and brand</h2>
+        <p>Paper, ink and one red seal.</p>
+      </div>
+      <div class="press-body">
+        <ul class="dont">
+          <li>Write the name <b>Ink &amp; Tone</b>, with an ampersand.</li>
+          <li>The seal is the character <span lang="zh-Hans">砚</span>, <span lang="zh-Latn-pinyin">yàn</span>, an inkstone, in white on seal red.</li>
+          <li>Write <b>iPhone</b> and <b>Apple Watch</b> as Apple does.</li>
+        </ul>
+        <h3 class="visually-hidden">Colours</h3>
+        <ul class="swatches" aria-label="Colours">
+          <li class="swatch"><i class="sw-paper"></i><b>Paper</b><code>#F6F2EA</code></li>
+          <li class="swatch"><i class="sw-ink"></i><b>Ink</b><code>#1C1B19</code></li>
+          <li class="swatch"><i class="sw-seal"></i><b>Seal</b><code>#C23A2B</code></li>
+          <li class="swatch"><i class="sw-t1"></i><b>First tone</b><code>#2B62BF</code></li>
+          <li class="swatch"><i class="sw-t2"></i><b>Second tone</b><code>#1D7550</code></li>
+          <li class="swatch"><i class="sw-t3"></i><b>Third tone</b><code>#8A5B06</code></li>
+          <li class="swatch"><i class="sw-t4"></i><b>Fourth tone</b><code>#7F45C4</code></li>
+        </ul>
+        <h3 class="visually-hidden">Typefaces</h3>
+        <div class="type-specimens" aria-label="Typefaces">
+          <p class="specimen"><span class="sample serif">Ink &amp; Tone</span><small>Source Serif 4 · headlines</small></p>
+          <p class="specimen"><span class="sample sans">Learn a word a day</span><small>Inter · text</small></p>
+          <p class="specimen"><span class="sample kai" lang="zh-Hans">朋友 学习 砚</span><small>LXGW WenKai · Chinese</small></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="press-section" aria-labelledby="assets">
+      <div class="press-label">
+        <h2 id="assets">Icon and images</h2>
+        <p>Right-click or long-press to save, or use the download links.</p>
+      </div>
+      <div class="press-body">
+        <ul class="downloads">
+          <li class="download">
+            <div class="thumb"><img src="../assets/img/apple-touch-icon.png" width="180" height="180" alt="" loading="lazy"></div>
+            <a href="../assets/img/apple-touch-icon.png" download="ink-and-tone-icon.png">{{ icon("download") }}App icon</a><span>PNG · 180 × 180</span>
+          </li>
+          <li class="download">
+            <div class="thumb"><img src="../assets/favicon.svg" width="120" height="120" alt="" loading="lazy"></div>
+            <a href="../assets/favicon.svg" download="ink-and-tone-seal.svg">{{ icon("download") }}Seal</a><span>SVG · any size</span>
+          </li>
+          <li class="download">
+            <div class="thumb wide"><img src="../assets/img/og.png" width="1200" height="630" alt="" loading="lazy"></div>
+            <a href="../assets/img/og.png" download="ink-and-tone-card.png">{{ icon("download") }}Sharing card</a><span>PNG · 1200 × 630</span>
+          </li>
+          <li class="download">
+            <div class="thumb"><span class="banner-pair" aria-hidden="true"><i class="bp-light"></i><i class="bp-dark"></i></span></div>
+            <a href="../assets/img/banner-light.png" download="ink-and-tone-banner-light.png">{{ icon("download") }}Banner, light</a>
+            <a href="../assets/img/banner-dark.png" download="ink-and-tone-banner-dark.png">{{ icon("download") }}Banner, dark</a><span>PNG · 1800 × 840</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="press-section" aria-labelledby="screens">
+      <div class="press-label">
+        <h2 id="screens">Screenshots</h2>
+        <p>In Apple’s official device frames, light and dark.</p>
+      </div>
+      <div class="press-body">
+        <ul class="downloads">
+          {% for a in press %}
+          <li class="download">
+            <div class="thumb"><img src="../assets/img/{{ a.thumb }}" width="{{ a.tw }}" height="{{ a.th }}" alt="{{ a.label }}, {{ a.scheme }} mode" loading="lazy"></div>
+            <a href="../assets/img/{{ a.file }}" download>{{ icon("download") }}{{ a.label }}{{ ", dark" if a.scheme == "dark" }}</a><span>WebP · {{ a.w }} × {{ a.h }} · {{ a.size }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+        <p class="small">{% if cfg.press_zip is defined and cfg.press_zip %}<a href="{{ cfg.press_zip }}">Full-resolution screenshots and icon (zip)</a>. {% endif %}Apple, iPhone and Apple Watch are trademarks of Apple Inc. Device frames from Apple Design Resources.</p>
+      </div>
+    </section>
   </div>
 </div>
 {% endblock %}
