@@ -28,19 +28,23 @@ WATCH = ("Bezel-Apple-Watch-Series-11-2025/PNG/Sport Band/Apple Watch S11 - 46mm
          (72, 192), (416, 496))
 
 # name: (kind, screen, widths, crop as fractions of the screenshot's height)
+# Every product image on the site is one entry here; the templates ask for it by name.
 IMAGES = {
-    "hero-lock":     ("phone", "widgets-lock", (360, 640), None),
-    "hero-watch":    ("watch", "watch-home", (180, 320), None),
+    "hero-lock":     ("phone", "widgets-lock", (440, 820), None),
+    "hero-watch":    ("watch", "watch-home", (200, 380), None),
     "lock-top":      ("crop", "widgets-lock", (480, 840), (0.068, 0.33)),
     "widget-large":  ("crop", "widgets-large", (420, 760), (0.075, 0.55)),
-    "widget-home":   ("crop", "widgets-home", (420, 760), (0.075, 0.52)),
-    "session":       ("phone", "session-learn", (360, 640), None),
+    "widget-home":   ("crop", "widgets-home", (420, 840), (0.075, 0.52)),
+    "today":         ("phone", "today", (360, 720), None),
+    "session":       ("phone", "session-learn", (360, 720), None),
+    "writing":       ("phone", "session-writing-mid", (320, 680), None),
     "char":          ("phone", "char", (320, 600), None),
-    "dict":          ("phone", "dict", (320, 600), None),
-    "reader":        ("phone", "reader", (320, 600), None),
-    "watch-face":    ("watch", "watch-face", (200, 360), None),
-    "watch-review":  ("watch", "watch-review", (200, 360), None),
-    "watch-write":   ("watch", "watch-write", (200, 360), None),
+    "dict":          ("phone", "dict", (320, 680), None),
+    "reader":        ("phone", "reader", (320, 680), None),
+    "photo":         ("phone", "reader-photo", (320, 680), None),
+    "watch-face":    ("watch", "watch-face", (280, 520), None),
+    "watch-review":  ("watch", "watch-review", (280, 520), None),
+    "watch-write":   ("watch", "watch-write", (280, 520), None),
     "og-lock":       ("phone", "widgets-lock", (520,), None),
 }
 

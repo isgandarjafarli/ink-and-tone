@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Makes the website's Latin web fonts: Inter (text) and Source Serif 4 (display), as small WOFF2 files.
+"""Makes the website's Latin web font, Onest, as one small variable WOFF2 file.
 
-Both are SIL Open Font License fonts and both cover every pinyin vowel (ā á ǎ à, ǖ ǘ ǚ ǜ), which
-rules out most display serifs. Each is instanced to the axis range the site uses and subset to
-Latin, punctuation and pinyin. Run it only when the fonts change; its output is committed.
+Onest is an SIL Open Font License font (https://github.com/simpals/onest) and, unlike most modern
+sans serifs, it has every precomposed pinyin vowel (ā á ǎ à, ǐ ǒ ǔ, ǖ ǘ ǚ ǜ), so pinyin never falls
+back to another font in Safari. It is instanced to the weights the site uses (400 to 700) and
+subset to Latin, punctuation and pinyin. Run it only when the font changes; its output is committed.
 
-    python3 -I site/tools/fonts.py "Inter[opsz,wght].ttf" "SourceSerif4[opsz,wght].ttf" "SourceSerif4-Italic[opsz,wght].ttf"
+    python3 -I site/tools/fonts.py "Onest[wght].ttf"
 
 The Chinese brush font is made on every build by site/build.py, from data/SealKai-Subset.ttf, with
 only the characters the pages use.
@@ -48,10 +49,7 @@ def make(src: str, axes: dict, name: str, features: list[str], unicodes=UNICODES
 
 
 if __name__ == "__main__":
-    inter, serif, italic = sys.argv[1:4]
+    onest = sys.argv[1]
     OUT.mkdir(exist_ok=True)
-    base = ["kern", "liga", "calt", "ccmp", "locl", "mark", "mkmk", "tnum", "lnum", "case"]
-    make(inter, {"opsz": 14, "wght": (400, 700)}, "inter.woff2", base + ["cv11", "ss03"])
-    make(serif, {"opsz": 60, "wght": (500, 600)}, "source-serif.woff2", base + ["onum", "pnum"])
-    # The italic sets only the ampersand in the wordmark.
-    make(italic, {"opsz": 60, "wght": 400}, "source-serif-italic.woff2", base, [ord("&")])
+    make(onest, {"wght": (400, 700)}, "onest.woff2",
+         ["kern", "liga", "calt", "ccmp", "locl", "mark", "mkmk", "tnum", "pnum", "case"])

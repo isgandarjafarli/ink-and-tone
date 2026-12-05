@@ -5,17 +5,26 @@
     python3 -I site/build.py --check  # build, then fail if any page links to a file that is missing
 
 Sources:
-    site/config.json        facts that change: launch date, prices, App Store link, support email
+    site/config.json        facts that change: launch date, prices, App Store link, support email,
+                            and three optional services (see below)
     site/templates/         the pages (Jinja2)
     site/css, site/js       the stylesheet and the one small script
-    site/fonts              Inter and Source Serif 4, made by site/tools/fonts.py
+    site/fonts              Onest, made by site/tools/fonts.py
     site/img                screenshots in Apple's device frames, made by site/tools/frame.py
-    content/*.md            the privacy policy and the support page
+    content/*.md            the privacy policy, the terms of use and the support page; each is also
+                            a Jinja2 template, so it can say what the config turns on
     data/                   the app's open data; the brush font and the stroke-order demo come from here
 
 Everything the pages need is served from this site: no fonts, scripts or images from anywhere
-else, which the Content Security Policy enforces. The build writes only the files it owns (see
-OUTPUTS) and never touches data/, content/ or site/.
+else, which the Content Security Policy enforces. Three config keys may each add one outside
+service, and the policy allows that service only while its key is set:
+
+    newsletter_buttondown   a Buttondown username: the launch-news form posts there
+    analytics_cf_token      a Cloudflare Web Analytics token: cookieless visit counts
+    custom_domain           e.g. "inkandtone.app": writes CNAME and makes https://<domain>/ the
+                            canonical address in links, Open Graph, the sitemap and robots.txt
+
+The build writes only the files it owns (see OUTPUTS) and never touches data/, content/ or site/.
 """
 import datetime
 import hashlib
@@ -40,11 +49,35 @@ SITE = pathlib.Path(__file__).resolve().parent
 ROOT = SITE.parent
 DATA = ROOT / "data"
 ASSETS = ROOT / "assets"
-OUTPUTS = ["index.html", "404.html", "privacy/index.html", "support/index.html", "press/index.html",
-           "data/index.html", "data/README.md", "robots.txt", "sitemap.xml"]
+OUTPUTS = ["index.html", "404.html", "privacy/index.html", "terms/index.html", "support/index.html",
+           "press/index.html", "data/index.html", "data/README.md", "robots.txt", "sitemap.xml"]
 
-CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; "
-       "manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests")
+# What the home page may weigh before any product image loads: the stylesheet, the script and
+# the fonts. --check fails above it.
+BUDGET_KB = 160
+
+
+def csp(cfg: dict) -> str:
+    """The Content Security Policy. Nothing loads from anywhere else unless the config turns on
+    one of the optional services, and then only that service's own address."""
+    script, connect, form = ["'self'"], [], ["'none'"]
+    if cfg.get("analytics_cf_token"):
+        script.append("https://static.cloudflareinsights.com")
+        connect.append("https://cloudflareinsights.com")
+    if cfg.get("newsletter_buttondown"):
+        form = ["https://buttondown.com"]
+    return ("default-src 'none'; script-src " + " ".join(script) + "; style-src 'self'; img-src 'self'; "
+            "font-src 'self'; manifest-src 'self'; " + (f"connect-src {' '.join(connect)}; " if connect else "")
+            + "base-uri 'none'; form-action " + " ".join(form) + "; upgrade-insecure-requests")
+
+
+def base_url(cfg: dict) -> str:
+    """The site's canonical address: the custom domain once there is one, else site_url."""
+    domain = cfg.get("custom_domain", "").strip().strip("/")
+    if domain:
+        domain = re.sub(r"^https?://", "", domain)
+        return f"https://{domain}/"
+    return cfg["site_url"]
 
 # The characters in the stroke-order demo: (character, meaning). Radicals and origins come from
 # data/parts.json, readings from data/chars.json and strokes from data/strokes.pack.
@@ -75,6 +108,10 @@ DATA_FILES = [
 
 
 # ------------------------------------------------------------------ helpers
+
+CHEVRON = ('<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" '
+           'stroke-linecap="round" stroke-linejoin="round"><path d="m6 8 4 4 4-4"/></svg>')
+
 
 def digest(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()[:10]
@@ -223,9 +260,9 @@ def quiz_words(words: dict) -> list[dict]:
     return out
 
 
-def structured_data(cfg: dict, counts: dict) -> dict:
+def structured_data(cfg: dict, counts: dict, images: dict) -> dict:
     """schema.org data for search engines, inlined as JSON-LD on the home page."""
-    url = cfg["site_url"]
+    url = base_url(cfg)
     euros = lambda s: s.replace("€", "").strip()
     app = {
         "@context": "https://schema.org", "@type": "MobileApplication", "name": cfg["name"],
@@ -235,8 +272,8 @@ def structured_data(cfg: dict, counts: dict) -> dict:
         "operatingSystem": "iOS 17.0 or later; watchOS 10.0 or later",
         "applicationCategory": "EducationalApplication", "inLanguage": "en", "isAccessibleForFree": True,
         "url": url, "image": url + "assets/img/og.png",
-        "screenshot": [f"{url}assets/img/{k}-light-{w}.webp" for k, w in
-                       (("hero-lock", 640), ("session", 640), ("char", 600), ("dict", 600))],
+        "screenshot": [f"{url}assets/img/{k}-light-{images[k]['light']['w'][-1]}.webp"
+                       for k in ("hero-lock", "session", "char", "dict") if k in images],
         "author": {"@type": "Person", "name": cfg["maker"]},
         "offers": [{"@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "EUR"},
                    {"@type": "Offer", "name": "Pro, yearly", "price": euros(cfg["price_year"]), "priceCurrency": "EUR"},
@@ -250,8 +287,9 @@ def structured_data(cfg: dict, counts: dict) -> dict:
 def press_assets(images: dict) -> list[dict]:
     """The press kit's downloads: the largest size of each screenshot the site has."""
     shots = [("hero-lock", "Lock screen with the Word and Sentence widgets"), ("widget-large", "Large home screen widget"),
-             ("widget-home", "Small and medium widgets"), ("session", "A study session"), ("char", "A character page"),
-             ("dict", "The dictionary"), ("reader", "The reader"), ("watch-face", "Apple Watch face"),
+             ("widget-home", "Small and medium widgets"), ("today", "Today"), ("session", "A study session"),
+             ("writing", "Writing from memory"), ("char", "A character page"), ("dict", "The dictionary"),
+             ("reader", "The reader"), ("photo", "Photo and camera lookup"), ("watch-face", "Apple Watch face"),
              ("watch-review", "A review on Apple Watch"), ("watch-write", "Writing on Apple Watch")]
     out = []
     for key, label in shots:
@@ -353,7 +391,8 @@ def render_markdown(text: str, faq: bool = False) -> tuple[str, list]:
             out = parts[0]
             for i in range(1, len(parts), 2):
                 q = re.sub(r"</?h3[^>]*>", "", parts[i])
-                out += f'<details><summary><h3>{q}</h3></summary><div class="answer">{parts[i + 1].strip()}</div></details>'
+                out += (f'<details><summary><h3>{q}</h3>{CHEVRON}</summary>'
+                        f'<div class="answer">{parts[i + 1].strip()}</div></details>')
             return out
         body = re.sub(r"(?s)(<h3 .*?)(?=<h2 |\Z)", fold, body)
     return body, toc
@@ -368,6 +407,9 @@ def external(html_text: str) -> str:
 
 def main(check: bool = False) -> None:
     cfg = json.loads((SITE / "config.json").read_text(encoding="utf8"))
+    for key in ("newsletter_buttondown", "analytics_cf_token", "custom_domain"):
+        cfg.setdefault(key, "")
+    base = base_url(cfg)
     words = widget_words()
     env = jinja2.Environment(loader=jinja2.FileSystemLoader(SITE / "templates"), autoescape=True,
                              trim_blocks=True, lstrip_blocks=True, undefined=jinja2.StrictUndefined)
@@ -391,25 +433,32 @@ def main(check: bool = False) -> None:
     scripts = sorted(p.name for p in (DATA / "scripts").glob("*") if p.is_file())
     write_data_readme(data_files, scripts, cfg)
 
-    privacy_meta, privacy_md = front_matter(ROOT / "content" / "privacy.md")
-    support_meta, support_md = front_matter(ROOT / "content" / "support.md")
-    privacy_body, privacy_toc = render_markdown(privacy_md)
-    support_body, support_toc = render_markdown(support_md, faq=True)
-
     counts = facts(cfg)
-    common = {"cfg": cfg, "csp": CSP, "images": images, "year": cfg["year"], "facts": counts}
+    common = {"cfg": cfg, "csp": csp(cfg), "base": base, "images": images, "year": cfg["year"], "facts": counts,
+              "badge": (SITE / "img" / "app-store-badge.svg").exists()}
+
+    def content(name: str, faq: bool = False) -> tuple[dict, str, list]:
+        meta, text = front_matter(ROOT / "content" / f"{name}.md")
+        body, toc = render_markdown(env.from_string(text).render(**common), faq=faq)
+        return meta, external(body), toc
+
+    privacy_meta, privacy_body, privacy_toc = content("privacy")
+    terms_meta, terms_body, terms_toc = content("terms")
+    support_meta, support_body, support_toc = content("support", faq=True)
     pages = {
         "index.html": ("home.html", {"root": "", "path": "", "words": [words[w] for w in HERO_WORDS],
                                      "quiz": quiz_words(words), "chars": demo_characters(),
-                                     "ld": structured_data(cfg, counts)}),
+                                     "ld": structured_data(cfg, counts, images)}),
         "privacy/index.html": ("page.html", {"root": "../", "path": "privacy/", "meta": privacy_meta,
-                                             "body": external(privacy_body), "toc": privacy_toc, "kind": "privacy"}),
+                                             "body": privacy_body, "toc": privacy_toc, "kind": "privacy"}),
+        "terms/index.html": ("page.html", {"root": "../", "path": "terms/", "meta": terms_meta,
+                                           "body": terms_body, "toc": terms_toc, "kind": "terms"}),
         "support/index.html": ("page.html", {"root": "../", "path": "support/", "meta": support_meta,
-                                             "body": external(support_body), "toc": support_toc, "kind": "support"}),
+                                             "body": support_body, "toc": support_toc, "kind": "support"}),
         "press/index.html": ("press.html", {"root": "../", "path": "press/", "press": press_assets(images)}),
         "data/index.html": ("data.html", {"root": "../", "path": "data/", "files": data_files, "scripts": scripts}),
-        "404.html": ("404.html", {"root": "/ink-and-tone/" if "github.io/ink-and-tone" in cfg["site_url"] else "/",
-                                  "path": "404.html"}),
+        # GitHub Pages serves 404.html for any missing path, so its links start from the site's root.
+        "404.html": ("404.html", {"root": re.sub(r"^https?://[^/]+", "", base), "path": "404.html"}),
     }
 
     # First pass with placeholder asset names, to learn which characters the pages use.
@@ -417,7 +466,7 @@ def main(check: bool = False) -> None:
     text = "".join(first.values()) + (SITE / "js" / "site.js").read_text(encoding="utf8")
     fonts = build_fonts(text)
     css = build_css(fonts)
-    preload = {"inter": fonts["inter.woff2"], "serif": fonts["source-serif.woff2"], "wenkai": fonts["wenkai.woff2"]}
+    preload = {"sans": fonts["onest.woff2"], "wenkai": fonts["wenkai.woff2"]}
     for out, (t, ctx) in pages.items():
         page = env.get_template(t).render(**common, **ctx, css=css, js=js, fonts=preload)
         dest = ROOT / out
@@ -425,10 +474,11 @@ def main(check: bool = False) -> None:
         dest.write_text(page, encoding="utf8")
 
     # Small files. Their dates come from git, so rebuilding without changes changes nothing.
-    url = cfg["site_url"]
+    url = base
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {url}sitemap.xml\n")
     sources = {"": ["site", "data"], "support/": ["content/support.md", "site/templates"],
-               "privacy/": ["content/privacy.md", "site/templates"], "data/": ["data", "site/templates/data.html"],
+               "privacy/": ["content/privacy.md", "site/templates"], "terms/": ["content/terms.md", "site/templates"],
+               "data/": ["data", "site/templates/data.html"],
                "press/": ["site/templates/press.html", "site/img", "site/config.json"]}
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -447,9 +497,20 @@ def main(check: bool = False) -> None:
         f"URL:{url}\r\nTRANSP:TRANSPARENT\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n")
     shutil.copy2(SITE / "favicon.svg", ASSETS / "favicon.svg")
 
+    # GitHub Pages reads the custom domain from a CNAME file at the root of the branch.
+    cname = ROOT / "CNAME"
+    if base != cfg["site_url"]:
+        cname.write_text(base.removeprefix("https://").rstrip("/") + "\n")
+    elif cname.exists():
+        print(f"note: CNAME says {cname.read_text().strip()}, but custom_domain is empty; delete CNAME to stop using it")
+
     total = sum(f.stat().st_size for f in ASSETS.glob("**/*") if f.is_file())
     print(f"built {len(pages)} pages; assets {total / 1024:.0f} KB")
     if check:
+        over = check_budget(css, js, fonts)
+        if over:
+            sys.exit(over)
+        print(f"stylesheet, script and fonts are within {BUDGET_KB} KB")
         missing = check_links()
         if missing:
             sys.exit("missing:\n" + "\n".join(missing))
@@ -467,7 +528,7 @@ def write_data_readme(files: list, scripts: list, cfg: dict) -> None:
     script_links = ", ".join(f"[`{s}`](scripts/{s})" for s in scripts)
     (DATA / "README.md").write_text(f"""# Open data
 
-The words, definitions, sentences, stroke data and font in Ink & Tone come from open projects. These are the files exactly as the app ships them, free to download, each under its own licence. The same list is on the [open data page]({cfg['site_url']}data/).
+The words, definitions, sentences, stroke data and font in Ink & Tone come from open projects. These are the files exactly as the app ships them, free to download, each under its own licence. The same list is on the [open data page]({base_url(cfg)}data/).
 
 | File | What it holds | Licence | Size |
 | --- | --- | --- | --- |
@@ -492,6 +553,14 @@ def check_numbers(counts: dict) -> list[str]:
             if n not in allowed:
                 drift.append(f"{name}: {n} (the data says {', '.join(sorted(counts.values()))})")
     return drift
+
+
+def check_budget(css: str, js: str, fonts: dict) -> str:
+    files = [ASSETS / css, ASSETS / js] + [ASSETS / "fonts" / f for f in fonts.values()]
+    kb = sum(f.stat().st_size for f in files) / 1024
+    if kb > BUDGET_KB:
+        return f"the stylesheet, script and fonts weigh {kb:.0f} KB, over the {BUDGET_KB} KB budget"
+    return ""
 
 
 def check_links() -> list[str]:

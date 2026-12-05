@@ -1,18 +1,18 @@
 {% extends "base.html" %}
-{% from "macros.html" import shot, icon %}
+{% from "macros.html" import shot, icon with context %}
 {% block title %}Press kit · Ink & Tone{% endblock %}
 {% block description %}Descriptions, facts, the icon, brand colours and screenshots for writing about Ink & Tone, an iPhone and Apple Watch app for learning Chinese words.{% endblock %}
 {% block body_class %}longform press{% endblock %}
 {% block main %}
-<div class="page">
+<header class="page-head night press-head">
   <div class="wrap">
-    <header class="press-hero">
-      <img class="icon-big" src="../assets/img/apple-touch-icon.png" width="180" height="180" alt="The Ink &amp; Tone app icon: the character 砚 in white on a red seal">
-      <div>
-        <h1 class="page-title">Press kit</h1>
-        <p class="page-lead">Everything you need to write about Ink &amp; Tone: descriptions to quote, the facts, the icon and screenshots. Use the icon and screenshots freely in articles and reviews about the&nbsp;app.</p>
-      </div>
-    </header>
+    <img class="icon-big" src="../assets/img/apple-touch-icon.png" width="120" height="120" alt="The Ink &amp; Tone app icon: the character 砚 in white on a red seal">
+    <h1 class="page-title">Press kit</h1>
+    <p class="lead">Descriptions to quote, the facts, the icon and screenshots. Use them freely in articles and reviews about the&nbsp;app.</p>
+  </div>
+</header>
+<div class="page-body">
+  <div class="wrap">
 
     <section class="press-section" aria-labelledby="describe">
       <div class="press-label">
@@ -50,7 +50,7 @@
           <dt>Platforms</dt><dd>iPhone with iOS 17 or later; Apple Watch with watchOS 10 or later</dd>
           <dt>Release</dt><dd>{{ cfg.launch_text }}{% if cfg.app_store_url %} · <a href="{{ cfg.app_store_url }}">App Store</a>{% endif %}</dd>
           <dt>Price</dt><dd>Free to download, with {{ cfg.free_levels }} free. Pro: {{ cfg.price_year }} a year with a free {{ cfg.trial | replace("one ", "") }}, or {{ cfg.price_once }} once. Local prices elsewhere.</dd>
-          <dt>Word lists</dt><dd>HSK 2026, HSK 3.0 (2021) and HSK 2.0: {{ facts.words }} words, HSK 1 to 7–9</dd>
+          <dt>Word lists</dt><dd>HSK 2026, HSK 3.0 (2021) and HSK 2.0: {{ facts.words }} words, HSK 1 to 9</dd>
           <dt>Content</dt><dd>{{ facts.sentences }} example sentences · {{ facts.characters }} characters with stroke order · {{ facts.dictionary }} dictionary entries</dd>
           <dt>Privacy</dt><dd>No account, no ads, no analytics, no tracking. Works offline.</dd>
           <dt>Open data</dt><dd>Every word list, sentence, stroke and font file the app ships, with its licence: <a href="../data/">open data</a></dd>
@@ -63,7 +63,7 @@
     <section class="press-section" aria-labelledby="brand">
       <div class="press-label">
         <h2 id="brand">Name and brand</h2>
-        <p>Paper, ink and one red seal.</p>
+        <p>Black and white, the four tone colours, and one red seal.</p>
       </div>
       <div class="press-body">
         <ul class="dont">
@@ -73,18 +73,17 @@
         </ul>
         <h3 class="visually-hidden">Colours</h3>
         <ul class="swatches" aria-label="Colours">
-          <li class="swatch"><i class="sw-paper"></i><b>Paper</b><code>#F6F2EA</code></li>
-          <li class="swatch"><i class="sw-ink"></i><b>Ink</b><code>#1C1B19</code></li>
+          <li class="swatch"><i class="sw-ink"></i><b>Ink</b><code>#0A0A0B</code></li>
+          <li class="swatch"><i class="sw-white"></i><b>White</b><code>#FFFFFF</code></li>
           <li class="swatch"><i class="sw-seal"></i><b>Seal</b><code>#C23A2B</code></li>
-          <li class="swatch"><i class="sw-t1"></i><b>First tone</b><code>#2B62BF</code></li>
-          <li class="swatch"><i class="sw-t2"></i><b>Second tone</b><code>#1D7550</code></li>
-          <li class="swatch"><i class="sw-t3"></i><b>Third tone</b><code>#8A5B06</code></li>
-          <li class="swatch"><i class="sw-t4"></i><b>Fourth tone</b><code>#7F45C4</code></li>
+          <li class="swatch"><i class="sw-t1"></i><b>First tone</b><code>#2F6FD0</code></li>
+          <li class="swatch"><i class="sw-t2"></i><b>Second tone</b><code>#2A9163</code></li>
+          <li class="swatch"><i class="sw-t3"></i><b>Third tone</b><code>#B57A0C</code></li>
+          <li class="swatch"><i class="sw-t4"></i><b>Fourth tone</b><code>#8A4FD0</code></li>
         </ul>
         <h3 class="visually-hidden">Typefaces</h3>
         <div class="type-specimens" aria-label="Typefaces">
-          <p class="specimen"><span class="sample serif">Ink &amp; Tone</span><small>Source Serif 4 · headlines</small></p>
-          <p class="specimen"><span class="sample sans">Learn a word a day</span><small>Inter · text</small></p>
+          <p class="specimen"><span class="sample sans">Ink &amp; Tone</span><small>Onest · headlines and text</small></p>
           <p class="specimen"><span class="sample kai" lang="zh-Hans">朋友 学习 砚</span><small>LXGW WenKai · Chinese</small></p>
         </div>
       </div>
@@ -132,7 +131,7 @@
           </li>
           {% endfor %}
         </ul>
-        <p class="small">{% if cfg.press_zip is defined and cfg.press_zip %}<a href="{{ cfg.press_zip }}">Full-resolution screenshots and icon (zip)</a>. {% endif %}Apple, iPhone and Apple Watch are trademarks of Apple Inc. Device frames from Apple Design Resources.</p>
+        <p class="small">{% if cfg.press_zip is defined and cfg.press_zip %}<a href="{{ cfg.press_zip }}">Full-resolution screenshots and icon (zip)</a>. {% endif %}Device frames from Apple Design Resources.</p>
       </div>
     </section>
   </div>

@@ -17,5 +17,8 @@
   "dictionary_words": "106,478",
   "show_v11": true,
   "launch_short": "Out 12 January",
-  "app_id": ""
+  "app_id": "",
+  "newsletter_buttondown": "",
+  "analytics_cf_token": "",
+  "custom_domain": ""
 }

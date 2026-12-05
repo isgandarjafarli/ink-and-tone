@@ -9,8 +9,7 @@
 <meta name="description" content="The word lists, dictionary, sentences, stroke data and font in Ink & Tone, exactly as the app ships them, with their licences.">
 <link rel="canonical" href="https://isgandarjafarli.github.io/ink-and-tone/data/">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#F6F2EA" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0A0A0B">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ink &amp; Tone">
 <meta property="og:locale" content="en_GB">
@@ -20,21 +19,20 @@
 <meta property="og:image" content="https://isgandarjafarli.github.io/ink-and-tone/assets/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Ink &amp; Tone seal beside an iPhone lock screen showing the word 朋友, péngyou, friend">
+<meta property="og:image:alt" content="Ink &amp; Tone: an iPhone lock screen showing the word 朋友, péngyou, friend, beside an Apple Watch">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
-<link rel="preload" href="../assets/fonts/source-serif.7e10db5967.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/fonts/inter.0b7a691464.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/fonts/wenkai.982f55f8e2.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.d59ec45c03.css">
+<link rel="preload" href="../assets/fonts/onest.592baf2574.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/wenkai.57e6b8e7fb.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.95f983971f.css">
 <script type="module" src="../assets/site.35fc48092f.js"></script>
 </head>
 <body class="longform data">
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="../"><span class="seal" aria-hidden="true" lang="zh-Hans">砚</span><span class="wordmark">Ink <em>&amp;</em> Tone</span></a>
+<header class="site-header night">
+  <div class="wrap header-row">
+    <a class="brand" href="../" aria-label="Ink &amp; Tone, home"><span class="seal" aria-hidden="true" lang="zh-Hans">砚</span><span class="wordmark">Ink &amp; Tone</span></a>
     <nav class="nav" aria-label="Main">
       <a href="../#widgets">Features</a>
       <a href="../#watch">Apple Watch</a>
@@ -42,7 +40,7 @@
       <a href="../support/">Support</a>
     </nav>
     <a class="button small cta-header" href="../assets/launch.ics" download="ink-and-tone-launch.ics"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
-<span><span class="wide-only">Remind me · </span>12 Jan</span></a>
+<span>Remind me<span class="wide-only"> · 12 Jan</span></span></a>
 
     <details class="menu">
       <summary><span class="visually-hidden">Menu</span><span class="menu-icon" aria-hidden="true"><i></i><i></i></span></summary>
@@ -58,10 +56,14 @@
   </div>
 </header>
 <main id="main">
-<div class="page">
-  <div class="narrow prose">
+<header class="page-head night">
+  <div class="wrap">
     <h1 class="page-title">Open data</h1>
-    <p class="page-lead">The words, definitions, sentences, stroke data and font in Ink &amp; Tone come from open projects. Here they are exactly as the app ships them, free to download, with their licences.</p>
+    <p class="lead">The words, definitions, sentences, stroke data and font in Ink &amp; Tone come from open projects. Here they are exactly as the app ships them, free to download, with their&nbsp;licences.</p>
+  </div>
+</header>
+<div class="page-body">
+  <div class="narrow prose">
     <h2 id="files">Files</h2>
     <ul class="files" role="list">
       <li class="file">
@@ -117,7 +119,7 @@
     <p><a href="ThirdPartyNotices.txt">ThirdPartyNotices.txt</a> names every source, says what was changed and when, and holds the full licence texts. The adapted CC-CEDICT definitions are released under CC BY-SA 4.0. Meanings for HSK 1 and 2 were checked by hand, and the scripts that clean the rest are below.</p>
     <h2 id="parts">Character parts (GNU LGPL)</h2>
     <p><a href="parts.json">parts.json</a> comes from the dictionary of <a href="https://github.com/skishore/makemeahanzi" rel="noopener noreferrer">Make Me a Hanzi</a> by Shaunak Kishore (<a href="https://github.com/skishore/makemeahanzi/blob/master/dictionary.txt" rel="noopener noreferrer">the original dictionary.txt</a>), itself derived from Unihan and CJKlib, and stays under the <a href="LGPL-3.0.txt">GNU LGPL, version 3</a> or any later version (which builds on the <a href="GPL-3.0.txt">GNU GPL, version 3</a>). The file names its source, licence and changes at the top, and <a href="scripts/build_parts.py">build_parts.py</a> shows how it was made.</p>
-    <p>You may change it and use your version in the app: Settings › About and data sources › Character parts file. That screen also shares the exact file the app is using. Nothing in the app’s terms limits these rights, including changing the file and reverse engineering the app to debug your changes.</p>
+    <p>You may change it and use your version in the app: Settings › About and data sources › Character parts file. That screen also shares the exact file the app is using. Nothing in the <a href="../terms/">terms of use</a> limits these rights, including changing the file and reverse engineering the app to debug your changes.</p>
     <h2 id="scripts">How the files were built</h2>
     <ul class="script-list"><li><a href="scripts/build_chars.py">build_chars.py</a></li><li><a href="scripts/build_dict.py">build_dict.py</a></li><li><a href="scripts/build_parts.py">build_parts.py</a></li><li><a href="scripts/build_strokes.py">build_strokes.py</a></li><li><a href="scripts/build_widget_words.py">build_widget_words.py</a></li><li><a href="scripts/build_words.py">build_words.py</a></li><li><a href="scripts/clean_meanings.py">clean_meanings.py</a></li><li><a href="scripts/credit_sentences.py">credit_sentences.py</a></li><li><a href="scripts/curate_words.py">curate_words.py</a></li><li><a href="scripts/drop_sentences.py">drop_sentences.py</a></li><li><a href="scripts/hand_meanings.json">hand_meanings.json</a></li><li><a href="scripts/hand_pos.json">hand_pos.json</a></li><li><a href="scripts/rename_font.py">rename_font.py</a></li></ul>
     <p class="small">The app’s own code is not open source; these licences cover the data and the font only. Found a wrong meaning, pinyin or stroke? <a href="https://github.com/isgandarjafarli/ink-and-tone/issues/new/choose">Report a data error</a>.</p>
@@ -128,42 +130,38 @@
   <div class="wrap">
     <div class="footer-top">
       <div class="footer-brand">
-        <a class="brand" href="../"><span class="seal" aria-hidden="true" lang="zh-Hans">砚</span><span class="wordmark">Ink <em>&amp;</em> Tone</span></a>
-        <p>Chinese words on your lock screen, home screen and Apple Watch. Out 12 January 2027.</p>
-<a class="button cta-footer" href="../assets/launch.ics" download="ink-and-tone-launch.ics"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
-<span>Remind me on 12 January</span></a>
+        <a class="brand" href="../" aria-label="Ink &amp; Tone, home"><span class="seal" aria-hidden="true" lang="zh-Hans">砚</span><span class="wordmark">Ink &amp; Tone</span></a>
+        <p>Chinese words on your lock screen, home screen and Apple&nbsp;Watch. Out 12 January 2027.</p>
       </div>
-      <div class="footer-links">
-        <nav aria-labelledby="f-product">
-          <h2 id="f-product">Product</h2>
-          <ul>
-            <li><a href="../#widgets">Features</a></li>
-            <li><a href="../#watch">Apple Watch</a></li>
-            <li><a href="../#pricing">Pricing</a></li>
-            <li><a href="../#faq">Questions</a></li>
-          </ul>
-        </nav>
-        <nav aria-labelledby="f-help">
-          <h2 id="f-help">Help</h2>
-          <ul>
-            <li><a href="../support/">Support</a></li>
-            <li><a href="../privacy/">Privacy policy</a></li>
-            <li><a href="https://github.com/isgandarjafarli/ink-and-tone/issues/new/choose">Report a problem</a></li>
-          </ul>
-        </nav>
-        <nav aria-labelledby="f-about">
-          <h2 id="f-about">About</h2>
-          <ul>
-            <li><a href="../press/">Press kit</a></li>
-            <li><a href="../data/">Open data</a></li>
-            <li><a href="https://github.com/isgandarjafarli/ink-and-tone">GitHub</a></li>
-          </ul>
-        </nav>
-      </div>
+      <nav class="footer-col" aria-labelledby="f-product">
+        <h2 id="f-product">Product</h2>
+        <ul>
+          <li><a href="../#widgets">Features</a></li>
+          <li><a href="../#watch">Apple Watch</a></li>
+          <li><a href="../#pricing">Pricing</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-labelledby="f-help">
+        <h2 id="f-help">Help</h2>
+        <ul>
+          <li><a href="../support/">Support</a></li>
+          <li><a href="../#faq">Questions</a></li>
+          <li><a href="https://github.com/isgandarjafarli/ink-and-tone/issues/new/choose">Report a problem</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-labelledby="f-company">
+        <h2 id="f-company">Company</h2>
+        <ul>
+          <li><a href="../press/">Press kit</a></li>
+          <li><a href="../data/">Open data</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+          <li><a href="../terms/">Terms of use</a></li>
+        </ul>
+      </nav>
     </div>
     <div class="legal">
-      <p>© 2026 Isgandar Jafarli. Made independently. This website sets no cookies and loads nothing from other sites.</p>
-      <p>HSK is a trademark of the Center for Language Education and Cooperation; Ink &amp; Tone is not affiliated with or endorsed by it. Apple, the Apple logo, iPhone and Apple Watch are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc.</p>
+      <p class="copyright">© 2026 Isgandar Jafarli. All rights reserved.</p>
+      <p>Apple, the Apple logo, iPhone, Apple Watch and App Store are trademarks of Apple Inc., registered in the U.S. and other countries and regions. HSK is a trademark of the Center for Language Education and Cooperation; Ink &amp; Tone is not affiliated with or endorsed by it.</p>
     </div>
   </div>
 </footer>

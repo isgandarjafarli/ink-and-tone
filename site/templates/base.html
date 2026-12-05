@@ -1,4 +1,4 @@
-{% from "macros.html" import icon, seal, cta %}
+{% from "macros.html" import seal, cta with context %}
 <!doctype html>
 <html lang="en-GB">
 <head>
@@ -11,46 +11,47 @@
 {% if path == "404.html" %}
 <meta name="robots" content="noindex">
 {% else %}
-<link rel="canonical" href="{{ cfg.site_url }}{{ path }}">
+<link rel="canonical" href="{{ base }}{{ path }}">
 {% endif %}
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#F6F2EA" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0A0A0B">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ink &amp; Tone">
 <meta property="og:locale" content="en_GB">
 <meta property="og:title" content="{% block og_title %}{{ self.title() }}{% endblock %}">
 <meta property="og:description" content="{{ self.description() }}">
-<meta property="og:url" content="{{ cfg.site_url }}{{ path if path != '404.html' else '' }}">
-<meta property="og:image" content="{{ cfg.site_url }}assets/img/og.png">
+<meta property="og:url" content="{{ base }}{{ path if path != '404.html' else '' }}">
+<meta property="og:image" content="{{ base }}assets/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Ink &amp; Tone seal beside an iPhone lock screen showing the word 朋友, péngyou, friend">
+<meta property="og:image:alt" content="Ink &amp; Tone: an iPhone lock screen showing the word 朋友, péngyou, friend, beside an Apple Watch">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{{ root }}assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{{ root }}assets/img/apple-touch-icon.png">
 {% if fonts is defined %}
-<link rel="preload" href="{{ root }}assets/fonts/{{ fonts.serif }}" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{{ root }}assets/fonts/{{ fonts.inter }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ root }}assets/fonts/{{ fonts.sans }}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{ root }}assets/fonts/{{ fonts.wenkai }}" as="font" type="font/woff2" crossorigin>
 {% endif %}
 <link rel="stylesheet" href="{{ root }}assets/{{ css }}">
 <script type="module" src="{{ root }}assets/{{ js }}"></script>
+{% if cfg.analytics_cf_token %}
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ cfg.analytics_cf_token }}"}'></script>
+{% endif %}
 {% if cfg.app_id %}<meta name="apple-itunes-app" content="app-id={{ cfg.app_id }}">{% endif %}
 {% block head %}{% endblock %}
 </head>
 <body class="{% block body_class %}{% endblock %}">
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="{{ root or './' }}">{{ seal() }}<span class="wordmark">Ink <em>&amp;</em> Tone</span></a>
+<header class="site-header night">
+  <div class="wrap header-row">
+    <a class="brand" href="{{ root or './' }}" aria-label="Ink &amp; Tone, home">{{ seal() }}<span class="wordmark">Ink &amp; Tone</span></a>
     <nav class="nav" aria-label="Main">
       <a href="{{ root }}#widgets">Features</a>
       <a href="{{ root }}#watch">Apple Watch</a>
       <a href="{{ root }}#pricing">Pricing</a>
       <a href="{{ root }}support/"{% if path == "support/" %} aria-current="page"{% endif %}>Support</a>
     </nav>
-    {{ cta(cfg, root, "small", "header") }}
+    {{ cta(cfg, root, "header") }}
     <details class="menu">
       <summary><span class="visually-hidden">Menu</span><span class="menu-icon" aria-hidden="true"><i></i><i></i></span></summary>
       <nav class="menu-panel" aria-label="Menu">
@@ -71,41 +72,40 @@
   <div class="wrap">
     <div class="footer-top">
       <div class="footer-brand">
-        <a class="brand" href="{{ root or './' }}">{{ seal() }}<span class="wordmark">Ink <em>&amp;</em> Tone</span></a>
-        <p>Chinese words on your lock screen, home screen and Apple Watch. {{ "On the App Store now." if cfg.app_store_url else "Out " ~ cfg.launch_text ~ "." }}</p>
-        {% if self.body_class() != "home" %}{{ cta(cfg, root, "", "footer") }}{% endif %}
+        <a class="brand" href="{{ root or './' }}" aria-label="Ink &amp; Tone, home">{{ seal() }}<span class="wordmark">Ink &amp; Tone</span></a>
+        <p>Chinese words on your lock screen, home screen and Apple&nbsp;Watch. {% if cfg.app_store_url %}On the App Store now.{% else %}Out {{ cfg.launch_text | replace(" ", " ") }}.{% endif %}</p>
       </div>
-      <div class="footer-links">
-        <nav aria-labelledby="f-product">
-          <h2 id="f-product">Product</h2>
-          <ul>
-            <li><a href="{{ root }}#widgets">Features</a></li>
-            <li><a href="{{ root }}#watch">Apple Watch</a></li>
-            <li><a href="{{ root }}#pricing">Pricing</a></li>
-            <li><a href="{{ root }}#faq">Questions</a></li>
-          </ul>
-        </nav>
-        <nav aria-labelledby="f-help">
-          <h2 id="f-help">Help</h2>
-          <ul>
-            <li><a href="{{ root }}support/">Support</a></li>
-            <li><a href="{{ root }}privacy/">Privacy policy</a></li>
-            <li><a href="{{ cfg.repo_url }}/issues/new/choose">Report a problem</a></li>
-          </ul>
-        </nav>
-        <nav aria-labelledby="f-about">
-          <h2 id="f-about">About</h2>
-          <ul>
-            <li><a href="{{ root }}press/">Press kit</a></li>
-            <li><a href="{{ root }}data/">Open data</a></li>
-            <li><a href="{{ cfg.repo_url }}">GitHub</a></li>
-          </ul>
-        </nav>
-      </div>
+      <nav class="footer-col" aria-labelledby="f-product">
+        <h2 id="f-product">Product</h2>
+        <ul>
+          <li><a href="{{ root }}#widgets">Features</a></li>
+          <li><a href="{{ root }}#watch">Apple Watch</a></li>
+          <li><a href="{{ root }}#pricing">Pricing</a></li>
+          {% if cfg.app_store_url %}<li><a href="{{ cfg.app_store_url }}">App Store</a></li>{% endif %}
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-labelledby="f-help">
+        <h2 id="f-help">Help</h2>
+        <ul>
+          <li><a href="{{ root }}support/">Support</a></li>
+          <li><a href="{{ root }}#faq">Questions</a></li>
+          <li><a href="{{ cfg.repo_url }}/issues/new/choose">Report a problem</a></li>
+          {% if cfg.support_email %}<li><a href="mailto:{{ cfg.support_email }}">Email</a></li>{% endif %}
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-labelledby="f-company">
+        <h2 id="f-company">Company</h2>
+        <ul>
+          <li><a href="{{ root }}press/">Press kit</a></li>
+          <li><a href="{{ root }}data/">Open data</a></li>
+          <li><a href="{{ root }}privacy/"{% if path == "privacy/" %} aria-current="page"{% endif %}>Privacy</a></li>
+          <li><a href="{{ root }}terms/"{% if path == "terms/" %} aria-current="page"{% endif %}>Terms of use</a></li>
+        </ul>
+      </nav>
     </div>
     <div class="legal">
-      <p>© {{ year }} {{ cfg.maker }}. Made independently. This website sets no cookies and loads nothing from other sites.</p>
-      <p>HSK is a trademark of the Center for Language Education and Cooperation; Ink &amp; Tone is not affiliated with or endorsed by it. Apple, the Apple logo, iPhone and Apple Watch are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc.</p>
+      <p class="copyright">© {{ year }} {{ cfg.maker }}. All rights reserved.</p>
+      <p>Apple, the Apple logo, iPhone, Apple Watch and App Store are trademarks of Apple Inc., registered in the U.S. and other countries and regions. HSK is a trademark of the Center for Language Education and Cooperation; Ink &amp; Tone is not affiliated with or endorsed by it.</p>
     </div>
   </div>
 </footer>

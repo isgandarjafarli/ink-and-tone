@@ -3,10 +3,14 @@
 {% block description %}The word lists, dictionary, sentences, stroke data and font in Ink & Tone, exactly as the app ships them, with their licences.{% endblock %}
 {% block body_class %}longform data{% endblock %}
 {% block main %}
-<div class="page">
-  <div class="narrow prose">
+<header class="page-head night">
+  <div class="wrap">
     <h1 class="page-title">Open data</h1>
-    <p class="page-lead">The words, definitions, sentences, stroke data and font in Ink &amp; Tone come from open projects. Here they are exactly as the app ships them, free to download, with their licences.</p>
+    <p class="lead">The words, definitions, sentences, stroke data and font in Ink &amp; Tone come from open projects. Here they are exactly as the app ships them, free to download, with their&nbsp;licences.</p>
+  </div>
+</header>
+<div class="page-body">
+  <div class="narrow prose">
     <h2 id="files">Files</h2>
     <ul class="files" role="list">
       {% for f in files %}
@@ -21,7 +25,7 @@
     <p><a href="ThirdPartyNotices.txt">ThirdPartyNotices.txt</a> names every source, says what was changed and when, and holds the full licence texts. The adapted CC-CEDICT definitions are released under CC BY-SA 4.0. Meanings for HSK 1 and 2 were checked by hand, and the scripts that clean the rest are below.</p>
     <h2 id="parts">Character parts (GNU LGPL)</h2>
     <p><a href="parts.json">parts.json</a> comes from the dictionary of <a href="https://github.com/skishore/makemeahanzi" rel="noopener noreferrer">Make Me a Hanzi</a> by Shaunak Kishore (<a href="https://github.com/skishore/makemeahanzi/blob/master/dictionary.txt" rel="noopener noreferrer">the original dictionary.txt</a>), itself derived from Unihan and CJKlib, and stays under the <a href="LGPL-3.0.txt">GNU LGPL, version 3</a> or any later version (which builds on the <a href="GPL-3.0.txt">GNU GPL, version 3</a>). The file names its source, licence and changes at the top, and <a href="scripts/build_parts.py">build_parts.py</a> shows how it was made.</p>
-    <p>You may change it and use your version in the app: Settings › About and data sources › Character parts file. That screen also shares the exact file the app is using. Nothing in the app’s terms limits these rights, including changing the file and reverse engineering the app to debug your changes.</p>
+    <p>You may change it and use your version in the app: Settings › About and data sources › Character parts file. That screen also shares the exact file the app is using. Nothing in the <a href="../terms/">terms of use</a> limits these rights, including changing the file and reverse engineering the app to debug your changes.</p>
     <h2 id="scripts">How the files were built</h2>
     <ul class="script-list">{% for s in scripts %}<li><a href="scripts/{{ s }}">{{ s }}</a></li>{% endfor %}</ul>
     <p class="small">The app’s own code is not open source; these licences cover the data and the font only. Found a wrong meaning, pinyin or stroke? <a href="{{ cfg.repo_url }}/issues/new/choose">Report a data error</a>.</p>
