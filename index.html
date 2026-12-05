@@ -27,7 +27,7 @@
 <link rel="preload" href="assets/fonts/source-serif.7e10db5967.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter.0b7a691464.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/wenkai.982f55f8e2.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.a7c44d5885.css">
+<link rel="stylesheet" href="assets/site.d59ec45c03.css">
 <script type="module" src="assets/site.35fc48092f.js"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "applicationCategory": "EducationalApplication", "author": {"@type": "Person", "name": "Isgandar Jafarli"}, "description": "Learn the words of the HSK exam lists from your iPhone lock screen, home screen and Apple Watch: 11,470 words, tone colours, stroke-order handwriting for 3,034 characters and an offline dictionary. No account, no tracking.", "image": "https://isgandarjafarli.github.io/ink-and-tone/assets/img/og.png", "inLanguage": "en", "isAccessibleForFree": true, "name": "Ink \u0026 Tone", "offers": [{"@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "EUR"}, {"@type": "Offer", "name": "Pro, yearly", "price": "14.99", "priceCurrency": "EUR"}, {"@type": "Offer", "name": "Pro, once", "price": "29.99", "priceCurrency": "EUR"}], "operatingSystem": "iOS 17.0 or later; watchOS 10.0 or later", "screenshot": ["https://isgandarjafarli.github.io/ink-and-tone/assets/img/hero-lock-light-640.webp", "https://isgandarjafarli.github.io/ink-and-tone/assets/img/session-light-640.webp", "https://isgandarjafarli.github.io/ink-and-tone/assets/img/char-light-600.webp", "https://isgandarjafarli.github.io/ink-and-tone/assets/img/dict-light-600.webp"], "url": "https://isgandarjafarli.github.io/ink-and-tone/"}</script>
 <script type="application/json" id="hero-words">[{"en": "A friend\u0027s coming over tomorrow.", "level": "1", "m": "friend", "p": "péng you", "py": "yígè péngyou míngtiān yào guòlái", "s": "朋友", "zh": "一个朋友明天要过来。", "zh_html": "一个\u003cb\u003e朋友\u003c/b\u003e明天要过来。"}, {"en": "I don\u0027t like either tea or coffee.", "level": "2", "m": "coffee", "p": "kā fēi", "py": "wǒ bù xǐhuan chá yě bù xǐhuan kāfēi", "s": "咖啡", "zh": "我不喜欢茶也不喜欢咖啡。", "zh_html": "我不喜欢茶也不喜欢\u003cb\u003e咖啡\u003c/b\u003e。"}, {"en": "I remember returning the book to the library.", "level": "3", "m": "library", "p": "tú shū guǎn", "py": "wǒ jìde wǒ bǎ shū hái dào túshūguǎn le", "s": "图书馆", "zh": "我记得我把书还到图书馆了。", "zh_html": "我记得我把书还到\u003cb\u003e图书馆\u003c/b\u003e了。"}, {"en": "He may come tomorrow afternoon.", "level": "1", "m": "tomorrow", "p": "míng tiān", "py": "tā míngtiān xiàwǔ kěnéng huì lái", "s": "明天", "zh": "他明天下午可能会来。", "zh_html": "他\u003cb\u003e明天\u003c/b\u003e下午可能会来。"}, {"en": "I don\u0027t feel like studying English today.", "level": "1", "m": "to learn", "p": "xué xí", "py": "wǒ jīntiān bùxiǎng xuéxí Yīngyǔ", "s": "学习", "zh": "我今天不想学习英语。", "zh_html": "我今天不想\u003cb\u003e学习\u003c/b\u003e英语。"}]</script>
@@ -138,9 +138,9 @@
     <div class="bento reveal" data-stagger>
       <figure class="tile tile-live">
         <figcaption>
-          <b>Try it here.</b>
-          <span>The large home screen widget, with today’s word, its pinyin in colour and a real sentence. Its buttons work on this page&nbsp;too.</span>
-          <span class="legend"><span><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>
+          <b><span class="js-only">Try it here.</span><span class="no-js-only">Today’s word.</span></b>
+          <span>The large home screen widget, with today’s word, its pinyin in colour and a real sentence.<span class="js-only"> Its buttons work on this page&nbsp;too.</span></span>
+          <span class="legend js-only"><span><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>
 Mark it known</span><span><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h11.5M11 5.5l4.5 4.5-4.5 4.5"/></svg>
 Next word</span></span>
         </figcaption>
@@ -201,7 +201,7 @@ Next word</span></span>
       <ol class="steps reveal" data-stagger>
         <li><h3>Meet it</h3><p>The word, its pinyin in colour, a real sentence, and a voice to say it.</p></li>
         <li><h3>Hear it</h3><p>Listening questions train your ear for the sounds.</p></li>
-        <li><h3>Find its tones</h3><p>Pick the right tones. Try one on this page.</p></li>
+        <li><h3>Find its tones</h3><p>Pick the right tones.<span class="js-only"> Try one on this page.</span></p></li>
         <li><h3>Write it</h3><p>From memory, stroke by stroke, on a practice grid.</p></li>
       </ol>
       <p class="study-foot">Streaks, recall and a practice calendar show the habit growing. Choose what to practise: listening, handwriting or&nbsp;tones.</p>

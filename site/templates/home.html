@@ -82,9 +82,9 @@
     <div class="bento reveal" data-stagger>
       <figure class="tile tile-live">
         <figcaption>
-          <b>Try it here.</b>
-          <span>The large home screen widget, with today’s word, its pinyin in colour and a real sentence. Its buttons work on this page&nbsp;too.</span>
-          <span class="legend"><span>{{ icon("check") }}Mark it known</span><span>{{ icon("arrow") }}Next word</span></span>
+          <b><span class="js-only">Try it here.</span><span class="no-js-only">Today’s word.</span></b>
+          <span>The large home screen widget, with today’s word, its pinyin in colour and a real sentence.<span class="js-only"> Its buttons work on this page&nbsp;too.</span></span>
+          <span class="legend js-only"><span>{{ icon("check") }}Mark it known</span><span>{{ icon("arrow") }}Next word</span></span>
         </figcaption>
         {% set w = words[0] %}
         <div class="widget" id="widget">
@@ -133,7 +133,7 @@
       <ol class="steps reveal" data-stagger>
         <li><h3>Meet it</h3><p>The word, its pinyin in colour, a real sentence, and a voice to say it.</p></li>
         <li><h3>Hear it</h3><p>Listening questions train your ear for the sounds.</p></li>
-        <li><h3>Find its tones</h3><p>Pick the right tones. Try one on this page.</p></li>
+        <li><h3>Find its tones</h3><p>Pick the right tones.<span class="js-only"> Try one on this page.</span></p></li>
         <li><h3>Write it</h3><p>From memory, stroke by stroke, on a practice grid.</p></li>
       </ol>
       <p class="study-foot">Streaks, recall and a practice calendar show the habit growing. Choose what to practise: listening, handwriting or&nbsp;tones.</p>
