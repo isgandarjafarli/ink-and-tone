@@ -430,16 +430,16 @@ details[open] > summary svg { transform: rotate(180deg); }
 @media (max-width: 860px) { .faq-grid { grid-template-columns: 1fr; } }
 .closing { padding-block: var(--section); overflow: hidden; }
 .closing-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(48px, 7vw, 120px); align-items: center; }
-.big-seal { margin: 0; display: grid; gap: 28px; justify-items: start; }
+.big-seal { margin: 0; display: grid; gap: 44px; justify-items: start; }
 .seal-glow { position: relative; isolation: isolate; width: min(400px, 100%); }
 .seal-glow::before, .seal-glow::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; pointer-events: none; }
 .seal-glow::before {
-  inset: -62%;
-  background: radial-gradient(closest-side, rgb(240 92 68 / .85), rgb(226 74 54 / .6) 40%, rgb(204 62 46 / .32) 54%, rgb(194 58 43 / .12) 68%, rgb(194 58 43 / .04) 80%, transparent 92%);
-  animation: glow 7s ease-in-out infinite alternate;
+  inset: -48%;
+  background: radial-gradient(closest-side, rgb(240 92 68 / .85), rgb(226 74 54 / .6) 44%, rgb(204 62 46 / .3) 60%, rgb(194 58 43 / .1) 76%, transparent 92%);
+  animation: glow 2.6s ease-in-out infinite alternate;
 }
-.seal-glow::after { inset: -22%; background: radial-gradient(closest-side, rgb(255 104 76 / .9), rgb(232 76 56 / .55) 60%, transparent 100%); filter: blur(36px); animation: glow 7s ease-in-out infinite alternate; }
-@keyframes glow { from { opacity: .7; scale: .94; } to { opacity: 1; scale: 1.04; } }
+.seal-glow::after { inset: -22%; background: radial-gradient(closest-side, rgb(255 104 76 / .9), rgb(232 76 56 / .55) 60%, transparent 100%); filter: blur(36px); animation: glow 2.6s ease-in-out infinite alternate; }
+@keyframes glow { from { opacity: .5; scale: .93; } to { opacity: 1; scale: 1.05; } }
 .seal-mark {
   container-type: inline-size; position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 1;
   border-radius: 14%; background: radial-gradient(120% 120% at 30% 20%, #D44A39, #C23A2B 55%, #A92F22); color: #FFF; rotate: -5deg;
@@ -447,7 +447,7 @@ details[open] > summary svg { transform: rotate(180deg); }
 }
 .seal-mark::before { content: ""; position: absolute; inset: 7%; border: max(3px, 1.1cqi) solid rgb(255 255 255 / .86); border-radius: 9%; }
 .seal-mark span { font: 400 64cqi/1 var(--kai); translate: 0 -2%; }
-.big-seal figcaption { max-width: 24rem; color: var(--ink-2); font-size: .9375rem; }
+.big-seal figcaption { position: relative; max-width: 24rem; color: var(--on-night); font-size: .9375rem; text-shadow: 0 1px 12px rgb(0 0 0 / .9); }
 .big-seal figcaption [lang="zh-Hans"] { color: var(--ink); }
 .closing-copy .lead { margin-top: 20px; max-width: 32rem; }
 .closing-cta { margin-top: 36px; display: flex; flex-direction: column; align-items: flex-start; }
